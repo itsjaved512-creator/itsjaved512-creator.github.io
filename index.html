@@ -136,6 +136,50 @@ h1 {
 .socials a {font-size:12px;color:var(--muted);transition:color .2s}
 .socials a:hover {color:var(--cyan)}
 .hero-note {margin-top:34px;color:#69768e;font-size:10px;letter-spacing:.7px}
+  
+  /* PROFESSIONAL PROFILE PHOTO */
+.profile-photo-wrap {
+  position: relative;
+  width: min(360px, 85%);
+  margin: auto;
+  padding: 10px;
+  border: 1px solid #a78bfa55;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #8b5cf630, #0891b220);
+  box-shadow: 0 25px 80px #7c3aed25;
+}
+
+.profile-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 20px;
+}
+
+.profile-photo-wrap::after {
+  content: "AI · INTELLIGENT SYSTEMS";
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 9px 15px;
+  border: 1px solid #ffffff35;
+  border-radius: 30px;
+  background: #080b14dc;
+  color: #e0e7ff;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  backdrop-filter: blur(12px);
+}
+
+@media(max-width:720px) {
+  .profile-photo-wrap {
+    width: min(300px, 82%);
+  }
+}
 
 /* ABSTRACT ARTWORK */
 .art {
@@ -455,31 +499,16 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
 
     <p class="hero-note">CURIOUS BY NATURE &nbsp;·&nbsp; BUILDER BY CHOICE &nbsp;·&nbsp; ALWAYS LEARNING</p>
   </div>
-
-  <div class="art reveal" aria-label="Abstract geometric illustration representing intelligent systems">
-    <div class="art-glow"></div>
-    <div class="orbit">
-      <div class="orbit-ring"></div>
-      <div class="core"><span>✳</span></div>
-    </div>
-
-    <div class="art-label label-top">
-      <div class="label-icon">⌘</div>
-      <div><strong>Intelligent systems</strong><small>Ideas into solutions</small></div>
-    </div>
-
-    <div class="art-label label-left">
-      <div class="label-icon">⟡</div>
-      <div><strong>Problem solving</strong><small>Logic with purpose</small></div>
-    </div>
-
-    <div class="art-label label-right">
-      <div class="label-icon">↗</div>
-      <div><strong>Automation</strong><small>Better workflows</small></div>
-    </div>
-
-    <div class="art-caption">Build with purpose.</div>
+<div class="art reveal">
+  <div class="profile-photo-wrap">
+    <img
+      src="profile.png"
+      alt="Portrait of Javed Ahmad"
+      class="profile-photo"
+    >
   </div>
+</div>
+  
 </section>
 
 <!-- ABOUT -->
