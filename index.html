@@ -1955,7 +1955,178 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
 .eda-table tr:last-child td {
   border-bottom: 0;
 }
+/* STATISTICAL ANALYSIS PLAYGROUND */
+.stats-widget {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid rgba(167,139,250,.2);
+  border-radius: 14px;
+  background: rgba(13,18,32,.75);
+}
 
+.stats-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #c4b5fd;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.stats-input,
+.stats-select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid rgba(167,139,250,.25);
+  border-radius: 9px;
+  background: #080b14;
+  color: #e5e7eb;
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+.stats-input {
+  resize: vertical;
+  min-height: 75px;
+}
+
+.stats-input:focus,
+.stats-select:focus {
+  border-color: #a78bfa;
+}
+
+.stats-controls {
+  margin-top: 10px;
+}
+
+.stats-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.stats-btn {
+  padding: 9px 12px;
+  border: 1px solid rgba(167,139,250,.3);
+  border-radius: 8px;
+  background: rgba(167,139,250,.08);
+  color: #ddd6fe;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.stats-btn:hover {
+  background: rgba(167,139,250,.2);
+  transform: translateY(-1px);
+}
+
+.stats-primary {
+  background: #8b5cf6;
+  color: #fff;
+  border-color: #8b5cf6;
+}
+
+.stats-primary:hover {
+  background: #7c3aed;
+}
+
+.stats-message {
+  min-height: 18px;
+  margin: 12px 0;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.stats-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.stats-result {
+  padding: 12px;
+  border: 1px solid rgba(167,139,250,.14);
+  border-radius: 9px;
+  background: rgba(167,139,250,.05);
+  min-width: 0;
+}
+
+.stats-result span {
+  display: block;
+  color: #94a3b8;
+  font-size: 10px;
+  margin-bottom: 7px;
+}
+
+.stats-result strong {
+  color: #c4b5fd;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.stats-details,
+.stats-explanation {
+  margin-top: 14px;
+  padding: 13px;
+  border-radius: 9px;
+  background: rgba(96,165,250,.05);
+  border: 1px solid rgba(96,165,250,.13);
+}
+
+.stats-details h4,
+.stats-explanation h4 {
+  margin: 0 0 10px;
+  color: #93c5fd;
+  font-size: 12px;
+}
+
+.stats-details p {
+  margin: 7px 0;
+  color: #94a3b8;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.stats-details strong {
+  color: #e2e8f0;
+}
+
+.stats-explanation ul {
+  padding-left: 17px;
+  margin: 0;
+}
+
+.stats-explanation li {
+  margin: 7px 0;
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.stats-explanation li strong {
+  color: #c4b5fd;
+}
+
+.stats-note {
+  margin: 12px 0 0;
+  color: #67e8f9;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .stats-results {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stats-widget {
+    padding: 11px;
+  }
+}
 </style>
 </head>
 
@@ -2763,12 +2934,84 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
 </article>
 
 
-      <article class="lab-card reveal" data-category="data">
-        <span class="lab-number">LAB 07</span>
-        <h3>Statistical Analysis Playground</h3>
-        <p>Experiment with mean, median, variance, and standard deviation.</p>
-        <span class="lab-tag">Statistics</span>
-      </article>
+      <article class="lab-card" data-category="data">
+  <div class="lab-card-top">
+    <span class="lab-number">LAB 7</span>
+    <span class="lab-tag">Data & Statistics</span>
+  </div>
+
+  <div class="lab-icon">📊</div>
+  <h3>Statistical Analysis Playground</h3>
+  <p>Explore a dataset using statistical measures and understand what the numbers reveal.</p>
+
+  <div class="stats-widget" data-stats-widget>
+    <label class="stats-label">Enter your dataset</label>
+    <textarea class="stats-input" data-stats-input rows="3" placeholder="Example: 12, 15, 18, 20, 22, 25, 30"></textarea>
+
+    <div class="stats-controls">
+      <select class="stats-select" data-stats-type aria-label="Variance type">
+        <option value="population">Population statistics</option>
+        <option value="sample">Sample statistics</option>
+      </select>
+    </div>
+
+    <div class="stats-actions">
+      <button type="button" class="stats-btn stats-primary" data-stats-calculate>Analyze Dataset</button>
+      <button type="button" class="stats-btn" data-stats-sample>Load Sample</button>
+      <button type="button" class="stats-btn" data-stats-clear>Clear</button>
+    </div>
+
+    <p class="stats-message" data-stats-message aria-live="polite">Enter numbers to begin your analysis.</p>
+
+    <div class="stats-results" data-stats-results aria-live="polite">
+      <div class="stats-result">
+        <span>Mean</span>
+        <strong data-stat="mean">—</strong>
+      </div>
+      <div class="stats-result">
+        <span>Median</span>
+        <strong data-stat="median">—</strong>
+      </div>
+      <div class="stats-result">
+        <span>Mode</span>
+        <strong data-stat="mode">—</strong>
+      </div>
+      <div class="stats-result">
+        <span>Range</span>
+        <strong data-stat="range">—</strong>
+      </div>
+      <div class="stats-result">
+        <span>Variance</span>
+        <strong data-stat="variance">—</strong>
+      </div>
+      <div class="stats-result">
+        <span>Standard Deviation</span>
+        <strong data-stat="stddev">—</strong>
+      </div>
+    </div>
+
+    <div class="stats-details">
+      <h4>Dataset Summary</h4>
+      <p>Number of values: <strong data-stat="count">—</strong></p>
+      <p>Minimum: <strong data-stat="min">—</strong></p>
+      <p>Maximum: <strong data-stat="max">—</strong></p>
+      <p>Sorted data: <strong data-stat="sorted">—</strong></p>
+    </div>
+
+    <div class="stats-explanation">
+      <h4>What do these values mean?</h4>
+      <ul>
+        <li><strong>Mean:</strong> The average of all values.</li>
+        <li><strong>Median:</strong> The middle value after sorting.</li>
+        <li><strong>Mode:</strong> The most frequently occurring value.</li>
+        <li><strong>Range:</strong> Maximum minus minimum.</li>
+        <li><strong>Variance:</strong> How spread out the values are.</li>
+        <li><strong>Standard deviation:</strong> The typical spread around the mean.</li>
+      </ul>
+      <p class="stats-note">Population variance divides by N. Sample variance divides by N − 1.</p>
+    </div>
+  </div>
+</article>
 
       <article class="lab-card reveal" data-category="data">
         <span class="lab-number">LAB 08</span>
@@ -4796,7 +5039,138 @@ Zain,26,58000,Marketing`;
     feedback.textContent = "Dataset cleared. Add a new CSV dataset.";
   });
 });
+// STATISTICAL ANALYSIS PLAYGROUND
+document.querySelectorAll("[data-stats-widget]").forEach(widget => {
+  const input = widget.querySelector("[data-stats-input]");
+  const typeSelect = widget.querySelector("[data-stats-type]");
+  const message = widget.querySelector("[data-stats-message]");
 
+  const calculateBtn = widget.querySelector("[data-stats-calculate]");
+  const sampleBtn = widget.querySelector("[data-stats-sample]");
+  const clearBtn = widget.querySelector("[data-stats-clear]");
+
+  const display = (name, value) => {
+    const element = widget.querySelector(`[data-stat="${name}"]`);
+    if (element) element.textContent = value;
+  };
+
+  const format = number => {
+    if (!Number.isFinite(number)) return "—";
+    return Number(number.toFixed(4)).toString();
+  };
+
+  function resetResults() {
+    [
+      "mean", "median", "mode", "range",
+      "variance", "stddev", "count",
+      "min", "max", "sorted"
+    ].forEach(name => display(name, "—"));
+  }
+
+  function analyze() {
+    const raw = input.value.trim();
+
+    if (!raw) {
+      message.textContent = "Please enter some numbers first.";
+      resetResults();
+      return;
+    }
+
+    const tokens = raw.split(/[,\s;]+/).filter(Boolean);
+    const numbers = tokens.map(Number);
+
+    if (
+      numbers.length === 0 ||
+      numbers.some(number => !Number.isFinite(number))
+    ) {
+      message.textContent = "Invalid data. Please enter numbers separated by commas, spaces, or new lines.";
+      resetResults();
+      return;
+    }
+
+    if (numbers.length > 5000) {
+      message.textContent = "Please enter no more than 5,000 values.";
+      resetResults();
+      return;
+    }
+
+    const sorted = [...numbers].sort((a, b) => a - b);
+    const count = numbers.length;
+
+    const mean = numbers.reduce((sum, value) => sum + value, 0) / count;
+
+    const middle = Math.floor(count / 2);
+    const median = count % 2 === 0
+      ? (sorted[middle - 1] + sorted[middle]) / 2
+      : sorted[middle];
+
+    const frequencies = new Map();
+
+    numbers.forEach(value => {
+      frequencies.set(value, (frequencies.get(value) || 0) + 1);
+    });
+
+    const highestFrequency = Math.max(...frequencies.values());
+
+    const modes = [...frequencies.entries()]
+      .filter(([, frequency]) => frequency === highestFrequency)
+      .map(([value]) => value);
+
+    const mode = highestFrequency === 1
+      ? "No mode"
+      : modes.map(format).join(", ");
+
+    const range = sorted[count - 1] - sorted[0];
+
+    const squaredDifferences = numbers.reduce(
+      (sum, value) => sum + Math.pow(value - mean, 2),
+      0
+    );
+
+    const sample = typeSelect.value === "sample";
+
+    if (sample && count < 2) {
+      message.textContent = "Sample variance requires at least two values.";
+      resetResults();
+      return;
+    }
+
+    const variance = squaredDifferences / (sample ? count - 1 : count);
+    const standardDeviation = Math.sqrt(variance);
+
+    display("mean", format(mean));
+    display("median", format(median));
+    display("mode", mode);
+    display("range", format(range));
+    display("variance", format(variance));
+    display("stddev", format(standardDeviation));
+
+    display("count", count);
+    display("min", format(sorted[0]));
+    display("max", format(sorted[count - 1]));
+    display("sorted", sorted.map(format).join(", "));
+
+    message.textContent =
+      `Analysis complete: ${count} values using ${sample ? "sample" : "population"} statistics.`;
+  }
+
+  calculateBtn.addEventListener("click", analyze);
+
+  sampleBtn.addEventListener("click", () => {
+    input.value = "12, 15, 18, 20, 22, 25, 30";
+    analyze();
+  });
+
+  clearBtn.addEventListener("click", () => {
+    input.value = "";
+    resetResults();
+    message.textContent = "Dataset cleared. Enter new numbers to begin.";
+  });
+
+  typeSelect.addEventListener("change", () => {
+    if (input.value.trim()) analyze();
+  });
+});
 </script>
 </body>
 </html>
