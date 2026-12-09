@@ -847,6 +847,106 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
 }
 
 
+/* LINKED LIST EXPLORER */
+
+.list-demo {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid rgba(167,139,250,.2);
+  border-radius: 14px;
+  background: rgba(8,11,20,.35);
+}
+
+.list-status {
+  min-height: 38px;
+  margin-bottom: 14px;
+  color: var(--muted,#a0a8ba);
+  font-size: .82rem;
+}
+
+.list-visual {
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  border: 2px dashed rgba(167,139,250,.3);
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.list-empty {
+  margin: auto;
+  color: var(--muted,#a0a8ba);
+}
+
+.list-node {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.list-node-value {
+  padding: 12px;
+  border: 1px solid #a78bfa;
+  border-radius: 8px;
+  background: rgba(167,139,250,.18);
+  color: var(--text,#fff);
+  font-weight: 600;
+}
+
+.list-arrow {
+  color: #67e8f9;
+  font-weight: bold;
+}
+
+.list-null {
+  color: #67e8f9;
+  font-size: .8rem;
+}
+
+.list-demo input {
+  width: 100%;
+  padding: 11px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(167,139,250,.3);
+  background: var(--bg,#080b14);
+  color: var(--text,#fff);
+  font: inherit;
+}
+
+.list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.list-actions button {
+  flex: 1 1 80px;
+  padding: 9px;
+  border: 1px solid rgba(167,139,250,.3);
+  border-radius: 8px;
+  background: rgba(167,139,250,.12);
+  color: var(--text,#fff);
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer;
+}
+
+.list-actions button:hover {
+  background: #a78bfa;
+  color: #080b14;
+}
+
+.list-count {
+  margin-top: 12px;
+  color: var(--muted,#a0a8ba);
+  font-size: .8rem;
+}
+
 
 </style>
 </head>
@@ -1479,12 +1579,36 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
 </article>
 
 
-      <article class="lab-card reveal" data-category="ds">
-        <span class="lab-number">LAB 12</span>
-        <h3>Linked List Explorer</h3>
-        <p>Understand nodes, pointers, insertion, and deletion.</p>
-        <span class="lab-tag">Data Structures</span>
-      </article>
+      
+<article class="lab-card reveal" data-category="ds">
+  <span class="lab-number">LAB 12</span>
+  <h3>Linked List Explorer</h3>
+  <p>Explore nodes, links, insertion, and deletion in a singly linked list.</p>
+
+  <div class="list-demo" data-list-widget>
+    <div class="list-status" data-list-status aria-live="polite">
+      Your linked list is empty.
+    </div>
+
+    <div class="list-visual" data-list-visual aria-live="polite">
+      <span class="list-empty">HEAD → NULL</span>
+    </div>
+
+    <input type="text" data-list-input maxlength="12"
+      placeholder="Enter node value" aria-label="New node value">
+
+    <div class="list-actions">
+      <button type="button" data-list-add>Add Node</button>
+      <button type="button" data-list-remove>Remove Last</button>
+      <button type="button" data-list-reset>Reset</button>
+    </div>
+
+    <div class="list-count" data-list-count>Nodes: 0</div>
+  </div>
+
+  <span class="lab-tag">Data Structures · Linked List</span>
+</article>
+
 
       <article class="lab-card reveal" data-category="ds">
         <span class="lab-number">LAB 13</span>
@@ -1841,6 +1965,98 @@ document.querySelectorAll("[data-queue-widget]").forEach((widget) => {
   renderQueue();
 });
 
+
+// LINKED LIST EXPLORER FUNCTIONALITY
+
+document.querySelectorAll("[data-list-widget]").forEach((widget) => {
+  const nodes = [];
+  const input = widget.querySelector("[data-list-input]");
+  const visual = widget.querySelector("[data-list-visual]");
+  const status = widget.querySelector("[data-list-status]");
+  const count = widget.querySelector("[data-list-count]");
+
+  function renderList() {
+    visual.innerHTML = "";
+
+    if (nodes.length === 0) {
+      const empty = document.createElement("span");
+      empty.className = "list-empty";
+      empty.textContent = "HEAD → NULL";
+      visual.appendChild(empty);
+    } else {
+      nodes.forEach((value, index) => {
+        const node = document.createElement("div");
+        node.className = "list-node";
+
+        const box = document.createElement("span");
+        box.className = "list-node-value";
+        box.textContent = (index === 0 ? "HEAD: " : "") + value;
+
+        node.appendChild(box);
+
+        const arrow = document.createElement("span");
+        arrow.className = "list-arrow";
+        arrow.textContent = "→";
+        node.appendChild(arrow);
+
+        visual.appendChild(node);
+      });
+
+      const nullLabel = document.createElement("span");
+      nullLabel.className = "list-null";
+      nullLabel.textContent = "NULL";
+      visual.appendChild(nullLabel);
+    }
+
+    count.textContent = "Nodes: " + nodes.length;
+  }
+
+  widget.querySelector("[data-list-add]").addEventListener("click", () => {
+    const value = input.value.trim();
+
+    if (!value) {
+      status.textContent = "Enter a value before adding a node.";
+      input.focus();
+      return;
+    }
+
+    if (nodes.length >= 8) {
+      status.textContent = "Maximum capacity of 8 nodes reached.";
+      return;
+    }
+
+    nodes.push(value);
+    input.value = "";
+    status.textContent = "Added node: " + value;
+    renderList();
+    input.focus();
+  });
+
+  widget.querySelector("[data-list-remove]").addEventListener("click", () => {
+    if (nodes.length === 0) {
+      status.textContent = "List is empty. Nothing to remove.";
+      return;
+    }
+
+    const removed = nodes.pop();
+    status.textContent = "Removed node: " + removed;
+    renderList();
+  });
+
+  widget.querySelector("[data-list-reset]").addEventListener("click", () => {
+    nodes.length = 0;
+    status.textContent = "Linked list reset.";
+    renderList();
+  });
+
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      widget.querySelector("[data-list-add]").click();
+    }
+  });
+
+  renderList();
+});
 
 </script>
 </body>
