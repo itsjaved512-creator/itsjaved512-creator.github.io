@@ -2127,6 +2127,173 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
     padding: 11px;
   }
 }
+
+/* DATA VISUALIZATION STUDIO */
+.viz-widget {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid rgba(103,232,249,.2);
+  border-radius: 14px;
+  background: rgba(13,18,32,.75);
+}
+
+.viz-label {
+  display: block;
+  margin: 12px 0 7px;
+  color: #67e8f9;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.viz-input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid rgba(103,232,249,.22);
+  border-radius: 9px;
+  background: #080b14;
+  color: #e5e7eb;
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.viz-input:focus {
+  border-color: #67e8f9;
+}
+
+.viz-widget textarea {
+  resize: vertical;
+}
+
+.viz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.viz-btn {
+  padding: 9px 12px;
+  border: 1px solid rgba(103,232,249,.3);
+  border-radius: 8px;
+  background: rgba(103,232,249,.07);
+  color: #a5f3fc;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.viz-btn:hover {
+  background: rgba(103,232,249,.18);
+  transform: translateY(-1px);
+}
+
+.viz-primary {
+  background: #0891b2;
+  color: #fff;
+  border-color: #0891b2;
+}
+
+.viz-primary:hover {
+  background: #0e7490;
+}
+
+.viz-message {
+  min-height: 18px;
+  margin: 12px 0;
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.viz-chart-container {
+  width: 100%;
+  min-height: 260px;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 1px solid rgba(103,232,249,.13);
+  border-radius: 10px;
+  background: rgba(8,11,20,.8);
+}
+
+.viz-canvas {
+  display: block;
+  width: 100%;
+  height: 260px;
+}
+
+.viz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 14px;
+  margin-top: 12px;
+}
+
+.viz-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #cbd5e1;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.viz-legend-color {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 3px;
+}
+
+.viz-explanation {
+  margin-top: 14px;
+  padding: 13px;
+  border: 1px solid rgba(167,139,250,.13);
+  border-radius: 9px;
+  background: rgba(167,139,250,.05);
+}
+
+.viz-explanation h4 {
+  margin: 0 0 10px;
+  color: #c4b5fd;
+  font-size: 12px;
+}
+
+.viz-explanation ul {
+  margin: 0;
+  padding-left: 17px;
+}
+
+.viz-explanation li {
+  margin: 7px 0;
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.viz-explanation li strong {
+  color: #c4b5fd;
+}
+
+.viz-note {
+  margin: 12px 0 0;
+  color: #67e8f9;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .viz-widget {
+    padding: 11px;
+  }
+
+  .viz-chart-container {
+    padding: 5px;
+  }
+}
 </style>
 </head>
 
@@ -3013,12 +3180,67 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
   </div>
 </article>
 
-      <article class="lab-card reveal" data-category="data">
-        <span class="lab-number">LAB 08</span>
-        <h3>Data Visualization Studio</h3>
-        <p>Explore how numerical data can be represented through charts.</p>
-        <span class="lab-tag">Data Visualization</span>
-      </article>
+      <article class="lab-card" data-category="data">
+  <div class="lab-card-top">
+    <span class="lab-number">LAB 8</span>
+    <span class="lab-tag">Data & Statistics</span>
+  </div>
+
+  <div class="lab-icon">📈</div>
+  <h3>Data Visualization Studio</h3>
+  <p>Transform numerical data into charts and discover patterns through visualization.</p>
+
+  <div class="viz-widget" data-viz-widget>
+    <label class="viz-label">Category labels</label>
+    <input class="viz-input" data-viz-labels
+      type="text" placeholder="Example: Jan, Feb, Mar, Apr">
+
+    <label class="viz-label">Numerical values</label>
+    <textarea class="viz-input" data-viz-values rows="2"
+      placeholder="Example: 25, 40, 30, 55"></textarea>
+
+    <label class="viz-label">Choose chart type</label>
+    <select class="viz-input" data-viz-type>
+      <option value="bar">Bar Chart</option>
+      <option value="line">Line Chart</option>
+      <option value="pie">Pie Chart</option>
+    </select>
+
+    <div class="viz-actions">
+      <button type="button" class="viz-btn viz-primary" data-viz-generate>
+        Generate Chart
+      </button>
+      <button type="button" class="viz-btn" data-viz-sample>
+        Load Sample
+      </button>
+      <button type="button" class="viz-btn" data-viz-clear>
+        Clear
+      </button>
+    </div>
+
+    <p class="viz-message" data-viz-message aria-live="polite">
+      Enter labels and values to create your first chart.
+    </p>
+
+    <div class="viz-chart-container">
+      <canvas class="viz-canvas" data-viz-canvas
+        role="img" aria-label="Data visualization chart">
+      </canvas>
+    </div>
+
+    <div class="viz-legend" data-viz-legend></div>
+
+    <div class="viz-explanation">
+      <h4>Understanding the charts</h4>
+      <ul>
+        <li><strong>Bar Chart:</strong> Compares values across categories.</li>
+        <li><strong>Line Chart:</strong> Shows trends and changes over time.</li>
+        <li><strong>Pie Chart:</strong> Displays how values contribute to a whole.</li>
+      </ul>
+      <p class="viz-note">This visualization is generated locally in your browser. No external service is used.</p>
+    </div>
+  </div>
+</article>
 
       <article class="lab-card reveal" data-category="data">
         <span class="lab-number">LAB 09</span>
@@ -5170,6 +5392,330 @@ document.querySelectorAll("[data-stats-widget]").forEach(widget => {
   typeSelect.addEventListener("change", () => {
     if (input.value.trim()) analyze();
   });
+});
+// DATA VISUALIZATION STUDIO
+document.querySelectorAll("[data-viz-widget]").forEach(widget => {
+  const labelsInput = widget.querySelector("[data-viz-labels]");
+  const valuesInput = widget.querySelector("[data-viz-values]");
+  const typeInput = widget.querySelector("[data-viz-type]");
+  const canvas = widget.querySelector("[data-viz-canvas]");
+  const message = widget.querySelector("[data-viz-message]");
+  const legend = widget.querySelector("[data-viz-legend]");
+
+  const ctx = canvas.getContext("2d");
+
+  const colors = [
+    "#8b5cf6", "#06b6d4", "#3b82f6", "#ec4899",
+    "#10b981", "#f59e0b", "#a78bfa", "#f97316",
+    "#14b8a6", "#6366f1", "#e879f9", "#84cc16"
+  ];
+
+  let currentData = null;
+
+  function prepareCanvas() {
+    const width = Math.max(canvas.clientWidth, 200);
+    const height = 260;
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    return { width, height };
+  }
+
+  function clearChart() {
+    const { width, height } = prepareCanvas();
+    ctx.clearRect(0, 0, width, height);
+    legend.innerHTML = "";
+    currentData = null;
+    canvas.setAttribute("aria-label", "Empty chart");
+  }
+
+  function showLegend(labels, type) {
+    legend.innerHTML = "";
+
+    labels.forEach((label, index) => {
+      const item = document.createElement("div");
+      item.className = "viz-legend-item";
+
+      const color = document.createElement("span");
+      color.className = "viz-legend-color";
+      color.style.background = type === "pie"
+        ? colors[index % colors.length]
+        : colors[0];
+
+      const text = document.createElement("span");
+      text.textContent = label;
+
+      item.append(color, text);
+      legend.appendChild(item);
+    });
+  }
+
+  function drawBar(labels, values, width, height) {
+    const left = 43;
+    const right = 15;
+    const top = 15;
+    const bottom = 45;
+
+    const chartWidth = width - left - right;
+    const chartHeight = height - top - bottom;
+
+    const minValue = Math.min(0, ...values);
+    const maxValue = Math.max(0, ...values);
+    const span = maxValue - minValue || 1;
+    const zeroY = top + (maxValue / span) * chartHeight;
+
+    ctx.font = "10px Arial";
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#94a3b8";
+    ctx.strokeStyle = "rgba(148,163,184,.18)";
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i <= 4; i++) {
+      const value = maxValue - (span * i / 4);
+      const y = top + chartHeight * i / 4;
+
+      ctx.beginPath();
+      ctx.moveTo(left, y);
+      ctx.lineTo(width - right, y);
+      ctx.stroke();
+
+      ctx.fillText(value.toFixed(1), left - 7, y + 3);
+    }
+
+    const slot = chartWidth / values.length;
+    const barWidth = Math.min(38, slot * 0.65);
+
+    values.forEach((value, index) => {
+      const x = left + slot * index + (slot - barWidth) / 2;
+      const valueY = top + ((maxValue - value) / span) * chartHeight;
+
+      ctx.fillStyle = colors[0];
+      ctx.beginPath();
+      ctx.roundRect(
+        x,
+        Math.min(valueY, zeroY),
+        barWidth,
+        Math.max(Math.abs(zeroY - valueY), 1),
+        4
+      );
+      ctx.fill();
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.textAlign = "center";
+      ctx.font = "10px Arial";
+      ctx.fillText(value, x + barWidth / 2, valueY - 7);
+
+      ctx.fillStyle = "#94a3b8";
+      const label = labels[index].length > 8
+        ? labels[index].slice(0, 7) + "…"
+        : labels[index];
+
+      ctx.fillText(label, x + barWidth / 2, height - 15);
+    });
+  }
+
+  function drawLine(labels, values, width, height) {
+    const left = 43;
+    const right = 15;
+    const top = 15;
+    const bottom = 45;
+
+    const chartWidth = width - left - right;
+    const chartHeight = height - top - bottom;
+
+    const minValue = Math.min(0, ...values);
+    const maxValue = Math.max(0, ...values);
+    const span = maxValue - minValue || 1;
+
+    const points = values.map((value, index) => ({
+      x: values.length === 1
+        ? left + chartWidth / 2
+        : left + index * chartWidth / (values.length - 1),
+      y: top + ((maxValue - value) / span) * chartHeight
+    }));
+
+    ctx.strokeStyle = "rgba(148,163,184,.18)";
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "10px Arial";
+    ctx.textAlign = "right";
+
+    for (let i = 0; i <= 4; i++) {
+      const value = maxValue - span * i / 4;
+      const y = top + chartHeight * i / 4;
+
+      ctx.beginPath();
+      ctx.moveTo(left, y);
+      ctx.lineTo(width - right, y);
+      ctx.stroke();
+
+      ctx.fillText(value.toFixed(1), left - 7, y + 3);
+    }
+
+    ctx.strokeStyle = colors[1];
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+
+    points.forEach((point, index) => {
+      if (index === 0) ctx.moveTo(point.x, point.y);
+      else ctx.lineTo(point.x, point.y);
+    });
+
+    ctx.stroke();
+
+    points.forEach((point, index) => {
+      ctx.fillStyle = colors[1];
+      ctx.beginPath();
+      ctx.arc(point.x, point.y, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.textAlign = "center";
+      ctx.fillText(values[index], point.x, point.y - 10);
+
+      ctx.fillStyle = "#94a3b8";
+      const label = labels[index].length > 8
+        ? labels[index].slice(0, 7) + "…"
+        : labels[index];
+
+      ctx.fillText(label, point.x, height - 15);
+    });
+  }
+
+  function drawPie(labels, values, width, height) {
+    const total = values.reduce((sum, value) => sum + value, 0);
+
+    if (total <= 0) {
+      throw new Error("Pie chart values must add up to more than zero.");
+    }
+
+    const radius = Math.min(width * 0.27, 88);
+    const centerX = width / 2;
+    const centerY = height / 2;
+
+    let angle = -Math.PI / 2;
+
+    values.forEach((value, index) => {
+      const slice = (value / total) * Math.PI * 2;
+
+      ctx.beginPath();
+      ctx.moveTo(centerX, centerY);
+      ctx.arc(centerX, centerY, radius, angle, angle + slice);
+      ctx.closePath();
+
+      ctx.fillStyle = colors[index % colors.length];
+      ctx.fill();
+
+      if (slice > 0.2) {
+        const middleAngle = angle + slice / 2;
+        const labelX = centerX + Math.cos(middleAngle) * radius * 0.65;
+        const labelY = centerY + Math.sin(middleAngle) * radius * 0.65;
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 10px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText(
+          Math.round(value / total * 100) + "%",
+          labelX,
+          labelY
+        );
+      }
+
+      angle += slice;
+    });
+  }
+
+  function generate() {
+    const labels = labelsInput.value.split(",").map(v => v.trim());
+    const rawValues = valuesInput.value.split(/[,;\s]+/).filter(Boolean);
+    const values = rawValues.map(Number);
+    const type = typeInput.value;
+
+    if (
+      !labelsInput.value.trim() ||
+      !valuesInput.value.trim() ||
+      labels.some(label => !label) ||
+      values.some(value => !Number.isFinite(value))
+    ) {
+      message.textContent = "Please provide valid labels and numerical values.";
+      clearChart();
+      return;
+    }
+
+    if (labels.length !== values.length) {
+      message.textContent = "The number of labels must match the number of values.";
+      clearChart();
+      return;
+    }
+
+    if (values.length > 12) {
+      message.textContent = "Please use no more than 12 data points.";
+      clearChart();
+      return;
+    }
+
+    if (type === "pie" && values.some(value => value < 0)) {
+      message.textContent = "Pie charts cannot display negative values.";
+      clearChart();
+      return;
+    }
+
+    try {
+      const { width, height } = prepareCanvas();
+      ctx.clearRect(0, 0, width, height);
+
+      if (type === "bar") {
+        drawBar(labels, values, width, height);
+      } else if (type === "line") {
+        drawLine(labels, values, width, height);
+      } else {
+        drawPie(labels, values, width, height);
+      }
+
+      currentData = { labels, values, type };
+      showLegend(labels, type);
+
+      canvas.setAttribute(
+        "aria-label",
+        `${type} chart: ${labels.map((label, i) => `${label}: ${values[i]}`).join(", ")}`
+      );
+
+      message.textContent =
+        `${type.charAt(0).toUpperCase() + type.slice(1)} chart generated successfully with ${values.length} data points.`;
+
+    } catch (error) {
+      clearChart();
+      message.textContent = error.message;
+    }
+  }
+
+  widget.querySelector("[data-viz-generate]")
+    .addEventListener("click", generate);
+
+  widget.querySelector("[data-viz-sample]")
+    .addEventListener("click", () => {
+      labelsInput.value = "Jan, Feb, Mar, Apr, May";
+      valuesInput.value = "25, 40, 30, 55, 70";
+      typeInput.value = "bar";
+      generate();
+    });
+
+  widget.querySelector("[data-viz-clear]")
+    .addEventListener("click", () => {
+      labelsInput.value = "";
+      valuesInput.value = "";
+      clearChart();
+      message.textContent = "Chart cleared. Enter new data to begin.";
+    });
+
+  window.addEventListener("resize", () => {
+    if (currentData) generate();
+  });
+
+  clearChart();
 });
 </script>
 </body>
