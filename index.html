@@ -1068,6 +1068,140 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
   line-height: 1.6;
 }
 
+/* SORTING ALGORITHM VISUALIZER */
+
+.sort-demo {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid rgba(167,139,250,.2);
+  border-radius: 14px;
+  background: rgba(8,11,20,.35);
+}
+
+.sort-status {
+  min-height: 38px;
+  margin-bottom: 14px;
+  color: var(--muted,#a0a8ba);
+  font-size: .82rem;
+}
+
+.sort-label {
+  display: block;
+  color: var(--muted,#a0a8ba);
+  font-size: .82rem;
+  margin-bottom: 14px;
+}
+
+.sort-label select {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(167,139,250,.3);
+  background: var(--bg,#080b14);
+  color: var(--text,#fff);
+  font: inherit;
+}
+
+.sort-bars {
+  height: 190px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 8px;
+  border: 2px dashed rgba(167,139,250,.3);
+  border-radius: 10px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.sort-bar {
+  flex: 1;
+  max-width: 34px;
+  min-width: 8px;
+  border-radius: 5px 5px 0 0;
+  background: rgba(167,139,250,.65);
+  position: relative;
+  transition: height .16s ease, background .16s ease;
+}
+
+.sort-bar.comparing {
+  background: #fbbf24;
+}
+
+.sort-bar.sorted {
+  background: #34d399;
+}
+
+.sort-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: var(--muted,#a0a8ba);
+  font-size: .72rem;
+}
+
+.sort-legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sort-dot {
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+  border-radius: 50%;
+}
+
+.sort-default { background: #a78bfa; }
+.sort-active { background: #fbbf24; }
+.sort-sorted { background: #34d399; }
+
+.sort-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sort-actions button {
+  flex: 1 1 85px;
+  padding: 9px;
+  border: 1px solid rgba(167,139,250,.3);
+  border-radius: 8px;
+  background: rgba(167,139,250,.12);
+  color: var(--text,#fff);
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+}
+
+.sort-actions button:hover:not(:disabled) {
+  background: #a78bfa;
+  color: #080b14;
+}
+
+.sort-actions button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.sort-stats {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  color: var(--muted,#a0a8ba);
+  font-size: .8rem;
+}
+
+.sort-stats strong {
+  color: var(--text,#fff);
+}
 
 </style>
 </head>
@@ -1762,12 +1896,49 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
 </article>
 
 
-      <article class="lab-card reveal" data-category="ds">
-        <span class="lab-number">LAB 14</span>
-        <h3>Sorting Algorithm Visualizer</h3>
-        <p>Explore sorting algorithms and compare how they organize data.</p>
-        <span class="lab-tag">Algorithms</span>
-      </article>
+      
+<article class="lab-card reveal" data-category="ds">
+  <span class="lab-number">LAB 14</span>
+  <h3>Sorting Algorithm Visualizer</h3>
+  <p>Watch sorting algorithms compare and rearrange values step by step.</p>
+
+  <div class="sort-demo" data-sort-widget>
+    <div class="sort-status" data-sort-status aria-live="polite">
+      Generate an array or start sorting.
+    </div>
+
+    <label class="sort-label">
+      Choose Algorithm
+      <select data-sort-algorithm>
+        <option value="bubble">Bubble Sort</option>
+        <option value="selection">Selection Sort</option>
+        <option value="insertion">Insertion Sort</option>
+      </select>
+    </label>
+
+    <div class="sort-bars" data-sort-bars aria-label="Array visualization"></div>
+
+    <div class="sort-legend">
+      <span><i class="sort-dot sort-default"></i> Unsorted</span>
+      <span><i class="sort-dot sort-active"></i> Comparing</span>
+      <span><i class="sort-dot sort-sorted"></i> Sorted</span>
+    </div>
+
+    <div class="sort-actions">
+      <button type="button" data-sort-generate>New Array</button>
+      <button type="button" data-sort-start>Start Sorting</button>
+      <button type="button" data-sort-reset>Reset</button>
+    </div>
+
+    <div class="sort-stats">
+      <div>Comparisons: <strong data-sort-comparisons>0</strong></div>
+      <div>Moves: <strong data-sort-moves>0</strong></div>
+    </div>
+  </div>
+
+  <span class="lab-tag">Data Structures · Sorting Algorithms</span>
+</article>
+
 
     </div>
 
@@ -2390,6 +2561,271 @@ document.querySelectorAll("[data-bst-widget]").forEach((widget) => {
   });
 
   renderTree();
+});
+
+
+// SORTING ALGORITHM VISUALIZER
+
+document.querySelectorAll("[data-sort-widget]").forEach((widget) => {
+  const bars = widget.querySelector("[data-sort-bars]");
+  const status = widget.querySelector("[data-sort-status]");
+  const algorithm = widget.querySelector("[data-sort-algorithm]");
+  const comparisonsDisplay = widget.querySelector("[data-sort-comparisons]");
+  const movesDisplay = widget.querySelector("[data-sort-moves]");
+
+  const startButton = widget.querySelector("[data-sort-start]");
+  const generateButton = widget.querySelector("[data-sort-generate]");
+  const resetButton = widget.querySelector("[data-sort-reset]");
+
+  let original = [];
+  let values = [];
+  let running = false;
+  let runId = 0;
+  let comparisons = 0;
+  let moves = 0;
+
+  function generateArray() {
+    return Array.from(
+      { length: 12 },
+      () => Math.floor(Math.random() * 85) + 10
+    );
+  }
+
+  function renderBars(active = [], sorted = []) {
+    bars.innerHTML = "";
+
+    const max = Math.max(...values, 1);
+
+    values.forEach((value, index) => {
+      const bar = document.createElement("div");
+      bar.className = "sort-bar";
+      bar.style.height = (value / max * 100) + "%";
+      bar.title = "Value: " + value;
+
+      if (sorted.includes(index)) {
+        bar.classList.add("sorted");
+      } else if (active.includes(index)) {
+        bar.classList.add("comparing");
+      }
+
+      bars.appendChild(bar);
+    });
+  }
+
+  function updateStats() {
+    comparisonsDisplay.textContent = comparisons;
+    movesDisplay.textContent = moves;
+  }
+
+  function resetCounters() {
+    comparisons = 0;
+    moves = 0;
+    updateStats();
+  }
+
+  function setControls(disabled) {
+    algorithm.disabled = disabled;
+    generateButton.disabled = disabled;
+    resetButton.disabled = disabled;
+    startButton.disabled = disabled;
+  }
+
+  function addFrame(array, active, sorted, message, comparison, move) {
+    return {
+      array: [...array],
+      active: [...active],
+      sorted: [...sorted],
+      message,
+      comparison,
+      move
+    };
+  }
+
+  function createFrames() {
+    const array = [...values];
+    const frames = [];
+    let comparison = 0;
+    let move = 0;
+    const sorted = [];
+
+    const type = algorithm.value;
+
+    if (type === "bubble") {
+      for (let i = 0; i < array.length - 1; i++) {
+        for (let j = 0; j < array.length - i - 1; j++) {
+          comparison++;
+
+          frames.push(addFrame(
+            array, [j, j + 1], sorted,
+            "Comparing " + array[j] + " and " + array[j + 1],
+            comparison, move
+          ));
+
+          if (array[j] > array[j + 1]) {
+            [array[j], array[j + 1]] = [array[j + 1], array[j]];
+            move++;
+
+            frames.push(addFrame(
+              array, [j, j + 1], sorted,
+              "Swapped two elements.",
+              comparison, move
+            ));
+          }
+        }
+
+        sorted.push(array.length - 1 - i);
+      }
+
+    } else if (type === "selection") {
+      for (let i = 0; i < array.length - 1; i++) {
+        let min = i;
+
+        for (let j = i + 1; j < array.length; j++) {
+          comparison++;
+
+          frames.push(addFrame(
+            array, [min, j], sorted,
+            "Finding the smallest remaining element.",
+            comparison, move
+          ));
+
+          if (array[j] < array[min]) min = j;
+        }
+
+        if (min !== i) {
+          [array[i], array[min]] = [array[min], array[i]];
+          move++;
+        }
+
+        sorted.push(i);
+
+        frames.push(addFrame(
+          array, [i, min], sorted,
+          "Placed the next smallest element.",
+          comparison, move
+        ));
+      }
+
+    } else if (type === "insertion") {
+      for (let i = 1; i < array.length; i++) {
+        const key = array[i];
+        let j = i - 1;
+
+        while (j >= 0) {
+          comparison++;
+
+          frames.push(addFrame(
+            array, [j, j + 1], sorted,
+            "Comparing the current value with the sorted section.",
+            comparison, move
+          ));
+
+          if (array[j] <= key) break;
+
+          array[j + 1] = array[j];
+          move++;
+
+          frames.push(addFrame(
+            array, [j, j + 1], sorted,
+            "Shifting an element to the right.",
+            comparison, move
+          ));
+
+          j--;
+        }
+
+        array[j + 1] = key;
+        move++;
+
+        frames.push(addFrame(
+          array, [j + 1], sorted,
+          "Inserted " + key + " into its correct position.",
+          comparison, move
+        ));
+
+        sorted.push(...Array.from({ length: i }, (_, k) => k));
+      }
+    }
+
+    frames.push(addFrame(
+      array,
+      [],
+      array.map((_, index) => index),
+      "Sorting complete! The array is now sorted.",
+      comparison,
+      move
+    ));
+
+    return frames;
+  }
+
+  function wait(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  async function startSorting() {
+    if (running) return;
+
+    running = true;
+    const currentRun = ++runId;
+    setControls(true);
+    resetCounters();
+
+    const frames = createFrames();
+    status.textContent = "Sorting in progress...";
+
+    for (const frame of frames) {
+      if (currentRun !== runId) return;
+
+      values = frame.array;
+      comparisons = frame.comparison;
+      moves = frame.move;
+
+      renderBars(frame.active, frame.sorted);
+      updateStats();
+      status.textContent = frame.message;
+
+      await wait(350);
+    }
+
+    if (currentRun === runId) {
+      running = false;
+      setControls(false);
+      startButton.textContent = "Sort Again";
+    }
+  }
+
+  function resetDemo() {
+    runId++;
+    running = false;
+    values = [...original];
+    resetCounters();
+    setControls(false);
+    startButton.textContent = "Start Sorting";
+    status.textContent = "Array reset. Ready to sort.";
+    renderBars();
+  }
+
+  function newArray() {
+    runId++;
+    running = false;
+    original = generateArray();
+    values = [...original];
+    resetCounters();
+    setControls(false);
+    startButton.textContent = "Start Sorting";
+    status.textContent = "New array generated.";
+    renderBars();
+  }
+
+  startButton.addEventListener("click", startSorting);
+  generateButton.addEventListener("click", newArray);
+  resetButton.addEventListener("click", resetDemo);
+
+  original = generateArray();
+  values = [...original];
+  renderBars();
+  updateStats();
 });
 
 </script>
