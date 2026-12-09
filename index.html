@@ -1203,6 +1203,104 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
   color: var(--text,#fff);
 }
 
+/* PROMPT ENGINEERING LAB */
+.prompt-demo {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid var(--border, rgba(255,255,255,.12));
+  border-radius: 14px;
+  background: rgba(255,255,255,.025);
+}
+
+.prompt-demo label {
+  display: block;
+  margin: 13px 0 7px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.prompt-demo select,
+.prompt-demo textarea {
+  width: 100%;
+  padding: 11px 12px;
+  color: var(--text);
+  background: var(--card, #111827);
+  border: 1px solid var(--border, rgba(255,255,255,.15));
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+}
+
+.prompt-demo textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.prompt-demo select:focus,
+.prompt-demo textarea:focus {
+  outline: 2px solid var(--purple, #a78bfa);
+  outline-offset: 2px;
+}
+
+.prompt-improve,
+.prompt-result-heading button {
+  margin-top: 13px;
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--purple, #a78bfa);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.prompt-improve:hover,
+.prompt-result-heading button:hover {
+  opacity: .85;
+}
+
+.prompt-result {
+  margin-top: 17px;
+  padding: 13px;
+  border-radius: 10px;
+  background: rgba(167,139,250,.08);
+  border: 1px solid rgba(167,139,250,.25);
+}
+
+.prompt-result-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.prompt-result-heading button {
+  margin: 0;
+  padding: 7px 12px;
+}
+
+.prompt-result pre {
+  margin: 13px 0 0;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.prompt-feedback {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
 </style>
 </head>
 
@@ -1695,12 +1793,48 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
     <div class="lab-grid">
 
       <!-- AI LABS -->
-      <article class="lab-card reveal" data-category="ai">
-        <span class="lab-number">LAB 01</span>
-        <h3>Prompt Engineering Lab</h3>
-        <p>Experiment with prompt structures and improve instructions for AI systems.</p>
-        <span class="lab-tag">Prompt Engineering</span>
-      </article>
+      
+<article class="lab-card" data-category="ai">
+  <div class="lab-card-top">
+    <span class="lab-number">LAB 01</span>
+    <span class="lab-tag">Interactive</span>
+  </div>
+  <div class="lab-icon">✍️</div>
+  <h3>Prompt Engineering Lab</h3>
+  <p>Build, structure, and improve prompts using practical prompt engineering techniques.</p>
+
+  <div class="prompt-demo" data-prompt-widget>
+    <label for="prompt-role">Choose a technique</label>
+    <select id="prompt-role" data-prompt-technique>
+      <option value="zero">Zero-shot</option>
+      <option value="one">One-shot</option>
+      <option value="few">Few-shot</option>
+      <option value="role">Role-based</option>
+      <option value="context">Contextual</option>
+    </select>
+
+    <label for="prompt-input">Your original prompt</label>
+    <textarea id="prompt-input" data-prompt-input rows="4"
+      placeholder="Example: Explain machine learning"></textarea>
+
+    <button type="button" class="prompt-improve" data-prompt-improve>
+      Improve My Prompt
+    </button>
+
+    <div class="prompt-result" data-prompt-result hidden>
+      <div class="prompt-result-heading">
+        <strong>Improved Prompt</strong>
+        <button type="button" data-prompt-copy>Copy</button>
+      </div>
+      <pre data-prompt-output></pre>
+    </div>
+
+    <p class="prompt-feedback" data-prompt-feedback aria-live="polite">
+      Write a prompt to get started.
+    </p>
+  </div>
+</article>
+
 
       <article class="lab-card reveal" data-category="ai">
         <span class="lab-number">LAB 02</span>
@@ -2826,6 +2960,53 @@ document.querySelectorAll("[data-sort-widget]").forEach((widget) => {
   values = [...original];
   renderBars();
   updateStats();
+});
+
+/* PROMPT ENGINEERING LAB */
+document.querySelectorAll("[data-prompt-widget]").forEach(widget => {
+  const technique = widget.querySelector("[data-prompt-technique]");
+  const input = widget.querySelector("[data-prompt-input]");
+  const improve = widget.querySelector("[data-prompt-improve]");
+  const result = widget.querySelector("[data-prompt-result]");
+  const output = widget.querySelector("[data-prompt-output]");
+  const feedback = widget.querySelector("[data-prompt-feedback]");
+  const copy = widget.querySelector("[data-prompt-copy]");
+
+  improve.addEventListener("click", () => {
+    const original = input.value.trim();
+
+    if (!original) {
+      feedback.textContent = "Please enter a prompt first.";
+      result.hidden = true;
+      input.focus();
+      return;
+    }
+
+    const instructions = {
+      zero: `Complete the following task clearly and accurately:\n\n${original}\n\nProvide a well-structured answer with relevant details and examples where useful.`,
+
+      one: `Complete the following task:\n\nExample:\nInput: Explain photosynthesis.\nOutput: Photosynthesis is the process through which plants use sunlight to make food.\n\nNow apply the same style to this task:\n${original}`,
+
+      few: `Complete the following task by following these examples:\n\nExample 1:\nTask: Define AI.\nResponse: AI enables machines to perform tasks that normally require human intelligence.\n\nExample 2:\nTask: Define ML.\nResponse: Machine Learning allows systems to learn patterns from data.\n\nYour task:\n${original}\n\nFollow the examples' concise and clear response style.`,
+
+      role: `Act as a knowledgeable subject-matter expert and helpful educator.\n\nYour task:\n${original}\n\nExplain your response clearly, use accurate information, and include practical examples where appropriate.`,
+
+      context: `Context: The audience needs a clear, practical, and understandable response.\n\nTask:\n${original}\n\nRequirements:\n- Use simple and precise language.\n- Organize the answer logically.\n- Include relevant real-world examples.\n- Avoid unnecessary complexity.`
+    };
+
+    output.textContent = instructions[technique.value];
+    result.hidden = false;
+    feedback.textContent = "Your prompt has been structured successfully.";
+  });
+
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(output.textContent);
+      feedback.textContent = "Improved prompt copied successfully.";
+    } catch {
+      feedback.textContent = "Copy was blocked by your browser. You can select and copy the text manually.";
+    }
+  });
 });
 
 </script>
