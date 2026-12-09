@@ -752,6 +752,102 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
 }
 
 
+/* QUEUE VISUALIZER */
+
+.queue-demo {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: 14px;
+  background: rgba(8, 11, 20, 0.35);
+}
+
+.queue-status {
+  min-height: 38px;
+  margin-bottom: 14px;
+  color: var(--muted, #a0a8ba);
+  font-size: 0.82rem;
+}
+
+.queue-visual {
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 12px;
+  overflow-x: auto;
+  border: 2px dashed rgba(167, 139, 250, 0.3);
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.queue-empty {
+  margin: auto;
+  color: var(--muted, #a0a8ba);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.queue-element {
+  min-width: 58px;
+  padding: 13px 10px;
+  text-align: center;
+  border-radius: 8px;
+  background: rgba(167, 139, 250, 0.18);
+  border: 1px solid #a78bfa;
+  color: var(--text, #fff);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.queue-element.is-front {
+  border-color: #67e8f9;
+  background: rgba(103, 232, 249, 0.14);
+}
+
+.queue-demo input {
+  width: 100%;
+  padding: 11px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  background: var(--bg, #080b14);
+  color: var(--text, #fff);
+  font: inherit;
+}
+
+.queue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.queue-actions button {
+  flex: 1 1 65px;
+  padding: 9px 10px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 8px;
+  background: rgba(167, 139, 250, 0.12);
+  color: var(--text, #fff);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.queue-actions button:hover {
+  background: #a78bfa;
+  color: #080b14;
+}
+
+.queue-count {
+  margin-top: 12px;
+  color: var(--muted, #a0a8ba);
+  font-size: 0.8rem;
+}
+
+
+
 </style>
 </head>
 
@@ -1346,12 +1442,42 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
 </article>
 
 
-      <article class="lab-card reveal" data-category="ds">
-        <span class="lab-number">LAB 11</span>
-        <h3>Queue Visualizer</h3>
-        <p>Explore enqueue, dequeue, and first-in-first-out operations.</p>
-        <span class="lab-tag">Data Structures</span>
-      </article>
+      
+<article class="lab-card reveal" data-category="ds">
+  <span class="lab-number">LAB 11</span>
+  <h3>Queue Visualizer</h3>
+  <p>Explore the First In, First Out (FIFO) principle through real queue operations.</p>
+
+  <div class="queue-demo" data-queue-widget>
+    <div class="queue-status" data-queue-status aria-live="polite">
+      Queue is empty. Enqueue an element to begin.
+    </div>
+
+    <div class="queue-visual" data-queue-visual aria-live="polite">
+      <span class="queue-empty">Your queue is empty</span>
+    </div>
+
+    <input
+      type="text"
+      data-queue-input
+      maxlength="12"
+      placeholder="Enter an element"
+      aria-label="Element to enqueue"
+    >
+
+    <div class="queue-actions">
+      <button type="button" data-queue-enqueue>Enqueue</button>
+      <button type="button" data-queue-dequeue>Dequeue</button>
+      <button type="button" data-queue-front>Front</button>
+      <button type="button" data-queue-reset>Reset</button>
+    </div>
+
+    <div class="queue-count" data-queue-count>Elements: 0</div>
+  </div>
+
+  <span class="lab-tag">Data Structures · FIFO</span>
+</article>
+
 
       <article class="lab-card reveal" data-category="ds">
         <span class="lab-number">LAB 12</span>
@@ -1620,6 +1746,99 @@ document.querySelectorAll("[data-stack-widget]").forEach((widget) => {
   });
 
   renderStack();
+});
+
+
+// QUEUE VISUALIZER FUNCTIONALITY
+
+document.querySelectorAll("[data-queue-widget]").forEach((widget) => {
+  const queue = [];
+  const input = widget.querySelector("[data-queue-input]");
+  const visual = widget.querySelector("[data-queue-visual]");
+  const status = widget.querySelector("[data-queue-status]");
+  const count = widget.querySelector("[data-queue-count]");
+
+  function renderQueue() {
+    visual.innerHTML = "";
+
+    if (queue.length === 0) {
+      const empty = document.createElement("span");
+      empty.className = "queue-empty";
+      empty.textContent = "Your queue is empty";
+      visual.appendChild(empty);
+    } else {
+      queue.forEach((value, index) => {
+        const element = document.createElement("div");
+        element.className = "queue-element";
+
+        if (index === 0) {
+          element.classList.add("is-front");
+          element.textContent = value + " (FRONT)";
+        } else {
+          element.textContent = value;
+        }
+
+        visual.appendChild(element);
+      });
+    }
+
+    count.textContent = "Elements: " + queue.length;
+  }
+
+  widget.querySelector("[data-queue-enqueue]").addEventListener("click", () => {
+    const value = input.value.trim();
+
+    if (!value) {
+      status.textContent = "Please enter an element first.";
+      input.focus();
+      return;
+    }
+
+    if (queue.length >= 8) {
+      status.textContent = "Queue is full. Maximum capacity is 8.";
+      return;
+    }
+
+    queue.push(value);
+    input.value = "";
+    status.textContent = "Enqueued " + value + " at the rear.";
+    renderQueue();
+    input.focus();
+  });
+
+  widget.querySelector("[data-queue-dequeue]").addEventListener("click", () => {
+    if (queue.length === 0) {
+      status.textContent = "Queue Underflow: Nothing to remove.";
+      return;
+    }
+
+    const removed = queue.shift();
+    status.textContent = "Dequeued " + removed + " from the front.";
+    renderQueue();
+  });
+
+  widget.querySelector("[data-queue-front]").addEventListener("click", () => {
+    if (queue.length === 0) {
+      status.textContent = "Queue is empty. Nothing at the front.";
+      return;
+    }
+
+    status.textContent = "Front element: " + queue[0];
+  });
+
+  widget.querySelector("[data-queue-reset]").addEventListener("click", () => {
+    queue.length = 0;
+    status.textContent = "Queue has been reset.";
+    renderQueue();
+  });
+
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      widget.querySelector("[data-queue-enqueue]").click();
+    }
+  });
+
+  renderQueue();
 });
 
 
