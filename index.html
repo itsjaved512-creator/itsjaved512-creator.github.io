@@ -1686,6 +1686,140 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
   line-height: 1.5;
 }
 
+/* RAG KNOWLEDGE ASSISTANT */
+.rag-demo {
+  margin-top: 18px;
+  padding: 15px;
+  border: 1px solid var(--border, rgba(255,255,255,.12));
+  border-radius: 14px;
+  background: rgba(255,255,255,.025);
+}
+
+.rag-demo label {
+  display: block;
+  margin: 13px 0 7px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.rag-demo textarea {
+  width: 100%;
+  padding: 10px;
+  color: var(--text);
+  background: var(--card, #111827);
+  border: 1px solid var(--border, rgba(255,255,255,.15));
+  border-radius: 8px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.rag-button {
+  margin-top: 9px;
+  padding: 10px 13px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--purple, #a78bfa);
+  color: white;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rag-button:hover {
+  opacity: .85;
+}
+
+.rag-library,
+.rag-answer,
+.rag-sources {
+  margin-top: 15px;
+  padding: 12px;
+  border: 1px solid var(--border, rgba(255,255,255,.1));
+  border-radius: 9px;
+  background: rgba(255,255,255,.035);
+}
+
+.rag-library > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.rag-library strong,
+.rag-sources strong {
+  color: var(--text);
+  font-size: 12px;
+}
+
+.rag-library > div:first-child span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.rag-documents,
+.rag-sources > div {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.rag-document-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid var(--border, rgba(255,255,255,.1));
+}
+
+.rag-document-item button {
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(239,68,68,.12);
+  color: #f87171;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.rag-answer {
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.rag-sources {
+  background: rgba(167,139,250,.06);
+}
+
+.rag-source-item {
+  padding: 8px 0;
+  border-top: 1px solid var(--border, rgba(255,255,255,.1));
+}
+
+.rag-source-item strong {
+  font-size: 11px;
+}
+
+.rag-source-item p {
+  margin: 5px 0 0;
+  font-size: 11px;
+}
+
+.rag-feedback {
+  margin: 11px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
 </style>
 </head>
 
@@ -2389,12 +2523,58 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
 </article>
 
 
-      <article class="lab-card reveal" data-category="ai">
-        <span class="lab-number">LAB 05</span>
-        <h3>RAG Knowledge Assistant</h3>
-        <p>Experiment with document retrieval and question answering concepts.</p>
-        <span class="lab-tag">Generative AI</span>
-      </article>
+      
+<article class="lab-card" data-category="ai">
+  <div class="lab-card-top">
+    <span class="lab-number">LAB 05</span>
+    <span class="lab-tag">Interactive</span>
+  </div>
+  <div class="lab-icon">📚</div>
+  <h3>RAG Knowledge Assistant</h3>
+  <p>Build a knowledge base, retrieve relevant information, and generate answers grounded in your documents.</p>
+
+  <div class="rag-demo" data-rag-widget>
+    <label for="rag-document">Add a knowledge document</label>
+    <textarea id="rag-document" data-rag-document rows="4"
+      placeholder="Paste your document content here..."></textarea>
+
+    <button type="button" data-rag-add class="rag-button">
+      Add to Knowledge Base
+    </button>
+
+    <div class="rag-library">
+      <div>
+        <strong>Knowledge Base</strong>
+        <span data-rag-count>0 documents</span>
+      </div>
+      <div data-rag-documents class="rag-documents">
+        No documents added yet.
+      </div>
+    </div>
+
+    <label for="rag-question">Ask a question</label>
+    <textarea id="rag-question" data-rag-question rows="2"
+      placeholder="Ask something about your documents..."></textarea>
+
+    <button type="button" data-rag-ask class="rag-button">
+      Retrieve & Answer
+    </button>
+
+    <div class="rag-answer" data-rag-answer aria-live="polite">
+      Your answer will appear here.
+    </div>
+
+    <div class="rag-sources">
+      <strong>Retrieved Sources</strong>
+      <div data-rag-sources>No sources retrieved yet.</div>
+    </div>
+
+    <p class="rag-feedback" data-rag-feedback>
+      Add documents before asking questions.
+    </p>
+  </div>
+</article>
+
 
       <!-- DATA & STATISTICS LABS -->
       <article class="lab-card reveal" data-category="data">
@@ -4033,6 +4213,187 @@ document.querySelectorAll("[data-ml-widget]").forEach(widget => {
 
   draw();
   updateCounts();
+});
+
+/* RAG KNOWLEDGE ASSISTANT */
+document.querySelectorAll("[data-rag-widget]").forEach(widget => {
+  const documentInput = widget.querySelector("[data-rag-document]");
+  const questionInput = widget.querySelector("[data-rag-question]");
+  const addButton = widget.querySelector("[data-rag-add]");
+  const askButton = widget.querySelector("[data-rag-ask]");
+  const count = widget.querySelector("[data-rag-count]");
+  const documentsView = widget.querySelector("[data-rag-documents]");
+  const answerView = widget.querySelector("[data-rag-answer]");
+  const sourcesView = widget.querySelector("[data-rag-sources]");
+  const feedback = widget.querySelector("[data-rag-feedback]");
+
+  let documents = [];
+
+  function tokenize(text) {
+    return text.toLowerCase()
+      .replace(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter(word => word.length > 2);
+  }
+
+  function renderDocuments() {
+    count.textContent = `${documents.length} documents`;
+
+    documentsView.replaceChildren();
+
+    if (!documents.length) {
+      documentsView.textContent = "No documents added yet.";
+      return;
+    }
+
+    documents.forEach((doc, index) => {
+      const item = document.createElement("div");
+      item.className = "rag-document-item";
+
+      const name = document.createElement("span");
+      name.textContent = doc.name;
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "Remove";
+      remove.addEventListener("click", () => {
+        documents.splice(index, 1);
+        renderDocuments();
+        answerView.textContent = "Knowledge base updated. Ask a new question.";
+        sourcesView.textContent = "No sources retrieved yet.";
+        feedback.textContent = "A document was removed from the knowledge base.";
+      });
+
+      item.append(name, remove);
+      documentsView.appendChild(item);
+    });
+  }
+
+  function addDocument() {
+    const content = documentInput.value.trim();
+
+    if (!content) {
+      feedback.textContent = "Please enter some document content.";
+      return;
+    }
+
+    if (documents.length >= 10) {
+      feedback.textContent = "Maximum limit: 10 documents.";
+      return;
+    }
+
+    documents.push({
+      name: `Document ${documents.length + 1}`,
+      content
+    });
+
+    documentInput.value = "";
+    renderDocuments();
+
+    answerView.textContent = "Document added. You can now ask a question.";
+    sourcesView.textContent = "No sources retrieved yet.";
+    feedback.textContent = "Knowledge base updated successfully.";
+  }
+
+  function retrieve(question) {
+    const questionWords = [...new Set(tokenize(question))];
+
+    if (!questionWords.length) return [];
+
+    return documents.map(doc => {
+      const passages = doc.content
+        .split(/(?<=[.!?])\s+|\n+/)
+        .map(text => text.trim())
+        .filter(Boolean);
+
+      const ranked = passages.map(text => {
+        const words = tokenize(text);
+        const uniqueWords = new Set(words);
+
+        const matches = questionWords.filter(word =>
+          uniqueWords.has(word)
+        ).length;
+
+        return {
+          text,
+          score: matches / questionWords.length
+        };
+      });
+
+      return {
+        name: doc.name,
+        passages: ranked
+          .filter(item => item.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 3)
+      };
+    })
+    .filter(doc => doc.passages.length)
+    .sort((a, b) =>
+      b.passages[0].score - a.passages[0].score
+    )
+    .slice(0, 3);
+  }
+
+  function askQuestion() {
+    const question = questionInput.value.trim();
+
+    if (!documents.length) {
+      feedback.textContent = "Add at least one document first.";
+      return;
+    }
+
+    if (!question) {
+      feedback.textContent = "Please enter a question.";
+      return;
+    }
+
+    const results = retrieve(question);
+    sourcesView.replaceChildren();
+
+    if (!results.length) {
+      answerView.textContent =
+        "I couldn't find relevant information in your knowledge base. Try using different keywords or adding a more relevant document.";
+
+      sourcesView.textContent = "No relevant sources found.";
+      feedback.textContent = "Retrieval completed, but no matching passages were found.";
+      return;
+    }
+
+    const passages = results.flatMap(doc =>
+      doc.passages.map(passage => ({
+        name: doc.name,
+        ...passage
+      }))
+    );
+
+    answerView.textContent =
+      "Based on your knowledge base:\n\n" +
+      passages.map(item => item.text).join("\n\n");
+
+    passages.forEach(item => {
+      const source = document.createElement("div");
+      source.className = "rag-source-item";
+
+      const title = document.createElement("strong");
+      title.textContent =
+        `${item.name} · Relevance: ${Math.round(item.score * 100)}%`;
+
+      const text = document.createElement("p");
+      text.textContent = item.text;
+
+      source.append(title, text);
+      sourcesView.appendChild(source);
+    });
+
+    feedback.textContent =
+      `Retrieved ${passages.length} relevant passage(s) from ${results.length} document(s).`;
+  }
+
+  addButton.addEventListener("click", addDocument);
+  askButton.addEventListener("click", askQuestion);
+
+  renderDocuments();
 });
 
 </script>
