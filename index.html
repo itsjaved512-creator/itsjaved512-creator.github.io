@@ -657,6 +657,101 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
   }
 }
 
+
+/* STACK VISUALIZER */
+
+.stack-demo {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: 14px;
+  background: rgba(8, 11, 20, 0.35);
+}
+
+.stack-status {
+  min-height: 38px;
+  color: var(--muted, #a0a8ba);
+  font-size: 0.82rem;
+  margin-bottom: 14px;
+}
+
+.stack-visual {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 12px;
+  border: 2px dashed rgba(167, 139, 250, 0.3);
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.stack-empty {
+  margin: auto;
+  color: var(--muted, #a0a8ba);
+  font-size: 0.85rem;
+}
+
+.stack-element {
+  width: 80%;
+  padding: 10px;
+  text-align: center;
+  border-radius: 7px;
+  background: rgba(167, 139, 250, 0.18);
+  border: 1px solid #a78bfa;
+  color: var(--text, #fff);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.stack-element.is-top {
+  border-color: #67e8f9;
+  background: rgba(103, 232, 249, 0.14);
+}
+
+.stack-demo input {
+  width: 100%;
+  padding: 11px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  background: var(--bg, #080b14);
+  color: var(--text, #fff);
+  font: inherit;
+}
+
+.stack-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stack-actions button {
+  flex: 1 1 65px;
+  padding: 9px 10px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 8px;
+  background: rgba(167, 139, 250, 0.12);
+  color: var(--text, #fff);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.stack-actions button:hover {
+  background: #a78bfa;
+  color: #080b14;
+}
+
+.stack-count {
+  margin-top: 12px;
+  color: var(--muted, #a0a8ba);
+  font-size: 0.8rem;
+}
+
+
 </style>
 </head>
 
@@ -1214,12 +1309,42 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
       </article>
 
       <!-- DATA STRUCTURES LABS -->
-      <article class="lab-card reveal" data-category="ds">
-        <span class="lab-number">LAB 10</span>
-        <h3>Stack Visualizer</h3>
-        <p>Understand push, pop, and last-in-first-out operations.</p>
-        <span class="lab-tag">Data Structures</span>
-      </article>
+      
+<article class="lab-card reveal" data-category="ds">
+  <span class="lab-number">LAB 10</span>
+  <h3>Stack Visualizer</h3>
+  <p>Explore the Last In, First Out (LIFO) principle through real stack operations.</p>
+
+  <div class="stack-demo" data-stack-widget>
+    <div class="stack-status" data-stack-status aria-live="polite">
+      Stack is empty. Push an element to begin.
+    </div>
+
+    <div class="stack-visual" data-stack-visual aria-live="polite">
+      <span class="stack-empty">Your stack is empty</span>
+    </div>
+
+    <input
+      type="text"
+      data-stack-input
+      maxlength="12"
+      placeholder="Enter an element"
+      aria-label="Element to push"
+    >
+
+    <div class="stack-actions">
+      <button type="button" data-stack-push>Push</button>
+      <button type="button" data-stack-pop>Pop</button>
+      <button type="button" data-stack-peek>Peek</button>
+      <button type="button" data-stack-reset>Reset</button>
+    </div>
+
+    <div class="stack-count" data-stack-count>Elements: 0</div>
+  </div>
+
+  <span class="lab-tag">Data Structures · LIFO</span>
+</article>
+
 
       <article class="lab-card reveal" data-category="ds">
         <span class="lab-number">LAB 11</span>
@@ -1404,6 +1529,99 @@ labFilters.forEach((button) => {
     });
   });
 });
+
+// STACK VISUALIZER FUNCTIONALITY
+
+document.querySelectorAll("[data-stack-widget]").forEach((widget) => {
+  const stack = [];
+  const input = widget.querySelector("[data-stack-input]");
+  const visual = widget.querySelector("[data-stack-visual]");
+  const status = widget.querySelector("[data-stack-status]");
+  const count = widget.querySelector("[data-stack-count]");
+
+  function renderStack() {
+    visual.innerHTML = "";
+
+    if (stack.length === 0) {
+      const empty = document.createElement("span");
+      empty.className = "stack-empty";
+      empty.textContent = "Your stack is empty";
+      visual.appendChild(empty);
+    } else {
+      stack.forEach((value, index) => {
+        const element = document.createElement("div");
+        element.className = "stack-element";
+
+        if (index === stack.length - 1) {
+          element.classList.add("is-top");
+          element.textContent = value + " (TOP)";
+        } else {
+          element.textContent = value;
+        }
+
+        visual.appendChild(element);
+      });
+    }
+
+    count.textContent = "Elements: " + stack.length;
+  }
+
+  widget.querySelector("[data-stack-push]").addEventListener("click", () => {
+    const value = input.value.trim();
+
+    if (!value) {
+      status.textContent = "Please enter an element first.";
+      input.focus();
+      return;
+    }
+
+    if (stack.length >= 8) {
+      status.textContent = "Stack is full. Maximum capacity is 8.";
+      return;
+    }
+
+    stack.push(value);
+    input.value = "";
+    status.textContent = "Pushed " + value + " onto the stack.";
+    renderStack();
+    input.focus();
+  });
+
+  widget.querySelector("[data-stack-pop]").addEventListener("click", () => {
+    if (stack.length === 0) {
+      status.textContent = "Stack Underflow: Nothing to remove.";
+      return;
+    }
+
+    const removed = stack.pop();
+    status.textContent = "Popped " + removed + " from the stack.";
+    renderStack();
+  });
+
+  widget.querySelector("[data-stack-peek]").addEventListener("click", () => {
+    if (stack.length === 0) {
+      status.textContent = "Stack is empty. Nothing to peek.";
+      return;
+    }
+
+    status.textContent = "Top element: " + stack[stack.length - 1];
+  });
+
+  widget.querySelector("[data-stack-reset]").addEventListener("click", () => {
+    stack.length = 0;
+    status.textContent = "Stack has been reset.";
+    renderStack();
+  });
+
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      widget.querySelector("[data-stack-push]").click();
+    }
+  });
+
+  renderStack();
+});
+
 
 </script>
 </body>
