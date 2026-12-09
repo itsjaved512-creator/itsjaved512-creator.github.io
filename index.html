@@ -948,6 +948,127 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
 }
 
 
+/* BINARY SEARCH TREE VISUALIZER */
+
+.bst-demo {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid rgba(167,139,250,.2);
+  border-radius: 14px;
+  background: rgba(8,11,20,.35);
+}
+
+.bst-status {
+  min-height: 38px;
+  margin-bottom: 14px;
+  color: var(--muted,#a0a8ba);
+  font-size: .82rem;
+}
+
+.bst-visual {
+  min-height: 180px;
+  overflow-x: auto;
+  padding: 16px 8px;
+  border: 2px dashed rgba(167,139,250,.3);
+  border-radius: 10px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.bst-empty {
+  margin: auto;
+  color: var(--muted,#a0a8ba);
+  font-size: .85rem;
+}
+
+.bst-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: max-content;
+}
+
+.bst-level {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  min-height: 45px;
+}
+
+.bst-node {
+  min-width: 34px;
+  height: 34px;
+  padding: 6px;
+  border: 1px solid #a78bfa;
+  border-radius: 50%;
+  background: rgba(167,139,250,.2);
+  color: var(--text,#fff);
+  text-align: center;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.bst-node.found {
+  background: #67e8f9;
+  border-color: #67e8f9;
+  color: #080b14;
+}
+
+.bst-connector {
+  height: 18px;
+  width: 2px;
+  background: #a78bfa;
+  margin: 0 auto;
+}
+
+.bst-demo input {
+  width: 100%;
+  padding: 11px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(167,139,250,.3);
+  background: var(--bg,#080b14);
+  color: var(--text,#fff);
+  font: inherit;
+}
+
+.bst-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bst-actions button {
+  flex: 1 1 75px;
+  padding: 9px;
+  border: 1px solid rgba(167,139,250,.3);
+  border-radius: 8px;
+  background: rgba(167,139,250,.12);
+  color: var(--text,#fff);
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer;
+}
+
+.bst-actions button:hover {
+  background: #a78bfa;
+  color: #080b14;
+}
+
+.bst-count,
+.bst-legend {
+  margin-top: 12px;
+  color: var(--muted,#a0a8ba);
+  font-size: .8rem;
+}
+
+.bst-legend {
+  line-height: 1.6;
+}
+
+
 </style>
 </head>
 
@@ -1610,12 +1731,36 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
 </article>
 
 
-      <article class="lab-card reveal" data-category="ds">
-        <span class="lab-number">LAB 13</span>
-        <h3>Binary Tree & BST Visualizer</h3>
-        <p>Explore tree structures, traversal, and binary search operations.</p>
-        <span class="lab-tag">Data Structures</span>
-      </article>
+      
+<article class="lab-card reveal" data-category="ds">
+  <span class="lab-number">LAB 13</span>
+  <h3>Binary Tree & BST Visualizer</h3>
+  <p>Build a Binary Search Tree, insert values, search nodes, and explore tree relationships.</p>
+
+  <div class="bst-demo" data-bst-widget>
+    <div class="bst-status" data-bst-status aria-live="polite">
+      Enter a number to build your tree.
+    </div>
+
+    <div class="bst-visual" data-bst-visual aria-live="polite">
+      <span class="bst-empty">Your tree is empty</span>
+    </div>
+
+    <input type="number" data-bst-input placeholder="Enter a number" aria-label="BST number">
+
+    <div class="bst-actions">
+      <button type="button" data-bst-insert>Insert</button>
+      <button type="button" data-bst-search>Search</button>
+      <button type="button" data-bst-reset>Reset</button>
+    </div>
+
+    <div class="bst-count" data-bst-count>Nodes: 0</div>
+    <div class="bst-legend">Left: smaller values | Right: larger values</div>
+  </div>
+
+  <span class="lab-tag">Data Structures · Binary Search Tree</span>
+</article>
+
 
       <article class="lab-card reveal" data-category="ds">
         <span class="lab-number">LAB 14</span>
@@ -2056,6 +2201,195 @@ document.querySelectorAll("[data-list-widget]").forEach((widget) => {
   });
 
   renderList();
+});
+
+
+// BINARY SEARCH TREE FUNCTIONALITY
+
+document.querySelectorAll("[data-bst-widget]").forEach((widget) => {
+  let root = null;
+  let nodeCount = 0;
+  let highlightedValue = null;
+
+  const input = widget.querySelector("[data-bst-input]");
+  const visual = widget.querySelector("[data-bst-visual]");
+  const status = widget.querySelector("[data-bst-status]");
+  const count = widget.querySelector("[data-bst-count]");
+
+  function insertNode(value) {
+    if (!root) {
+      root = { value, left: null, right: null };
+      return true;
+    }
+
+    let current = root;
+
+    while (true) {
+      if (value === current.value) return false;
+
+      if (value < current.value) {
+        if (!current.left) {
+          current.left = { value, left: null, right: null };
+          return true;
+        }
+        current = current.left;
+      } else {
+        if (!current.right) {
+          current.right = { value, left: null, right: null };
+          return true;
+        }
+        current = current.right;
+      }
+    }
+  }
+
+  function searchNode(value) {
+    let current = root;
+
+    while (current) {
+      if (current.value === value) return true;
+      current = value < current.value ? current.left : current.right;
+    }
+
+    return false;
+  }
+
+  function getLevels() {
+    if (!root) return [];
+
+    const levels = [];
+    let currentLevel = [root];
+
+    while (currentLevel.some(Boolean)) {
+      levels.push(currentLevel);
+
+      const nextLevel = [];
+
+      currentLevel.forEach((node) => {
+        nextLevel.push(node ? node.left : null);
+        nextLevel.push(node ? node.right : null);
+      });
+
+      currentLevel = nextLevel;
+    }
+
+    return levels;
+  }
+
+  function renderTree() {
+    visual.innerHTML = "";
+
+    if (!root) {
+      const empty = document.createElement("span");
+      empty.className = "bst-empty";
+      empty.textContent = "Your tree is empty";
+      visual.appendChild(empty);
+    } else {
+      const tree = document.createElement("div");
+      tree.className = "bst-tree";
+
+      const levels = getLevels();
+
+      levels.forEach((level, index) => {
+        if (index > 0) {
+          const connector = document.createElement("div");
+          connector.className = "bst-connector";
+          tree.appendChild(connector);
+        }
+
+        const row = document.createElement("div");
+        row.className = "bst-level";
+
+        level.forEach((node) => {
+          const circle = document.createElement("div");
+          circle.className = "bst-node";
+
+          if (node) {
+            circle.textContent = node.value;
+
+            if (node.value === highlightedValue) {
+              circle.classList.add("found");
+            }
+          } else {
+            circle.style.visibility = "hidden";
+            circle.textContent = "0";
+          }
+
+          row.appendChild(circle);
+        });
+
+        tree.appendChild(row);
+      });
+
+      visual.appendChild(tree);
+    }
+
+    count.textContent = "Nodes: " + nodeCount;
+  }
+
+  widget.querySelector("[data-bst-insert]").addEventListener("click", () => {
+    if (input.value.trim() === "") {
+      status.textContent = "Please enter a number.";
+      return;
+    }
+
+    const value = Number(input.value);
+
+    if (!Number.isSafeInteger(value)) {
+      status.textContent = "Enter a valid whole number.";
+      return;
+    }
+
+    if (nodeCount >= 7) {
+      status.textContent = "Demo limit reached: 7 nodes.";
+      return;
+    }
+
+    if (!insertNode(value)) {
+      status.textContent = "Value already exists in the tree.";
+      return;
+    }
+
+    nodeCount++;
+    highlightedValue = null;
+    status.textContent = "Inserted " + value + " successfully.";
+    input.value = "";
+    renderTree();
+  });
+
+  widget.querySelector("[data-bst-search]").addEventListener("click", () => {
+    if (input.value.trim() === "") {
+      status.textContent = "Enter a number to search.";
+      return;
+    }
+
+    const value = Number(input.value);
+
+    if (!Number.isSafeInteger(value)) {
+      status.textContent = "Enter a valid whole number.";
+      return;
+    }
+
+    const found = searchNode(value);
+    highlightedValue = found ? value : null;
+
+    status.textContent = found
+      ? "Found " + value + " in the tree."
+      : value + " was not found in the tree.";
+
+    renderTree();
+  });
+
+  widget.querySelector("[data-bst-reset]").addEventListener("click", () => {
+    root = null;
+    nodeCount = 0;
+    highlightedValue = null;
+    input.value = "";
+    status.textContent = "Tree has been reset.";
+    renderTree();
+  });
+
+  renderTree();
 });
 
 </script>
