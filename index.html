@@ -1301,6 +1301,136 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
   line-height: 1.5;
 }
 
+/* NEURAL NETWORK VISUALIZER */
+.nn-demo {
+  margin-top: 18px;
+  padding: 15px;
+  border: 1px solid var(--border, rgba(255,255,255,.12));
+  border-radius: 14px;
+  background: rgba(255,255,255,.025);
+}
+
+.nn-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.nn-inputs label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.nn-inputs input {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 9px;
+  color: var(--text);
+  background: var(--card, #111827);
+  border: 1px solid var(--border, rgba(255,255,255,.15));
+  border-radius: 8px;
+}
+
+.nn-network {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin: 22px 0;
+}
+
+.nn-layer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.nn-layer > span {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .7px;
+}
+
+.nn-node {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border: 1px solid var(--purple, #a78bfa);
+  border-radius: 50%;
+  background: rgba(167,139,250,.12);
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 700;
+  transition: background .25s, transform .25s;
+}
+
+.nn-node.active {
+  background: var(--purple, #a78bfa);
+  color: #fff;
+  transform: scale(1.12);
+}
+
+.nn-output {
+  border-color: #22c55e;
+}
+
+.nn-arrow {
+  color: var(--purple, #a78bfa);
+  font-size: 19px;
+}
+
+.nn-run,
+.nn-reset {
+  padding: 9px 13px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.nn-run {
+  background: var(--purple, #a78bfa);
+  color: #fff;
+}
+
+.nn-reset {
+  margin-left: 6px;
+  background: rgba(255,255,255,.1);
+  color: var(--text);
+}
+
+.nn-result {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 9px;
+  background: rgba(34,197,94,.08);
+  font-size: 11px;
+}
+
+.nn-result span {
+  color: var(--muted);
+}
+
+.nn-result strong {
+  color: #22c55e;
+}
+
+.nn-feedback {
+  margin: 11px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
 </style>
 </head>
 
@@ -1836,12 +1966,60 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
 </article>
 
 
-      <article class="lab-card reveal" data-category="ai">
-        <span class="lab-number">LAB 02</span>
-        <h3>Neural Network Visualizer</h3>
-        <p>Explore layers, neurons, and how information moves through a neural network.</p>
-        <span class="lab-tag">Deep Learning</span>
-      </article>
+      
+<article class="lab-card" data-category="ai">
+  <div class="lab-card-top">
+    <span class="lab-number">LAB 02</span>
+    <span class="lab-tag">Interactive</span>
+  </div>
+  <div class="lab-icon">🧠</div>
+  <h3>Neural Network Visualizer</h3>
+  <p>Explore how information travels through input, hidden, and output layers of a neural network.</p>
+
+  <div class="nn-demo" data-nn-widget>
+    <div class="nn-inputs">
+      <label>Input 1
+        <input type="number" data-nn-input value="0.5" min="0" max="1" step="0.1">
+      </label>
+      <label>Input 2
+        <input type="number" data-nn-input value="0.8" min="0" max="1" step="0.1">
+      </label>
+    </div>
+
+    <div class="nn-network">
+      <div class="nn-layer">
+        <span>INPUT</span>
+        <div class="nn-node" data-nn-node="0">0.5</div>
+        <div class="nn-node" data-nn-node="1">0.8</div>
+      </div>
+      <div class="nn-arrow">→</div>
+      <div class="nn-layer">
+        <span>HIDDEN</span>
+        <div class="nn-node" data-nn-node="2">—</div>
+        <div class="nn-node" data-nn-node="3">—</div>
+        <div class="nn-node" data-nn-node="4">—</div>
+      </div>
+      <div class="nn-arrow">→</div>
+      <div class="nn-layer">
+        <span>OUTPUT</span>
+        <div class="nn-node nn-output" data-nn-node="5">—</div>
+      </div>
+    </div>
+
+    <button type="button" class="nn-run" data-nn-run>Run Network</button>
+    <button type="button" class="nn-reset" data-nn-reset>Reset</button>
+
+    <div class="nn-result">
+      <span>Network Output</span>
+      <strong data-nn-result>Waiting for input</strong>
+    </div>
+
+    <p class="nn-feedback" data-nn-feedback aria-live="polite">
+      Adjust the inputs and run the network.
+    </p>
+  </div>
+</article>
+
 
       <article class="lab-card reveal" data-category="ai">
         <span class="lab-number">LAB 03</span>
@@ -3007,6 +3185,81 @@ document.querySelectorAll("[data-prompt-widget]").forEach(widget => {
       feedback.textContent = "Copy was blocked by your browser. You can select and copy the text manually.";
     }
   });
+});
+
+
+/* NEURAL NETWORK VISUALIZER */
+document.querySelectorAll("[data-nn-widget]").forEach(widget => {
+  const inputs = [...widget.querySelectorAll("[data-nn-input]")];
+  const nodes = [...widget.querySelectorAll("[data-nn-node]")];
+  const run = widget.querySelector("[data-nn-run]");
+  const reset = widget.querySelector("[data-nn-reset]");
+  const result = widget.querySelector("[data-nn-result]");
+  const feedback = widget.querySelector("[data-nn-feedback]");
+
+  function clearNetwork() {
+    nodes.forEach(node => {
+      node.classList.remove("active");
+    });
+
+    nodes[0].textContent = inputs[0].value || "0";
+    nodes[1].textContent = inputs[1].value || "0";
+
+    nodes.slice(2).forEach(node => {
+      node.textContent = "—";
+    });
+
+    result.textContent = "Waiting for input";
+    feedback.textContent = "Adjust the inputs and run the network.";
+  }
+
+  inputs.forEach(input => {
+    input.addEventListener("input", clearNetwork);
+  });
+
+  run.addEventListener("click", () => {
+    const values = inputs.map(input => Number(input.value));
+
+    if (values.some(value =>
+      !Number.isFinite(value) || value < 0 || value > 1
+    )) {
+      feedback.textContent = "Please enter values between 0 and 1.";
+      return;
+    }
+
+    const [a, b] = values;
+
+    // Hidden layer: weighted sums with sigmoid activation.
+    const sigmoid = x => 1 / (1 + Math.exp(-x));
+
+    const h1 = sigmoid(a * 0.7 + b * 0.3);
+    const h2 = sigmoid(a * 0.4 + b * 0.8);
+    const h3 = sigmoid(a * 0.6 + b * 0.5);
+
+    // Output layer.
+    const output = sigmoid(
+      h1 * 0.5 + h2 * 0.3 + h3 * 0.7 - 0.5
+    );
+
+    const activations = [a, b, h1, h2, h3, output];
+
+    nodes.forEach((node, index) => {
+      node.textContent = activations[index].toFixed(2);
+      node.classList.add("active");
+    });
+
+    result.textContent = output.toFixed(4);
+    feedback.textContent =
+      "Forward propagation completed. Hidden neurons and output were calculated using sigmoid activation.";
+  });
+
+  reset.addEventListener("click", () => {
+    inputs[0].value = "0.5";
+    inputs[1].value = "0.8";
+    clearNetwork();
+  });
+
+  clearNetwork();
 });
 
 </script>
