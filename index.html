@@ -301,31 +301,128 @@ h2 {font-size:clamp(29px,4vw,42px);letter-spacing:-1.4px;margin-top:9px}
   transform:translateY(-6px);border-color:#a78bfa65;
   box-shadow:0 18px 45px #0002;
 }
+
+/* PROJECT PREVIEW AREAS */
 .project-art {
-  height:170px;position:relative;overflow:hidden;
-  display:grid;place-items:center;
-  background:radial-gradient(ellipse at 50% 20%,#6d28d94a,transparent 70%),#101729;
-  border-bottom:1px solid var(--border);
+  height: 190px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 20%, #6d28d94a, transparent 70%),
+    #101729;
+  border-bottom: 1px solid var(--border);
 }
+
 .project:nth-child(2) .project-art {
-  background:radial-gradient(ellipse at 50% 20%,#0e749044,transparent 70%),#101a29;
+  background:
+    radial-gradient(ellipse at 50% 20%, #0e749044, transparent 70%),
+    #101a29;
 }
+
 .project:nth-child(3) .project-art {
-  background:radial-gradient(ellipse at 50% 20%,#be185d30,transparent 70%),#171326;
+  background:
+    radial-gradient(ellipse at 50% 20%, #be185d30, transparent 70%),
+    #171326;
 }
-.project-symbol {
-  width:88px;height:88px;border-radius:25px;display:grid;place-items:center;
-  border:1px solid #a78bfa55;background:#8b5cf61a;
-  font-size:37px;color:#c4b5fd;box-shadow:0 0 50px #8b5cf625;
-  transform:rotate(-5deg);transition:transform .35s;
+
+.project:nth-child(4) .project-art {
+  background:
+    radial-gradient(ellipse at 50% 20%, #2563eb44, transparent 70%),
+    #101729;
 }
-.project:hover .project-symbol {transform:rotate(0) scale(1.08)}
-.project-index {position:absolute;left:16px;top:14px;font-size:10px;color:#9ca8bd}
+
+.project:nth-child(5) .project-art {
+  background:
+    radial-gradient(ellipse at 50% 20%, #0891b244, transparent 70%),
+    #101a29;
+}
+
+/* PREVIEW LABELS */
+.project-index,
 .project-type {
-  position:absolute;right:13px;top:13px;
-  padding:5px 8px;border:1px solid var(--border);
-  border-radius:6px;background:#080b1480;color:#c4b5fd;font-size:9px;
+  position: absolute;
+  top: 15px;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  color: #cbd5e1;
 }
+
+.project-index {
+  left: 16px;
+}
+
+.project-type {
+  right: 16px;
+  color: #a5b4fc;
+}
+
+/* MINI INTERFACE PREVIEWS */
+.project-symbol {
+  width: 170px;
+  min-height: 90px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #a78bfa55;
+  background: #111827dd;
+  color: #e2e8f0;
+  box-shadow: 0 12px 40px #00000035;
+  transform: rotate(-3deg);
+  transition: transform .35s, box-shadow .35s;
+}
+
+.project:hover .project-symbol {
+  transform: rotate(0deg) translateY(-5px);
+  box-shadow: 0 18px 45px #8b5cf630;
+}
+
+.preview-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.preview-status {
+  padding: 4px 7px;
+  border-radius: 20px;
+  background: #16653455;
+  color: #86efac;
+  font-size: 8px;
+}
+
+.preview-line {
+  height: 6px;
+  margin: 8px 0;
+  border-radius: 10px;
+  background: #64748b55;
+}
+
+.preview-line.short {
+  width: 55%;
+}
+
+.preview-line.medium {
+  width: 75%;
+}
+
+.preview-dots {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.preview-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a78bfa;
+}
+
 .project-body {padding:21px}
 .project-body h3 {font-size:17px;margin:10px 0}
 .project-body p {font-size:12px;color:var(--muted);min-height:83px}
@@ -441,6 +538,125 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
   *,*::before,*::after {animation:none!important;scroll-behavior:auto!important;transition:none!important}
   .reveal {opacity:1;transform:none}
 }
+
+
+/* ==============================
+   DIGITAL LAB
+============================== */
+
+#digital-lab {
+  padding: 100px 0;
+}
+
+.lab-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 35px 0;
+}
+
+.lab-filter {
+  padding: 10px 18px;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 30px;
+  background: rgba(167, 139, 250, 0.06);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.lab-filter:hover,
+.lab-filter.active {
+  background: var(--purple, #a78bfa);
+  color: #080b14;
+  border-color: transparent;
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.lab-card {
+  padding: 25px;
+  border: 1px solid rgba(167, 139, 250, 0.16);
+  border-radius: 18px;
+  background: var(--card, #0d1220);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.lab-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--purple, #a78bfa);
+}
+
+.lab-number {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--purple, #a78bfa);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.lab-card h3 {
+  margin-bottom: 12px;
+}
+
+.lab-card p {
+  color: var(--muted, #a0a8ba);
+  line-height: 1.7;
+  font-size: 0.92rem;
+}
+
+.lab-tag {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: rgba(167, 139, 250, 0.10);
+  color: var(--purple, #a78bfa);
+  font-size: 0.75rem;
+}
+
+.lab-disclaimer {
+  margin-top: 28px;
+  color: var(--muted, #a0a8ba);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.lab-card[hidden] {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .lab-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  #digital-lab {
+    padding: 70px 0;
+  }
+
+  .lab-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lab-filters {
+    gap: 8px;
+  }
+
+  .lab-filter {
+    padding: 9px 13px;
+    font-size: 0.82rem;
+  }
+}
+
 </style>
 </head>
 
@@ -457,6 +673,7 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
       <a href="#about">About</a>
       <a href="#skills">Expertise</a>
       <a href="#projects">Projects</a>
+      <a href="#digital-lab">Digital Lab</a>
       <a href="#approach">Approach</a>
       <a href="#contact">Contact</a>
     </div>
@@ -675,8 +892,11 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
 
 
 <!-- PROJECTS -->
+
+<!-- PROJECTS -->
 <section id="projects">
   <div class="container">
+
     <div class="section-heading reveal">
       <div>
         <div class="kicker">03 / Selected work</div>
@@ -685,21 +905,37 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
           Practical applications of AI, intelligent automation, and modern web development.
         </p>
       </div>
-      <a class="small-link" href="https://github.com/itsjaved512-creator"
-         target="_blank" rel="noopener noreferrer">
+
+      <a class="small-link"
+         href="https://github.com/itsjaved512-creator"
+         target="_blank"
+         rel="noopener noreferrer">
         GitHub profile ↗
       </a>
     </div>
 
     <div class="project-grid">
 
-      <!-- AI AUTOMATION 01 -->
+      <!-- PROJECT 001: AI AUTOMATION -->
       <article class="project reveal">
         <div class="project-art">
           <span class="project-index">PROJECT / 001</span>
           <span class="project-type">AI AUTOMATION</span>
-          <div class="project-symbol">◈</div>
+
+          <div class="project-symbol">
+            <div class="preview-heading">
+              <span>AI Workflow</span>
+              <span class="preview-status">Concept</span>
+            </div>
+            <div class="preview-line"></div>
+            <div class="preview-line medium"></div>
+            <div class="preview-line short"></div>
+            <div class="preview-dots">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
         </div>
+
         <div class="project-body">
           <h3>Intelligent Enquiry Assistant</h3>
           <p>
@@ -720,13 +956,26 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
         </div>
       </article>
 
-      <!-- AI AUTOMATION 02 -->
+      <!-- PROJECT 002: KNOWLEDGE ASSISTANT -->
       <article class="project reveal">
         <div class="project-art">
           <span class="project-index">PROJECT / 002</span>
           <span class="project-type">AI KNOWLEDGE SYSTEM</span>
-          <div class="project-symbol">⌘</div>
+
+          <div class="project-symbol">
+            <div class="preview-heading">
+              <span>Knowledge Base</span>
+              <span class="preview-status">Concept</span>
+            </div>
+            <div class="preview-line medium"></div>
+            <div class="preview-line"></div>
+            <div class="preview-line short"></div>
+            <div class="preview-dots">
+              <span></span><span></span>
+            </div>
+          </div>
         </div>
+
         <div class="project-body">
           <h3>Document Knowledge Assistant</h3>
           <p>
@@ -747,13 +996,25 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
         </div>
       </article>
 
-      <!-- WEBSITE 01 -->
+      <!-- PROJECT 003: SAAS WEBSITE -->
       <article class="project reveal">
         <div class="project-art">
           <span class="project-index">PROJECT / 003</span>
           <span class="project-type">WEB DEVELOPMENT</span>
-          <div class="project-symbol">⌘</div>
+
+          <div class="project-symbol">
+            <div class="preview-heading">
+              <span>Product Studio</span>
+              <span class="preview-status">Concept</span>
+            </div>
+            <div class="preview-line medium"></div>
+            <div class="preview-line short"></div>
+            <div class="preview-dots">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
         </div>
+
         <div class="project-body">
           <h3>SaaS Business Website</h3>
           <p>
@@ -774,13 +1035,25 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
         </div>
       </article>
 
-      <!-- WEBSITE 02 -->
+      <!-- PROJECT 004: E-COMMERCE -->
       <article class="project reveal">
         <div class="project-art">
           <span class="project-index">PROJECT / 004</span>
           <span class="project-type">E-COMMERCE</span>
-          <div class="project-symbol">◇</div>
+
+          <div class="project-symbol">
+            <div class="preview-heading">
+              <span>Store Preview</span>
+              <span class="preview-status">Concept</span>
+            </div>
+            <div class="preview-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="preview-line"></div>
+            <div class="preview-line medium"></div>
+          </div>
         </div>
+
         <div class="project-body">
           <h3>E-commerce Experience</h3>
           <p>
@@ -801,13 +1074,26 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
         </div>
       </article>
 
-      <!-- WEBSITE 03 -->
+      <!-- PROJECT 005: CORPORATE WEBSITE -->
       <article class="project reveal">
         <div class="project-art">
           <span class="project-index">PROJECT / 005</span>
           <span class="project-type">CORPORATE WEB</span>
-          <div class="project-symbol">⟡</div>
+
+          <div class="project-symbol">
+            <div class="preview-heading">
+              <span>Company Portal</span>
+              <span class="preview-status">Concept</span>
+            </div>
+            <div class="preview-line"></div>
+            <div class="preview-line medium"></div>
+            <div class="preview-line short"></div>
+            <div class="preview-dots">
+              <span></span><span></span>
+            </div>
+          </div>
         </div>
+
         <div class="project-body">
           <h3>Corporate Business Website</h3>
           <p>
@@ -835,9 +1121,144 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
       Dedicated previews, live demonstrations, repositories, and project
       details will be added as their implementations become available.
     </p>
+
   </div>
 </section>
 
+
+<!-- DIGITAL LAB -->
+<section id="digital-lab">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <span class="eyebrow">INTERACTIVE LEARNING</span>
+      <h2>Digital Lab</h2>
+      <p>
+        Explore interactive experiments in Artificial Intelligence,
+        Data Science, Statistics, and Data Structures.
+      </p>
+    </div>
+
+    <div class="lab-filters reveal">
+      <button class="lab-filter active" data-filter="all">All Labs</button>
+      <button class="lab-filter" data-filter="ai">AI & Intelligent Systems</button>
+      <button class="lab-filter" data-filter="data">Data & Statistics</button>
+      <button class="lab-filter" data-filter="ds">Data Structures</button>
+    </div>
+
+    <div class="lab-grid">
+
+      <!-- AI LABS -->
+      <article class="lab-card reveal" data-category="ai">
+        <span class="lab-number">LAB 01</span>
+        <h3>Prompt Engineering Lab</h3>
+        <p>Experiment with prompt structures and improve instructions for AI systems.</p>
+        <span class="lab-tag">Prompt Engineering</span>
+      </article>
+
+      <article class="lab-card reveal" data-category="ai">
+        <span class="lab-number">LAB 02</span>
+        <h3>Neural Network Visualizer</h3>
+        <p>Explore layers, neurons, and how information moves through a neural network.</p>
+        <span class="lab-tag">Deep Learning</span>
+      </article>
+
+      <article class="lab-card reveal" data-category="ai">
+        <span class="lab-number">LAB 03</span>
+        <h3>AI Agent Simulator</h3>
+        <p>Explore how an intelligent agent observes, plans, and takes actions.</p>
+        <span class="lab-tag">Intelligent Agents</span>
+      </article>
+
+      <article class="lab-card reveal" data-category="ai">
+        <span class="lab-number">LAB 04</span>
+        <h3>Machine Learning Playground</h3>
+        <p>Explore basic machine learning concepts through interactive examples.</p>
+        <span class="lab-tag">Machine Learning</span>
+      </article>
+
+      <article class="lab-card reveal" data-category="ai">
+        <span class="lab-number">LAB 05</span>
+        <h3>RAG Knowledge Assistant</h3>
+        <p>Experiment with document retrieval and question answering concepts.</p>
+        <span class="lab-tag">Generative AI</span>
+      </article>
+
+      <!-- DATA & STATISTICS LABS -->
+      <article class="lab-card reveal" data-category="data">
+        <span class="lab-number">LAB 06</span>
+        <h3>Exploratory Data Analysis</h3>
+        <p>Inspect sample datasets and discover patterns, missing values, and trends.</p>
+        <span class="lab-tag">Data Analysis</span>
+      </article>
+
+      <article class="lab-card reveal" data-category="data">
+        <span class="lab-number">LAB 07</span>
+        <h3>Statistical Analysis Playground</h3>
+        <p>Experiment with mean, median, variance, and standard deviation.</p>
+        <span class="lab-tag">Statistics</span>
+      </article>
+
+      <article class="lab-card reveal" data-category="data">
+        <span class="lab-number">LAB 08</span>
+        <h3>Data Visualization Studio</h3>
+        <p>Explore how numerical data can be represented through charts.</p>
+        <span class="lab-tag">Data Visualization</span>
+      </article>
+
+      <article class="lab-card reveal" data-category="data">
+        <span class="lab-number">LAB 09</span>
+        <h3>Predictive Analytics Lab</h3>
+        <p>Explore simple prediction techniques using sample datasets.</p>
+        <span class="lab-tag">Predictive Analytics</span>
+      </article>
+
+      <!-- DATA STRUCTURES LABS -->
+      <article class="lab-card reveal" data-category="ds">
+        <span class="lab-number">LAB 10</span>
+        <h3>Stack Visualizer</h3>
+        <p>Understand push, pop, and last-in-first-out operations.</p>
+        <span class="lab-tag">Data Structures</span>
+      </article>
+
+      <article class="lab-card reveal" data-category="ds">
+        <span class="lab-number">LAB 11</span>
+        <h3>Queue Visualizer</h3>
+        <p>Explore enqueue, dequeue, and first-in-first-out operations.</p>
+        <span class="lab-tag">Data Structures</span>
+      </article>
+
+      <article class="lab-card reveal" data-category="ds">
+        <span class="lab-number">LAB 12</span>
+        <h3>Linked List Explorer</h3>
+        <p>Understand nodes, pointers, insertion, and deletion.</p>
+        <span class="lab-tag">Data Structures</span>
+      </article>
+
+      <article class="lab-card reveal" data-category="ds">
+        <span class="lab-number">LAB 13</span>
+        <h3>Binary Tree & BST Visualizer</h3>
+        <p>Explore tree structures, traversal, and binary search operations.</p>
+        <span class="lab-tag">Data Structures</span>
+      </article>
+
+      <article class="lab-card reveal" data-category="ds">
+        <span class="lab-number">LAB 14</span>
+        <h3>Sorting Algorithm Visualizer</h3>
+        <p>Explore sorting algorithms and compare how they organize data.</p>
+        <span class="lab-tag">Algorithms</span>
+      </article>
+
+    </div>
+
+    <p class="lab-disclaimer">
+      These labs are educational demonstrations. Simulated AI experiments
+      do not represent live AI model inference.
+    </p>
+
+  </div>
+</section>
+<!-- END DIGITAL LAB -->
 
 <!-- APPROACH -->
 <section id="approach">
@@ -959,6 +1380,31 @@ if ("IntersectionObserver" in window) {
 
   sections.forEach(section => sectionObserver.observe(section));
 }
+
+// DIGITAL LAB CATEGORY FILTERS
+const labFilters = document.querySelectorAll(".lab-filter");
+const labCards = document.querySelectorAll(".lab-card");
+
+labFilters.forEach((button) => {
+  button.addEventListener("click", () => {
+    const selectedCategory = button.dataset.filter;
+
+    labFilters.forEach((filter) => {
+      filter.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    labCards.forEach((card) => {
+      const matches =
+        selectedCategory === "all" ||
+        card.dataset.category === selectedCategory;
+
+      card.hidden = !matches;
+    });
+  });
+});
+
 </script>
 </body>
 </html>
