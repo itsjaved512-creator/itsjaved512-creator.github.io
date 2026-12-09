@@ -1431,6 +1431,141 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
   line-height: 1.5;
 }
 
+/* AI AGENT SIMULATOR */
+.agent-demo {
+  margin-top: 18px;
+  padding: 15px;
+  border: 1px solid var(--border, rgba(255,255,255,.12));
+  border-radius: 14px;
+  background: rgba(255,255,255,.025);
+}
+
+.agent-toolbar label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.agent-toolbar select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border, rgba(255,255,255,.15));
+  background: var(--card, #111827);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+}
+
+.agent-world {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  max-width: 240px;
+  margin: 18px auto;
+}
+
+.agent-cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--border, rgba(255,255,255,.15));
+  border-radius: 10px;
+  background: rgba(255,255,255,.04);
+  font-size: 22px;
+  transition: .2s;
+}
+
+.agent-cell.current {
+  border: 2px solid var(--purple, #a78bfa);
+  background: rgba(167,139,250,.2);
+  transform: scale(1.04);
+}
+
+.agent-cell.completed {
+  background: rgba(34,197,94,.13);
+  border-color: #22c55e;
+}
+
+.agent-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.agent-controls button {
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--purple, #a78bfa);
+  color: white;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.agent-controls button:nth-child(n+2) {
+  background: rgba(255,255,255,.1);
+  color: var(--text);
+}
+
+.agent-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.agent-stats div {
+  padding: 11px;
+  border-radius: 9px;
+  background: rgba(255,255,255,.04);
+}
+
+.agent-stats span,
+.agent-stats strong {
+  display: block;
+  font-size: 11px;
+}
+
+.agent-stats span {
+  color: var(--muted);
+}
+
+.agent-stats strong {
+  margin-top: 5px;
+  color: var(--text);
+}
+
+.agent-log {
+  margin-top: 13px;
+  padding: 11px;
+  border-radius: 9px;
+  background: rgba(255,255,255,.04);
+}
+
+.agent-log > strong {
+  font-size: 11px;
+}
+
+.agent-log > div {
+  max-height: 115px;
+  overflow-y: auto;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.agent-feedback {
+  margin: 11px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
 </style>
 </head>
 
@@ -2021,12 +2156,60 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
 </article>
 
 
-      <article class="lab-card reveal" data-category="ai">
-        <span class="lab-number">LAB 03</span>
-        <h3>AI Agent Simulator</h3>
-        <p>Explore how an intelligent agent observes, plans, and takes actions.</p>
-        <span class="lab-tag">Intelligent Agents</span>
-      </article>
+      
+<article class="lab-card" data-category="ai">
+  <div class="lab-card-top">
+    <span class="lab-number">LAB 03</span>
+    <span class="lab-tag">Interactive</span>
+  </div>
+  <div class="lab-icon">🤖</div>
+  <h3>AI Agent Simulator</h3>
+  <p>Explore how an intelligent agent perceives an environment, makes decisions, and takes actions to achieve a goal.</p>
+
+  <div class="agent-demo" data-agent-widget>
+    <div class="agent-toolbar">
+      <label for="agent-task">Choose a task</label>
+      <select id="agent-task" data-agent-task>
+        <option value="clean">Clean the environment</option>
+        <option value="goal">Find the target</option>
+        <option value="sort">Organize objects</option>
+      </select>
+    </div>
+
+    <div class="agent-world" data-agent-world>
+      <div class="agent-cell" data-agent-cell="0">🧹</div>
+      <div class="agent-cell" data-agent-cell="1">🗑️</div>
+      <div class="agent-cell" data-agent-cell="2">📦</div>
+      <div class="agent-cell" data-agent-cell="3">🤖</div>
+      <div class="agent-cell" data-agent-cell="4">🎯</div>
+      <div class="agent-cell" data-agent-cell="5">📦</div>
+      <div class="agent-cell" data-agent-cell="6">🗑️</div>
+      <div class="agent-cell" data-agent-cell="7">⭐</div>
+      <div class="agent-cell" data-agent-cell="8">📦</div>
+    </div>
+
+    <div class="agent-controls">
+      <button type="button" data-agent-start>Start Agent</button>
+      <button type="button" data-agent-pause>Pause</button>
+      <button type="button" data-agent-reset>Reset</button>
+    </div>
+
+    <div class="agent-stats">
+      <div><span>Actions</span><strong data-agent-actions>0</strong></div>
+      <div><span>Agent State</span><strong data-agent-state>Idle</strong></div>
+    </div>
+
+    <div class="agent-log">
+      <strong>Decision Log</strong>
+      <div data-agent-log aria-live="polite">Agent is waiting for instructions.</div>
+    </div>
+
+    <p class="agent-feedback" data-agent-feedback>
+      Select a task and start the agent.
+    </p>
+  </div>
+</article>
+
 
       <article class="lab-card reveal" data-category="ai">
         <span class="lab-number">LAB 04</span>
@@ -3260,6 +3443,212 @@ document.querySelectorAll("[data-nn-widget]").forEach(widget => {
   });
 
   clearNetwork();
+});
+
+/* AI AGENT SIMULATOR */
+document.querySelectorAll("[data-agent-widget]").forEach(widget => {
+  const task = widget.querySelector("[data-agent-task]");
+  const cells = [...widget.querySelectorAll("[data-agent-cell]")];
+  const start = widget.querySelector("[data-agent-start]");
+  const pause = widget.querySelector("[data-agent-pause]");
+  const reset = widget.querySelector("[data-agent-reset]");
+  const actionCount = widget.querySelector("[data-agent-actions]");
+  const state = widget.querySelector("[data-agent-state]");
+  const log = widget.querySelector("[data-agent-log]");
+  const feedback = widget.querySelector("[data-agent-feedback]");
+
+  const layouts = {
+    clean: ["🧹", "🗑️", "📦", "🤖", "🎯", "📦", "🗑️", "⭐", "📦"],
+    goal: ["🌳", "⬜", "⬜", "🤖", "⬜", "🎯", "⬜", "⬜", "⭐"],
+    sort: ["📦", "📦", "⭐", "🤖", "📦", "📦", "⭐", "📦", "📦"]
+  };
+
+  let actions = 0;
+  let position = 3;
+  let timer = null;
+  let running = false;
+  let finished = false;
+  let currentTask = task.value;
+  let world = [...layouts[currentTask]];
+  let visited = new Set();
+  let target = null;
+
+  function draw() {
+    cells.forEach((cell, index) => {
+      cell.textContent = world[index];
+      cell.classList.toggle("current", index === position);
+      cell.classList.toggle("completed", visited.has(index));
+    });
+
+    actionCount.textContent = actions;
+  }
+
+  function write(message) {
+    const line = document.createElement("div");
+    line.textContent = "• " + message;
+    log.prepend(line);
+  }
+
+  function stopTimer() {
+    if (timer !== null) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    running = false;
+  }
+
+  function resetWorld() {
+    stopTimer();
+    actions = 0;
+    position = 3;
+    visited = new Set();
+    finished = false;
+    currentTask = task.value;
+    world = [...layouts[currentTask]];
+    target = null;
+
+    if (currentTask === "goal") target = 5;
+
+    log.textContent = "Agent is waiting for instructions.";
+    state.textContent = "Idle";
+    feedback.textContent = "Select a task and start the agent.";
+    draw();
+  }
+
+  function neighbors(index) {
+    const row = Math.floor(index / 3);
+    const col = index % 3;
+
+    return [
+      row > 0 ? index - 3 : -1,
+      row < 2 ? index + 3 : -1,
+      col > 0 ? index - 1 : -1,
+      col < 2 ? index + 1 : -1
+    ].filter(index => index !== -1);
+  }
+
+  function nextAction() {
+    if (finished) return false;
+
+    const available = neighbors(position);
+
+    if (currentTask === "clean") {
+      const dirty = world.findIndex((item, index) =>
+        item === "🗑️" && !visited.has(index)
+      );
+
+      if (dirty === -1) {
+        finish("Environment cleaned successfully!");
+        return false;
+      }
+
+      if (position === dirty) {
+        world[position] = "✨";
+        visited.add(position);
+        write("Perceived waste. Cleaned the current location.");
+      } else {
+        const next = available.sort((a, b) =>
+          Math.abs(a - dirty) - Math.abs(b - dirty)
+        )[0];
+
+        position = next;
+        write("Observed environment and moved toward waste.");
+      }
+    }
+
+    if (currentTask === "goal") {
+      if (position === target) {
+        finish("Target found successfully!");
+        return false;
+      }
+
+      const row = Math.floor(position / 3);
+      const col = position % 3;
+      const targetRow = Math.floor(target / 3);
+      const targetCol = target % 3;
+
+      position = available.sort((a, b) => {
+        const distanceA = Math.abs(Math.floor(a / 3) - targetRow) +
+          Math.abs(a % 3 - targetCol);
+        const distanceB = Math.abs(Math.floor(b / 3) - targetRow) +
+          Math.abs(b % 3 - targetCol);
+        return distanceA - distanceB;
+      })[0];
+
+      write("Analyzed target location and selected the next move.");
+    }
+
+    if (currentTask === "sort") {
+      const unsorted = world.findIndex((item, index) =>
+        item === "⭐" && !visited.has(index)
+      );
+
+      if (unsorted === -1) {
+        finish("All special objects organized!");
+        return false;
+      }
+
+      if (position === unsorted) {
+        world[position] = "📦";
+        visited.add(position);
+        write("Identified and organized a special object.");
+      } else {
+        position = available.sort((a, b) =>
+          Math.abs(a - unsorted) - Math.abs(b - unsorted)
+        )[0];
+
+        write("Scanned the environment and moved toward an object.");
+      }
+    }
+
+    actions++;
+    draw();
+
+    return true;
+  }
+
+  function finish(message) {
+    finished = true;
+    stopTimer();
+    state.textContent = "Completed";
+    feedback.textContent = message;
+    write(message);
+    draw();
+  }
+
+  function runStep() {
+    if (!running) return;
+
+    if (nextAction() && !finished) {
+      timer = setTimeout(runStep, 650);
+    }
+  }
+
+  start.addEventListener("click", () => {
+    if (running || finished) return;
+
+    running = true;
+    state.textContent = "Running";
+    feedback.textContent = "Agent is observing and taking actions.";
+    write("Agent started. Beginning environment perception.");
+
+    runStep();
+  });
+
+  pause.addEventListener("click", () => {
+    if (!running) return;
+
+    stopTimer();
+    state.textContent = "Paused";
+    feedback.textContent = "Agent paused. Press Start Agent to continue.";
+    write("Agent paused.");
+  });
+
+  reset.addEventListener("click", resetWorld);
+
+  task.addEventListener("change", resetWorld);
+
+  resetWorld();
 });
 
 </script>
