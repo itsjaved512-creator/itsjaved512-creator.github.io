@@ -269,10 +269,31 @@ h2 {font-size:clamp(29px,4vw,42px);letter-spacing:-1.4px;margin-top:9px}
 
 /* ABOUT */
 .about-grid {display:grid;grid-template-columns:1fr 1fr;gap:22px}
+
 .panel {
-  background:linear-gradient(140deg,#111827b8,#0c1120);
-  border:1px solid var(--border);border-radius:17px;padding:28px;
+  background:linear-gradient(
+    145deg,
+    rgba(23,34,56,.92),
+    rgba(13,20,36,.88)
+  );
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:28px;
+  box-shadow:
+    0 18px 50px rgba(0,0,0,.16),
+    inset 0 1px 0 rgba(255,255,255,.045);
+  backdrop-filter:blur(14px);
+  transition:border-color .3s ease, transform .3s ease, box-shadow .3s ease;
 }
+
+.panel:hover {
+  border-color:rgba(139,92,246,.38);
+  transform:translateY(-3px);
+  box-shadow:
+    0 22px 55px rgba(0,0,0,.22),
+    0 0 28px rgba(139,92,246,.07);
+}
+
 .about-copy p {font-size:13px;color:var(--muted)}
 .about-copy p+p {margin-top:14px}
 .about-copy strong {color:var(--text);font-weight:600}
