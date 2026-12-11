@@ -322,6 +322,41 @@ h1 {
 .art .profile-photo-wrap {
   z-index: 1;
 }
+/* ORBITAL ENERGY NODES */
+.art .orbit-node {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #67e8f9;
+  box-shadow:
+    0 0 10px #67e8f9,
+    0 0 24px #38bdf8;
+  z-index: 2;
+  animation: nodePulse 2.5s ease-in-out infinite alternate;
+}
+
+.art .node-one {
+  top: 12%;
+  left: 22%;
+}
+
+.art .node-two {
+  top: 48%;
+  right: 3%;
+  animation-delay: .8s;
+}
+
+.art .node-three {
+  bottom: 13%;
+  left: 30%;
+  animation-delay: 1.5s;
+}
+
+@keyframes nodePulse {
+  from { opacity: .45; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1.35); }
+}
 /* SIGNATURE INTELLIGENCE ORB */
 .art::before {
   content:"";
@@ -2893,6 +2928,9 @@ body.light .lab-card .pred-explanation {
 
 <div class="orbit">
   <div class="orbit-ring"></div>
+  <span class="orbit-node node-one"></span>
+  <span class="orbit-node node-two"></span>
+  <span class="orbit-node node-three"></span>
 </div>
   <div class="profile-photo-wrap">
     <img
