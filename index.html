@@ -2616,6 +2616,28 @@ body.light .lab-card .pred-explanation {
   }
 }
 
+/* INTERACTIVE CARD DETAILS */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .skill-group,
+  .value,
+  .panel,
+  .contact-card {
+    transition:
+      transform .3s ease,
+      border-color .3s ease,
+      box-shadow .3s ease;
+  }
+
+  .skill-group:hover,
+  .value:hover,
+  .panel:hover,
+  .contact-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56,189,248,.45);
+    box-shadow: 0 14px 38px rgba(56,189,248,.08);
+  }
+}
+
 </style>
 </head>
 
