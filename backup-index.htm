@@ -136,6 +136,50 @@ h1 {
 .socials a {font-size:12px;color:var(--muted);transition:color .2s}
 .socials a:hover {color:var(--cyan)}
 .hero-note {margin-top:34px;color:#69768e;font-size:10px;letter-spacing:.7px}
+  
+  /* PROFESSIONAL PROFILE PHOTO */
+.profile-photo-wrap {
+  position: relative;
+  width: min(360px, 85%);
+  margin: auto;
+  padding: 10px;
+  border: 1px solid #a78bfa55;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #8b5cf630, #0891b220);
+  box-shadow: 0 25px 80px #7c3aed25;
+}
+
+.profile-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 20px;
+}
+
+.profile-photo-wrap::after {
+  content: "AI · INTELLIGENT SYSTEMS";
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 9px 15px;
+  border: 1px solid #ffffff35;
+  border-radius: 30px;
+  background: #080b14dc;
+  color: #e0e7ff;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  backdrop-filter: blur(12px);
+}
+
+@media(max-width:720px) {
+  .profile-photo-wrap {
+    width: min(300px, 82%);
+  }
+}
 
 /* ABSTRACT ARTWORK */
 .art {
@@ -257,31 +301,128 @@ h2 {font-size:clamp(29px,4vw,42px);letter-spacing:-1.4px;margin-top:9px}
   transform:translateY(-6px);border-color:#a78bfa65;
   box-shadow:0 18px 45px #0002;
 }
+
+/* PROJECT PREVIEW AREAS */
 .project-art {
-  height:170px;position:relative;overflow:hidden;
-  display:grid;place-items:center;
-  background:radial-gradient(ellipse at 50% 20%,#6d28d94a,transparent 70%),#101729;
-  border-bottom:1px solid var(--border);
+  height: 190px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 20%, #6d28d94a, transparent 70%),
+    #101729;
+  border-bottom: 1px solid var(--border);
 }
+
 .project:nth-child(2) .project-art {
-  background:radial-gradient(ellipse at 50% 20%,#0e749044,transparent 70%),#101a29;
+  background:
+    radial-gradient(ellipse at 50% 20%, #0e749044, transparent 70%),
+    #101a29;
 }
+
 .project:nth-child(3) .project-art {
-  background:radial-gradient(ellipse at 50% 20%,#be185d30,transparent 70%),#171326;
+  background:
+    radial-gradient(ellipse at 50% 20%, #be185d30, transparent 70%),
+    #171326;
 }
-.project-symbol {
-  width:88px;height:88px;border-radius:25px;display:grid;place-items:center;
-  border:1px solid #a78bfa55;background:#8b5cf61a;
-  font-size:37px;color:#c4b5fd;box-shadow:0 0 50px #8b5cf625;
-  transform:rotate(-5deg);transition:transform .35s;
+
+.project:nth-child(4) .project-art {
+  background:
+    radial-gradient(ellipse at 50% 20%, #2563eb44, transparent 70%),
+    #101729;
 }
-.project:hover .project-symbol {transform:rotate(0) scale(1.08)}
-.project-index {position:absolute;left:16px;top:14px;font-size:10px;color:#9ca8bd}
+
+.project:nth-child(5) .project-art {
+  background:
+    radial-gradient(ellipse at 50% 20%, #0891b244, transparent 70%),
+    #101a29;
+}
+
+/* PREVIEW LABELS */
+.project-index,
 .project-type {
-  position:absolute;right:13px;top:13px;
-  padding:5px 8px;border:1px solid var(--border);
-  border-radius:6px;background:#080b1480;color:#c4b5fd;font-size:9px;
+  position: absolute;
+  top: 15px;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  color: #cbd5e1;
 }
+
+.project-index {
+  left: 16px;
+}
+
+.project-type {
+  right: 16px;
+  color: #a5b4fc;
+}
+
+/* MINI INTERFACE PREVIEWS */
+.project-symbol {
+  width: 170px;
+  min-height: 90px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #a78bfa55;
+  background: #111827dd;
+  color: #e2e8f0;
+  box-shadow: 0 12px 40px #00000035;
+  transform: rotate(-3deg);
+  transition: transform .35s, box-shadow .35s;
+}
+
+.project:hover .project-symbol {
+  transform: rotate(0deg) translateY(-5px);
+  box-shadow: 0 18px 45px #8b5cf630;
+}
+
+.preview-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.preview-status {
+  padding: 4px 7px;
+  border-radius: 20px;
+  background: #16653455;
+  color: #86efac;
+  font-size: 8px;
+}
+
+.preview-line {
+  height: 6px;
+  margin: 8px 0;
+  border-radius: 10px;
+  background: #64748b55;
+}
+
+.preview-line.short {
+  width: 55%;
+}
+
+.preview-line.medium {
+  width: 75%;
+}
+
+.preview-dots {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.preview-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a78bfa;
+}
+
 .project-body {padding:21px}
 .project-body h3 {font-size:17px;margin:10px 0}
 .project-body p {font-size:12px;color:var(--muted);min-height:83px}
@@ -350,6 +491,58 @@ body.light .project-body .tag {background:#f1edff}
 body.light .project-art .project-symbol {background:#e7ddff}
 body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50,transparent 65%),#fff}
 
+/* DIGITAL LAB — LIGHT THEME FIX */
+body.light .lab-card {
+  background: #ffffff;
+  color: #263047;
+  border-color: rgba(31, 41, 70, .14);
+}
+
+body.light .lab-card h3,
+body.light .lab-card h4,
+body.light .lab-card p,
+body.light .lab-card label,
+body.light .lab-card li,
+body.light .lab-card strong {
+  color: #263047;
+}
+
+body.light .lab-card input,
+body.light .lab-card textarea,
+body.light .lab-card select {
+  background: #f7f8fc;
+  color: #20263a;
+  border: 1px solid rgba(31, 41, 70, .2);
+}
+
+body.light .lab-card input::placeholder,
+body.light .lab-card textarea::placeholder {
+  color: #747d91;
+}
+
+body.light .lab-card .stats-widget,
+body.light .lab-card .viz-widget,
+body.light .lab-card .pred-widget {
+  background: #f1f3f9;
+  color: #263047;
+}
+
+body.light .lab-card .stats-details,
+body.light .lab-card .stats-explanation,
+body.light .lab-card .viz-explanation,
+body.light .lab-card .pred-results,
+body.light .lab-card .pred-chart-wrap,
+body.light .lab-card .pred-explanation {
+  background: #ffffff;
+  color: #263047;
+  border-color: rgba(31, 41, 70, .14);
+}
+body.light .lab-card .pred-explanation {
+  background: #ffffff;
+  color: #263047;
+  border-color: rgba(31, 41, 70, .14);
+}
+
 @media(max-width:950px) {
   .nav-links {gap:14px}
   .nav-links a {font-size:11px}
@@ -397,6 +590,2018 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
   *,*::before,*::after {animation:none!important;scroll-behavior:auto!important;transition:none!important}
   .reveal {opacity:1;transform:none}
 }
+
+
+/* ==============================
+   DIGITAL LAB
+============================== */
+
+#digital-lab {
+  padding: 100px 0;
+}
+
+.lab-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 35px 0;
+}
+
+.lab-filter {
+  padding: 10px 18px;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 30px;
+  background: rgba(167, 139, 250, 0.06);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.lab-filter:hover,
+.lab-filter.active {
+  background: var(--purple, #a78bfa);
+  color: #080b14;
+  border-color: transparent;
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.lab-card {
+  padding: 25px;
+  border: 1px solid rgba(167, 139, 250, 0.16);
+  border-radius: 18px;
+  background: var(--card, #0d1220);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.lab-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--purple, #a78bfa);
+}
+
+.lab-number {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--purple, #a78bfa);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.lab-card h3 {
+  margin-bottom: 12px;
+}
+
+.lab-card p {
+  color: var(--muted, #a0a8ba);
+  line-height: 1.7;
+  font-size: 0.92rem;
+}
+
+.lab-tag {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: rgba(167, 139, 250, 0.10);
+  color: var(--purple, #a78bfa);
+  font-size: 0.75rem;
+}
+
+.lab-disclaimer {
+  margin-top: 28px;
+  color: var(--muted, #a0a8ba);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.lab-card[hidden] {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .lab-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  #digital-lab {
+    padding: 70px 0;
+  }
+
+  .lab-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lab-filters {
+    gap: 8px;
+  }
+
+  .lab-filter {
+    padding: 9px 13px;
+    font-size: 0.82rem;
+  }
+}
+
+
+/* STACK VISUALIZER */
+
+.stack-demo {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: 14px;
+  background: rgba(8, 11, 20, 0.35);
+}
+
+.stack-status {
+  min-height: 38px;
+  color: var(--muted, #a0a8ba);
+  font-size: 0.82rem;
+  margin-bottom: 14px;
+}
+
+.stack-visual {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 12px;
+  border: 2px dashed rgba(167, 139, 250, 0.3);
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.stack-empty {
+  margin: auto;
+  color: var(--muted, #a0a8ba);
+  font-size: 0.85rem;
+}
+
+.stack-element {
+  width: 80%;
+  padding: 10px;
+  text-align: center;
+  border-radius: 7px;
+  background: rgba(167, 139, 250, 0.18);
+  border: 1px solid #a78bfa;
+  color: var(--text, #fff);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.stack-element.is-top {
+  border-color: #67e8f9;
+  background: rgba(103, 232, 249, 0.14);
+}
+
+.stack-demo input {
+  width: 100%;
+  padding: 11px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  background: var(--bg, #080b14);
+  color: var(--text, #fff);
+  font: inherit;
+}
+
+.stack-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stack-actions button {
+  flex: 1 1 65px;
+  padding: 9px 10px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 8px;
+  background: rgba(167, 139, 250, 0.12);
+  color: var(--text, #fff);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.stack-actions button:hover {
+  background: #a78bfa;
+  color: #080b14;
+}
+
+.stack-count {
+  margin-top: 12px;
+  color: var(--muted, #a0a8ba);
+  font-size: 0.8rem;
+}
+
+
+/* QUEUE VISUALIZER */
+
+.queue-demo {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: 14px;
+  background: rgba(8, 11, 20, 0.35);
+}
+
+.queue-status {
+  min-height: 38px;
+  margin-bottom: 14px;
+  color: var(--muted, #a0a8ba);
+  font-size: 0.82rem;
+}
+
+.queue-visual {
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 12px;
+  overflow-x: auto;
+  border: 2px dashed rgba(167, 139, 250, 0.3);
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.queue-empty {
+  margin: auto;
+  color: var(--muted, #a0a8ba);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.queue-element {
+  min-width: 58px;
+  padding: 13px 10px;
+  text-align: center;
+  border-radius: 8px;
+  background: rgba(167, 139, 250, 0.18);
+  border: 1px solid #a78bfa;
+  color: var(--text, #fff);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.queue-element.is-front {
+  border-color: #67e8f9;
+  background: rgba(103, 232, 249, 0.14);
+}
+
+.queue-demo input {
+  width: 100%;
+  padding: 11px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  background: var(--bg, #080b14);
+  color: var(--text, #fff);
+  font: inherit;
+}
+
+.queue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.queue-actions button {
+  flex: 1 1 65px;
+  padding: 9px 10px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 8px;
+  background: rgba(167, 139, 250, 0.12);
+  color: var(--text, #fff);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.queue-actions button:hover {
+  background: #a78bfa;
+  color: #080b14;
+}
+
+.queue-count {
+  margin-top: 12px;
+  color: var(--muted, #a0a8ba);
+  font-size: 0.8rem;
+}
+
+
+/* LINKED LIST EXPLORER */
+
+.list-demo {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid rgba(167,139,250,.2);
+  border-radius: 14px;
+  background: rgba(8,11,20,.35);
+}
+
+.list-status {
+  min-height: 38px;
+  margin-bottom: 14px;
+  color: var(--muted,#a0a8ba);
+  font-size: .82rem;
+}
+
+.list-visual {
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  border: 2px dashed rgba(167,139,250,.3);
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.list-empty {
+  margin: auto;
+  color: var(--muted,#a0a8ba);
+}
+
+.list-node {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.list-node-value {
+  padding: 12px;
+  border: 1px solid #a78bfa;
+  border-radius: 8px;
+  background: rgba(167,139,250,.18);
+  color: var(--text,#fff);
+  font-weight: 600;
+}
+
+.list-arrow {
+  color: #67e8f9;
+  font-weight: bold;
+}
+
+.list-null {
+  color: #67e8f9;
+  font-size: .8rem;
+}
+
+.list-demo input {
+  width: 100%;
+  padding: 11px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(167,139,250,.3);
+  background: var(--bg,#080b14);
+  color: var(--text,#fff);
+  font: inherit;
+}
+
+.list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.list-actions button {
+  flex: 1 1 80px;
+  padding: 9px;
+  border: 1px solid rgba(167,139,250,.3);
+  border-radius: 8px;
+  background: rgba(167,139,250,.12);
+  color: var(--text,#fff);
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer;
+}
+
+.list-actions button:hover {
+  background: #a78bfa;
+  color: #080b14;
+}
+
+.list-count {
+  margin-top: 12px;
+  color: var(--muted,#a0a8ba);
+  font-size: .8rem;
+}
+
+
+/* BINARY SEARCH TREE VISUALIZER */
+
+.bst-demo {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid rgba(167,139,250,.2);
+  border-radius: 14px;
+  background: rgba(8,11,20,.35);
+}
+
+.bst-status {
+  min-height: 38px;
+  margin-bottom: 14px;
+  color: var(--muted,#a0a8ba);
+  font-size: .82rem;
+}
+
+.bst-visual {
+  min-height: 180px;
+  overflow-x: auto;
+  padding: 16px 8px;
+  border: 2px dashed rgba(167,139,250,.3);
+  border-radius: 10px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.bst-empty {
+  margin: auto;
+  color: var(--muted,#a0a8ba);
+  font-size: .85rem;
+}
+
+.bst-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: max-content;
+}
+
+.bst-level {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  min-height: 45px;
+}
+
+.bst-node {
+  min-width: 34px;
+  height: 34px;
+  padding: 6px;
+  border: 1px solid #a78bfa;
+  border-radius: 50%;
+  background: rgba(167,139,250,.2);
+  color: var(--text,#fff);
+  text-align: center;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.bst-node.found {
+  background: #67e8f9;
+  border-color: #67e8f9;
+  color: #080b14;
+}
+
+.bst-connector {
+  height: 18px;
+  width: 2px;
+  background: #a78bfa;
+  margin: 0 auto;
+}
+
+.bst-demo input {
+  width: 100%;
+  padding: 11px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(167,139,250,.3);
+  background: var(--bg,#080b14);
+  color: var(--text,#fff);
+  font: inherit;
+}
+
+.bst-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bst-actions button {
+  flex: 1 1 75px;
+  padding: 9px;
+  border: 1px solid rgba(167,139,250,.3);
+  border-radius: 8px;
+  background: rgba(167,139,250,.12);
+  color: var(--text,#fff);
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer;
+}
+
+.bst-actions button:hover {
+  background: #a78bfa;
+  color: #080b14;
+}
+
+.bst-count,
+.bst-legend {
+  margin-top: 12px;
+  color: var(--muted,#a0a8ba);
+  font-size: .8rem;
+}
+
+.bst-legend {
+  line-height: 1.6;
+}
+
+/* SORTING ALGORITHM VISUALIZER */
+
+.sort-demo {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid rgba(167,139,250,.2);
+  border-radius: 14px;
+  background: rgba(8,11,20,.35);
+}
+
+.sort-status {
+  min-height: 38px;
+  margin-bottom: 14px;
+  color: var(--muted,#a0a8ba);
+  font-size: .82rem;
+}
+
+.sort-label {
+  display: block;
+  color: var(--muted,#a0a8ba);
+  font-size: .82rem;
+  margin-bottom: 14px;
+}
+
+.sort-label select {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(167,139,250,.3);
+  background: var(--bg,#080b14);
+  color: var(--text,#fff);
+  font: inherit;
+}
+
+.sort-bars {
+  height: 190px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 8px;
+  border: 2px dashed rgba(167,139,250,.3);
+  border-radius: 10px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.sort-bar {
+  flex: 1;
+  max-width: 34px;
+  min-width: 8px;
+  border-radius: 5px 5px 0 0;
+  background: rgba(167,139,250,.65);
+  position: relative;
+  transition: height .16s ease, background .16s ease;
+}
+
+.sort-bar.comparing {
+  background: #fbbf24;
+}
+
+.sort-bar.sorted {
+  background: #34d399;
+}
+
+.sort-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: var(--muted,#a0a8ba);
+  font-size: .72rem;
+}
+
+.sort-legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sort-dot {
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+  border-radius: 50%;
+}
+
+.sort-default { background: #a78bfa; }
+.sort-active { background: #fbbf24; }
+.sort-sorted { background: #34d399; }
+
+.sort-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sort-actions button {
+  flex: 1 1 85px;
+  padding: 9px;
+  border: 1px solid rgba(167,139,250,.3);
+  border-radius: 8px;
+  background: rgba(167,139,250,.12);
+  color: var(--text,#fff);
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+}
+
+.sort-actions button:hover:not(:disabled) {
+  background: #a78bfa;
+  color: #080b14;
+}
+
+.sort-actions button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.sort-stats {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  color: var(--muted,#a0a8ba);
+  font-size: .8rem;
+}
+
+.sort-stats strong {
+  color: var(--text,#fff);
+}
+
+/* PROMPT ENGINEERING LAB */
+.prompt-demo {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid var(--border, rgba(255,255,255,.12));
+  border-radius: 14px;
+  background: rgba(255,255,255,.025);
+}
+
+.prompt-demo label {
+  display: block;
+  margin: 13px 0 7px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.prompt-demo select,
+.prompt-demo textarea {
+  width: 100%;
+  padding: 11px 12px;
+  color: var(--text);
+  background: var(--card, #111827);
+  border: 1px solid var(--border, rgba(255,255,255,.15));
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+}
+
+.prompt-demo textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.prompt-demo select:focus,
+.prompt-demo textarea:focus {
+  outline: 2px solid var(--purple, #a78bfa);
+  outline-offset: 2px;
+}
+
+.prompt-improve,
+.prompt-result-heading button {
+  margin-top: 13px;
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--purple, #a78bfa);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.prompt-improve:hover,
+.prompt-result-heading button:hover {
+  opacity: .85;
+}
+
+.prompt-result {
+  margin-top: 17px;
+  padding: 13px;
+  border-radius: 10px;
+  background: rgba(167,139,250,.08);
+  border: 1px solid rgba(167,139,250,.25);
+}
+
+.prompt-result-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.prompt-result-heading button {
+  margin: 0;
+  padding: 7px 12px;
+}
+
+.prompt-result pre {
+  margin: 13px 0 0;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.prompt-feedback {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* NEURAL NETWORK VISUALIZER */
+.nn-demo {
+  margin-top: 18px;
+  padding: 15px;
+  border: 1px solid var(--border, rgba(255,255,255,.12));
+  border-radius: 14px;
+  background: rgba(255,255,255,.025);
+}
+
+.nn-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.nn-inputs label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.nn-inputs input {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 9px;
+  color: var(--text);
+  background: var(--card, #111827);
+  border: 1px solid var(--border, rgba(255,255,255,.15));
+  border-radius: 8px;
+}
+
+.nn-network {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin: 22px 0;
+}
+
+.nn-layer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.nn-layer > span {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .7px;
+}
+
+.nn-node {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border: 1px solid var(--purple, #a78bfa);
+  border-radius: 50%;
+  background: rgba(167,139,250,.12);
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 700;
+  transition: background .25s, transform .25s;
+}
+
+.nn-node.active {
+  background: var(--purple, #a78bfa);
+  color: #fff;
+  transform: scale(1.12);
+}
+
+.nn-output {
+  border-color: #22c55e;
+}
+
+.nn-arrow {
+  color: var(--purple, #a78bfa);
+  font-size: 19px;
+}
+
+.nn-run,
+.nn-reset {
+  padding: 9px 13px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.nn-run {
+  background: var(--purple, #a78bfa);
+  color: #fff;
+}
+
+.nn-reset {
+  margin-left: 6px;
+  background: rgba(255,255,255,.1);
+  color: var(--text);
+}
+
+.nn-result {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 9px;
+  background: rgba(34,197,94,.08);
+  font-size: 11px;
+}
+
+.nn-result span {
+  color: var(--muted);
+}
+
+.nn-result strong {
+  color: #22c55e;
+}
+
+.nn-feedback {
+  margin: 11px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* AI AGENT SIMULATOR */
+.agent-demo {
+  margin-top: 18px;
+  padding: 15px;
+  border: 1px solid var(--border, rgba(255,255,255,.12));
+  border-radius: 14px;
+  background: rgba(255,255,255,.025);
+}
+
+.agent-toolbar label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.agent-toolbar select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border, rgba(255,255,255,.15));
+  background: var(--card, #111827);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+}
+
+.agent-world {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  max-width: 240px;
+  margin: 18px auto;
+}
+
+.agent-cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--border, rgba(255,255,255,.15));
+  border-radius: 10px;
+  background: rgba(255,255,255,.04);
+  font-size: 22px;
+  transition: .2s;
+}
+
+.agent-cell.current {
+  border: 2px solid var(--purple, #a78bfa);
+  background: rgba(167,139,250,.2);
+  transform: scale(1.04);
+}
+
+.agent-cell.completed {
+  background: rgba(34,197,94,.13);
+  border-color: #22c55e;
+}
+
+.agent-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.agent-controls button {
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--purple, #a78bfa);
+  color: white;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.agent-controls button:nth-child(n+2) {
+  background: rgba(255,255,255,.1);
+  color: var(--text);
+}
+
+.agent-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.agent-stats div {
+  padding: 11px;
+  border-radius: 9px;
+  background: rgba(255,255,255,.04);
+}
+
+.agent-stats span,
+.agent-stats strong {
+  display: block;
+  font-size: 11px;
+}
+
+.agent-stats span {
+  color: var(--muted);
+}
+
+.agent-stats strong {
+  margin-top: 5px;
+  color: var(--text);
+}
+
+.agent-log {
+  margin-top: 13px;
+  padding: 11px;
+  border-radius: 9px;
+  background: rgba(255,255,255,.04);
+}
+
+.agent-log > strong {
+  font-size: 11px;
+}
+
+.agent-log > div {
+  max-height: 115px;
+  overflow-y: auto;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.agent-feedback {
+  margin: 11px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* MACHINE LEARNING PLAYGROUND */
+.ml-demo {
+  margin-top: 18px;
+  padding: 15px;
+  border: 1px solid var(--border, rgba(255,255,255,.12));
+  border-radius: 14px;
+  background: rgba(255,255,255,.025);
+}
+
+.ml-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ml-fields label,
+.ml-k-label {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.ml-fields input,
+.ml-k-label select {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 9px;
+  color: var(--text);
+  background: var(--card, #111827);
+  border: 1px solid var(--border, rgba(255,255,255,.15));
+  border-radius: 8px;
+}
+
+.ml-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.ml-controls button {
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--purple, #a78bfa);
+  color: white;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ml-controls button:nth-child(2) {
+  background: #2563eb;
+}
+
+.ml-controls button:last-child:not(:first-child) {
+  background: rgba(255,255,255,.12);
+  color: var(--text);
+}
+
+.ml-dataset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin: 14px 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.ml-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border-radius: 50%;
+}
+
+.ml-a {
+  background: #a78bfa;
+}
+
+.ml-b {
+  background: #38bdf8;
+}
+
+.ml-canvas-wrap {
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(255,255,255,.035);
+}
+
+.ml-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ml-k-label {
+  display: block;
+  margin-top: 14px;
+}
+
+.ml-result {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 9px;
+  background: rgba(167,139,250,.09);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ml-feedback {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* RAG KNOWLEDGE ASSISTANT */
+.rag-demo {
+  margin-top: 18px;
+  padding: 15px;
+  border: 1px solid var(--border, rgba(255,255,255,.12));
+  border-radius: 14px;
+  background: rgba(255,255,255,.025);
+}
+
+.rag-demo label {
+  display: block;
+  margin: 13px 0 7px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.rag-demo textarea {
+  width: 100%;
+  padding: 10px;
+  color: var(--text);
+  background: var(--card, #111827);
+  border: 1px solid var(--border, rgba(255,255,255,.15));
+  border-radius: 8px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.rag-button {
+  margin-top: 9px;
+  padding: 10px 13px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--purple, #a78bfa);
+  color: white;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rag-button:hover {
+  opacity: .85;
+}
+
+.rag-library,
+.rag-answer,
+.rag-sources {
+  margin-top: 15px;
+  padding: 12px;
+  border: 1px solid var(--border, rgba(255,255,255,.1));
+  border-radius: 9px;
+  background: rgba(255,255,255,.035);
+}
+
+.rag-library > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.rag-library strong,
+.rag-sources strong {
+  color: var(--text);
+  font-size: 12px;
+}
+
+.rag-library > div:first-child span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.rag-documents,
+.rag-sources > div {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.rag-document-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid var(--border, rgba(255,255,255,.1));
+}
+
+.rag-document-item button {
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(239,68,68,.12);
+  color: #f87171;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.rag-answer {
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.rag-sources {
+  background: rgba(167,139,250,.06);
+}
+
+.rag-source-item {
+  padding: 8px 0;
+  border-top: 1px solid var(--border, rgba(255,255,255,.1));
+}
+
+.rag-source-item strong {
+  font-size: 11px;
+}
+
+.rag-source-item p {
+  margin: 5px 0 0;
+  font-size: 11px;
+}
+
+.rag-feedback {
+  margin: 11px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* EXPLORATORY DATA ANALYSIS */
+.eda-demo {
+  margin-top: 18px;
+  padding: 15px;
+  border: 1px solid var(--border, rgba(255,255,255,.12));
+  border-radius: 14px;
+  background: rgba(255,255,255,.025);
+}
+
+.eda-demo label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.eda-demo textarea {
+  width: 100%;
+  padding: 11px;
+  color: var(--text);
+  background: var(--card, #111827);
+  border: 1px solid var(--border, rgba(255,255,255,.15));
+  border-radius: 8px;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.eda-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 11px;
+}
+
+.eda-actions button {
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--purple, #a78bfa);
+  color: white;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.eda-actions button:last-child {
+  background: rgba(255,255,255,.12);
+  color: var(--text);
+}
+
+.eda-feedback {
+  margin: 11px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.eda-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.eda-metrics div {
+  padding: 10px 7px;
+  border-radius: 9px;
+  background: rgba(167,139,250,.08);
+}
+
+.eda-metrics span,
+.eda-metrics strong {
+  display: block;
+  text-align: center;
+}
+
+.eda-metrics span {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.eda-metrics strong {
+  margin-top: 5px;
+  color: var(--text);
+  font-size: 17px;
+}
+
+.eda-section {
+  margin-top: 17px;
+}
+
+.eda-section > strong {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.eda-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border, rgba(255,255,255,.1));
+  border-radius: 8px;
+}
+
+.eda-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.eda-table th,
+.eda-table td {
+  padding: 9px;
+  text-align: left;
+  border-bottom: 1px solid var(--border, rgba(255,255,255,.1));
+}
+
+.eda-table th {
+  color: var(--purple, #a78bfa);
+  background: rgba(167,139,250,.08);
+}
+
+.eda-table td {
+  color: var(--muted);
+}
+
+.eda-table tr:last-child td {
+  border-bottom: 0;
+}
+/* STATISTICAL ANALYSIS PLAYGROUND */
+.stats-widget {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid rgba(167,139,250,.2);
+  border-radius: 14px;
+  background: rgba(13,18,32,.75);
+}
+
+.stats-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #c4b5fd;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.stats-input,
+.stats-select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid rgba(167,139,250,.25);
+  border-radius: 9px;
+  background: #080b14;
+  color: #e5e7eb;
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+.stats-input {
+  resize: vertical;
+  min-height: 75px;
+}
+
+.stats-input:focus,
+.stats-select:focus {
+  border-color: #a78bfa;
+}
+
+.stats-controls {
+  margin-top: 10px;
+}
+
+.stats-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.stats-btn {
+  padding: 9px 12px;
+  border: 1px solid rgba(167,139,250,.3);
+  border-radius: 8px;
+  background: rgba(167,139,250,.08);
+  color: #ddd6fe;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.stats-btn:hover {
+  background: rgba(167,139,250,.2);
+  transform: translateY(-1px);
+}
+
+.stats-primary {
+  background: #8b5cf6;
+  color: #fff;
+  border-color: #8b5cf6;
+}
+
+.stats-primary:hover {
+  background: #7c3aed;
+}
+
+.stats-message {
+  min-height: 18px;
+  margin: 12px 0;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.stats-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.stats-result {
+  padding: 12px;
+  border: 1px solid rgba(167,139,250,.14);
+  border-radius: 9px;
+  background: rgba(167,139,250,.05);
+  min-width: 0;
+}
+
+.stats-result span {
+  display: block;
+  color: #94a3b8;
+  font-size: 10px;
+  margin-bottom: 7px;
+}
+
+.stats-result strong {
+  color: #c4b5fd;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.stats-details,
+.stats-explanation {
+  margin-top: 14px;
+  padding: 13px;
+  border-radius: 9px;
+  background: rgba(96,165,250,.05);
+  border: 1px solid rgba(96,165,250,.13);
+}
+
+.stats-details h4,
+.stats-explanation h4 {
+  margin: 0 0 10px;
+  color: #93c5fd;
+  font-size: 12px;
+}
+
+.stats-details p {
+  margin: 7px 0;
+  color: #94a3b8;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.stats-details strong {
+  color: #e2e8f0;
+}
+
+.stats-explanation ul {
+  padding-left: 17px;
+  margin: 0;
+}
+
+.stats-explanation li {
+  margin: 7px 0;
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.stats-explanation li strong {
+  color: #c4b5fd;
+}
+
+.stats-note {
+  margin: 12px 0 0;
+  color: #67e8f9;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .stats-results {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stats-widget {
+    padding: 11px;
+  }
+}
+
+/* DATA VISUALIZATION STUDIO */
+.viz-widget {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid rgba(103,232,249,.2);
+  border-radius: 14px;
+  background: rgba(13,18,32,.75);
+}
+
+.viz-label {
+  display: block;
+  margin: 12px 0 7px;
+  color: #67e8f9;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.viz-input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid rgba(103,232,249,.22);
+  border-radius: 9px;
+  background: #080b14;
+  color: #e5e7eb;
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.viz-input:focus {
+  border-color: #67e8f9;
+}
+
+.viz-widget textarea {
+  resize: vertical;
+}
+
+.viz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.viz-btn {
+  padding: 9px 12px;
+  border: 1px solid rgba(103,232,249,.3);
+  border-radius: 8px;
+  background: rgba(103,232,249,.07);
+  color: #a5f3fc;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.viz-btn:hover {
+  background: rgba(103,232,249,.18);
+  transform: translateY(-1px);
+}
+
+.viz-primary {
+  background: #0891b2;
+  color: #fff;
+  border-color: #0891b2;
+}
+
+.viz-primary:hover {
+  background: #0e7490;
+}
+
+.viz-message {
+  min-height: 18px;
+  margin: 12px 0;
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.viz-chart-container {
+  width: 100%;
+  min-height: 260px;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 1px solid rgba(103,232,249,.13);
+  border-radius: 10px;
+  background: rgba(8,11,20,.8);
+}
+
+.viz-canvas {
+  display: block;
+  width: 100%;
+  height: 260px;
+}
+
+.viz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 14px;
+  margin-top: 12px;
+}
+
+.viz-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #cbd5e1;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.viz-legend-color {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 3px;
+}
+
+.viz-explanation {
+  margin-top: 14px;
+  padding: 13px;
+  border: 1px solid rgba(167,139,250,.13);
+  border-radius: 9px;
+  background: rgba(167,139,250,.05);
+}
+
+.viz-explanation h4 {
+  margin: 0 0 10px;
+  color: #c4b5fd;
+  font-size: 12px;
+}
+
+.viz-explanation ul {
+  margin: 0;
+  padding-left: 17px;
+}
+
+.viz-explanation li {
+  margin: 7px 0;
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.viz-explanation li strong {
+  color: #c4b5fd;
+}
+
+.viz-note {
+  margin: 12px 0 0;
+  color: #67e8f9;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .viz-widget {
+    padding: 11px;
+  }
+
+  .viz-chart-container {
+    padding: 5px;
+  }
+}
+/* PREDICTIVE ANALYTICS LAB */
+.pred-widget {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid rgba(167,139,250,.2);
+  border-radius: 14px;
+  background: rgba(13,18,32,.75);
+}
+
+.pred-label {
+  display: block;
+  margin: 12px 0 7px;
+  color: #c4b5fd;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pred-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid rgba(167,139,250,.25);
+  border-radius: 9px;
+  background: #080b14;
+  color: #e5e7eb;
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+.pred-input:focus {
+  border-color: #a78bfa;
+}
+
+.pred-widget textarea {
+  resize: vertical;
+}
+
+.pred-options[hidden] {
+  display: none;
+}
+
+.pred-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.pred-btn {
+  padding: 9px 12px;
+  border: 1px solid rgba(167,139,250,.3);
+  border-radius: 8px;
+  background: rgba(167,139,250,.08);
+  color: #ddd6fe;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.pred-btn:hover {
+  background: rgba(167,139,250,.2);
+  transform: translateY(-1px);
+}
+
+.pred-primary {
+  background: #8b5cf6;
+  color: #fff;
+  border-color: #8b5cf6;
+}
+
+.pred-primary:hover {
+  background: #7c3aed;
+}
+
+.pred-message {
+  min-height: 18px;
+  margin: 12px 0;
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.pred-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pred-stat {
+  min-width: 0;
+  padding: 11px 8px;
+  border: 1px solid rgba(167,139,250,.14);
+  border-radius: 9px;
+  background: rgba(167,139,250,.05);
+}
+
+.pred-stat span {
+  display: block;
+  color: #94a3b8;
+  font-size: 9px;
+  margin-bottom: 7px;
+}
+
+.pred-stat strong {
+  color: #c4b5fd;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.pred-results,
+.pred-chart-wrap,
+.pred-explanation {
+  margin-top: 14px;
+  padding: 13px;
+  border: 1px solid rgba(96,165,250,.14);
+  border-radius: 9px;
+  background: rgba(96,165,250,.04);
+}
+
+.pred-results h4,
+.pred-chart-wrap h4,
+.pred-explanation h4 {
+  margin: 0 0 10px;
+  color: #93c5fd;
+  font-size: 12px;
+}
+
+.pred-output {
+  display: grid;
+  gap: 7px;
+  color: #cbd5e1;
+  font-size: 11px;
+}
+
+.pred-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px;
+  border-radius: 7px;
+  background: rgba(167,139,250,.06);
+}
+
+.pred-row strong {
+  color: #c4b5fd;
+}
+
+.pred-chart-wrap {
+  background: rgba(8,11,20,.8);
+}
+
+.pred-canvas {
+  display: block;
+  width: 100%;
+  height: 230px;
+}
+
+.pred-explanation {
+  border-color: rgba(167,139,250,.14);
+  background: rgba(167,139,250,.05);
+}
+
+.pred-explanation h4 {
+  color: #c4b5fd;
+}
+
+.pred-explanation ul {
+  margin: 0;
+  padding-left: 17px;
+}
+
+.pred-explanation li {
+  margin: 7px 0;
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.pred-explanation li strong {
+  color: #c4b5fd;
+}
+
+.pred-note {
+  margin: 12px 0 0;
+  color: #67e8f9;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .pred-widget {
+    padding: 11px;
+  }
+
+  .pred-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* PROFESSIONAL ANIMATION ENHANCEMENTS */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Hero text enters in sequence */
+  .hero-copy.visible > * {
+    animation: heroContentIn .65s ease both;
+  }
+
+  .hero-copy.visible > *:nth-child(1) { animation-delay: .05s; }
+  .hero-copy.visible > *:nth-child(2) { animation-delay: .13s; }
+  .hero-copy.visible > *:nth-child(3) { animation-delay: .21s; }
+  .hero-copy.visible > *:nth-child(4) { animation-delay: .29s; }
+  .hero-copy.visible > *:nth-child(5) { animation-delay: .37s; }
+  .hero-copy.visible > *:nth-child(6) { animation-delay: .45s; }
+  .hero-copy.visible > *:nth-child(7) { animation-delay: .53s; }
+  .hero-copy.visible > *:nth-child(8) { animation-delay: .61s; }
+
+  @keyframes heroContentIn {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Project cards enter one after another */
+  .project-grid .project.visible {
+    animation: projectCardIn .65s ease both;
+  }
+
+  .project-grid .project:nth-child(1).visible { animation-delay: .05s; }
+  .project-grid .project:nth-child(2).visible { animation-delay: .13s; }
+  .project-grid .project:nth-child(3).visible { animation-delay: .21s; }
+  .project-grid .project:nth-child(4).visible { animation-delay: .29s; }
+  .project-grid .project:nth-child(5).visible { animation-delay: .37s; }
+  .project-grid .project:nth-child(6).visible { animation-delay: .45s; }
+
+  @keyframes projectCardIn {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
 </style>
 </head>
 
@@ -413,6 +2618,7 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
       <a href="#about">About</a>
       <a href="#skills">Expertise</a>
       <a href="#projects">Projects</a>
+      <a href="#digital-lab">Digital Lab</a>
       <a href="#approach">Approach</a>
       <a href="#contact">Contact</a>
     </div>
@@ -455,31 +2661,16 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
 
     <p class="hero-note">CURIOUS BY NATURE &nbsp;·&nbsp; BUILDER BY CHOICE &nbsp;·&nbsp; ALWAYS LEARNING</p>
   </div>
-
-  <div class="art reveal" aria-label="Abstract geometric illustration representing intelligent systems">
-    <div class="art-glow"></div>
-    <div class="orbit">
-      <div class="orbit-ring"></div>
-      <div class="core"><span>✳</span></div>
-    </div>
-
-    <div class="art-label label-top">
-      <div class="label-icon">⌘</div>
-      <div><strong>Intelligent systems</strong><small>Ideas into solutions</small></div>
-    </div>
-
-    <div class="art-label label-left">
-      <div class="label-icon">⟡</div>
-      <div><strong>Problem solving</strong><small>Logic with purpose</small></div>
-    </div>
-
-    <div class="art-label label-right">
-      <div class="label-icon">↗</div>
-      <div><strong>Automation</strong><small>Better workflows</small></div>
-    </div>
-
-    <div class="art-caption">Build with purpose.</div>
+<div class="art reveal">
+  <div class="profile-photo-wrap">
+    <img
+      src="portfolio.png"
+      alt="Portrait of Javed Ahmad"
+      class="profile-photo"
+    >
   </div>
+</div>
+  
 </section>
 
 <!-- ABOUT -->
@@ -539,115 +2730,1112 @@ body.light .contact-card {background:radial-gradient(ellipse at 50% 0%,#c4b5fd50
 </section>
 
 <!-- SKILLS -->
+
+<!-- EXPERTISE / SKILLS -->
 <section id="skills">
   <div class="container">
+
     <div class="section-heading reveal">
       <div>
-        <div class="kicker">02 / Capabilities</div>
-        <h2>The tools behind <span class="gradient">the thinking.</span></h2>
-        <p class="section-subtitle">Technical foundations and technologies relevant to the systems I explore and build.</p>
+        <div class="kicker">02 / Technical Expertise</div>
+        <h2>Building intelligence.<br>
+          <span class="gradient">One layer at a time.</span>
+        </h2>
+        <p class="section-subtitle">
+          A combination of programming foundations, AI concepts,
+          intelligent automation, and software development.
+        </p>
       </div>
     </div>
 
     <div class="skill-groups">
+
       <article class="skill-group reveal">
-        <h3>Programming &amp; foundations</h3>
-        <p>Core concepts for designing and implementing software.</p>
+        <h3>01. Programming & Computer Science</h3>
+        <p>Fundamentals for developing efficient and structured solutions.</p>
         <div class="tags">
-          <span class="tag">Python</span><span class="tag">C++</span>
-          <span class="tag">Data Structures</span><span class="tag">Algorithms</span>
-          <span class="tag">Probability</span><span class="tag">AI Fundamentals</span>
+          <span class="tag">Python</span>
+          <span class="tag">C++</span>
+          <span class="tag">Data Structures</span>
+          <span class="tag">Algorithms</span>
+          <span class="tag">Object-Oriented Programming</span>
+          <span class="tag">Problem Solving</span>
         </div>
       </article>
 
       <article class="skill-group reveal">
-        <h3>AI &amp; intelligent systems</h3>
-        <p>Concepts and tools for AI-powered applications.</p>
+        <h3>02. Mathematics & Analytical Foundations</h3>
+        <p>The mathematical thinking behind intelligent systems.</p>
         <div class="tags">
-          <span class="tag">LLM Applications</span><span class="tag">AI Agents</span>
-          <span class="tag">Prompt Design</span><span class="tag">APIs</span>
-          <span class="tag">Workflow Automation</span>
+          <span class="tag">Linear Algebra</span>
+          <span class="tag">Calculus</span>
+          <span class="tag">Probability</span>
+          <span class="tag">Statistics</span>
+          <span class="tag">Mathematical Reasoning</span>
         </div>
       </article>
 
       <article class="skill-group reveal">
-        <h3>Web &amp; development tools</h3>
-        <p>Building, connecting, and publishing software.</p>
+        <h3>03. Artificial Intelligence & Machine Learning</h3>
+        <p>Exploring methods that enable systems to learn and make decisions.</p>
         <div class="tags">
-          <span class="tag">HTML</span><span class="tag">CSS</span>
-          <span class="tag">JavaScript</span><span class="tag">Git</span>
-          <span class="tag">GitHub</span><span class="tag">n8n</span>
+          <span class="tag">AI Fundamentals</span>
+          <span class="tag">Machine Learning Concepts</span>
+          <span class="tag">Intelligent Agents</span>
+          <span class="tag">Search Algorithms</span>
+          <span class="tag">Model Evaluation Concepts</span>
         </div>
       </article>
+
+      <article class="skill-group reveal">
+        <h3>04. Generative AI & Intelligent Agents</h3>
+        <p>Designing applications around language models and AI workflows.</p>
+        <div class="tags">
+          <span class="tag">Large Language Models</span>
+          <span class="tag">Prompt Engineering</span>
+          <span class="tag">AI Agent Workflows</span>
+          <span class="tag">RAG Concepts</span>
+          <span class="tag">API Integration</span>
+        </div>
+      </article>
+
+      <article class="skill-group reveal">
+        <h3>05. Data & Database Technologies</h3>
+        <p>Working with structured information and database systems.</p>
+        <div class="tags">
+          <span class="tag">SQL</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Database Design</span>
+          <span class="tag">Data Analysis Concepts</span>
+        </div>
+      </article>
+
+      <article class="skill-group reveal">
+        <h3>06. Software Development & Automation</h3>
+        <p>Connecting technologies to build practical applications.</p>
+        <div class="tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">n8n</span>
+          <span class="tag">Webhooks</span>
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">VS Code</span>
+        </div>
+      </article>
+
     </div>
-    <p class="disclaimer">Skills represent areas of interest and development. Update this section to accurately reflect your current proficiency.</p>
+
+    <p class="disclaimer">
+      Technologies and concepts represent a combination of practical
+      experience, foundational knowledge, and ongoing development.
+    </p>
+
   </div>
 </section>
+
+
+<!-- PROJECTS -->
 
 <!-- PROJECTS -->
 <section id="projects">
   <div class="container">
+
     <div class="section-heading reveal">
       <div>
         <div class="kicker">03 / Selected work</div>
         <h2>Ideas worth <span class="gradient">building.</span></h2>
-        <p class="section-subtitle">Exploring practical solutions across intelligent systems and business automation.</p>
+        <p class="section-subtitle">
+          Practical applications of AI, intelligent automation, and modern web development.
+        </p>
       </div>
-      <a class="small-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+
+      <a class="small-link"
+         href="https://github.com/itsjaved512-creator"
+         target="_blank"
+         rel="noopener noreferrer">
+        GitHub profile ↗
+      </a>
     </div>
 
     <div class="project-grid">
+
+      <!-- PROJECT 001: AI AUTOMATION -->
       <article class="project reveal">
         <div class="project-art">
           <span class="project-index">PROJECT / 001</span>
           <span class="project-type">AI AUTOMATION</span>
-          <div class="project-symbol">◈</div>
-        </div>
-        <div class="project-body">
-          <h3>Intelligent Booking Agent</h3>
-          <p>A conversational appointment workflow designed to collect booking details, check calendar availability, and prevent scheduling conflicts.</p>
-          <div class="tags">
-            <span class="tag">n8n</span><span class="tag">LLM</span><span class="tag">Calendar API</span>
+
+          <div class="project-symbol">
+            <div class="preview-heading">
+              <span>AI Workflow</span>
+              <span class="preview-status">Concept</span>
+            </div>
+            <div class="preview-line"></div>
+            <div class="preview-line medium"></div>
+            <div class="preview-line short"></div>
+            <div class="preview-dots">
+              <span></span><span></span><span></span>
+            </div>
           </div>
-          <div class="project-foot"><span>Concept / In progress</span><span>01 ↗</span></div>
+        </div>
+
+        <div class="project-body">
+          <h3>Intelligent Enquiry Assistant</h3>
+          <p>
+            An AI-assisted workflow concept that understands customer enquiries,
+            categorizes requests, prepares relevant responses, and routes them
+            to the appropriate team.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">LLMs</span>
+            <span class="tag">n8n</span>
+            <span class="tag">APIs</span>
+          </div>
+          <div class="project-foot">
+            <span>Concept / Planned</span>
+            <span>01 ↗</span>
+          </div>
         </div>
       </article>
 
+      <!-- PROJECT 002: KNOWLEDGE ASSISTANT -->
       <article class="project reveal">
         <div class="project-art">
           <span class="project-index">PROJECT / 002</span>
-          <span class="project-type">AI KNOWLEDGE</span>
-          <div class="project-symbol">⌘</div>
-        </div>
-        <div class="project-body">
-          <h3>Document Study Assistant</h3>
-          <p>A document question-answering concept to help people navigate learning material and retrieve information relevant to their questions.</p>
-          <div class="tags">
-            <span class="tag">Python</span><span class="tag">LLMs</span><span class="tag">RAG</span>
+          <span class="project-type">AI KNOWLEDGE SYSTEM</span>
+
+          <div class="project-symbol">
+            <div class="preview-heading">
+              <span>Knowledge Base</span>
+              <span class="preview-status">Concept</span>
+            </div>
+            <div class="preview-line medium"></div>
+            <div class="preview-line"></div>
+            <div class="preview-line short"></div>
+            <div class="preview-dots">
+              <span></span><span></span>
+            </div>
           </div>
-          <div class="project-foot"><span>Concept / In progress</span><span>02 ↗</span></div>
+        </div>
+
+        <div class="project-body">
+          <h3>Document Knowledge Assistant</h3>
+          <p>
+            A knowledge assistant concept designed to help users ask questions
+            about documents, retrieve relevant information, and understand
+            lengthy learning materials.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">LLMs</span>
+            <span class="tag">RAG</span>
+            <span class="tag">Vector Search</span>
+          </div>
+          <div class="project-foot">
+            <span>Concept / Planned</span>
+            <span>02 ↗</span>
+          </div>
         </div>
       </article>
 
+      <!-- PROJECT 003: SAAS WEBSITE -->
       <article class="project reveal">
         <div class="project-art">
           <span class="project-index">PROJECT / 003</span>
-          <span class="project-type">WORKFLOW DESIGN</span>
-          <div class="project-symbol">⟡</div>
-        </div>
-        <div class="project-body">
-          <h3>Business Workflow System</h3>
-          <p>An automation concept for classifying customer enquiries, preparing draft responses, and routing requests through a structured workflow.</p>
-          <div class="tags">
-            <span class="tag">Automation</span><span class="tag">APIs</span><span class="tag">n8n</span>
+          <span class="project-type">WEB DEVELOPMENT</span>
+
+          <div class="project-symbol">
+            <div class="preview-heading">
+              <span>Product Studio</span>
+              <span class="preview-status">Concept</span>
+            </div>
+            <div class="preview-line medium"></div>
+            <div class="preview-line short"></div>
+            <div class="preview-dots">
+              <span></span><span></span><span></span>
+            </div>
           </div>
-          <div class="project-foot"><span>Concept / In progress</span><span>03 ↗</span></div>
+        </div>
+
+        <div class="project-body">
+          <h3>SaaS Business Website</h3>
+          <p>
+            A modern software business website concept featuring a polished
+            landing page, product presentation, service information,
+            and conversion-focused design.
+          </p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Responsive UI</span>
+          </div>
+          <div class="project-foot">
+            <span>Concept / Planned</span>
+            <span>03 ↗</span>
+          </div>
         </div>
       </article>
+
+      <!-- PROJECT 004: E-COMMERCE -->
+      <article class="project reveal">
+        <div class="project-art">
+          <span class="project-index">PROJECT / 004</span>
+          <span class="project-type">E-COMMERCE</span>
+
+          <div class="project-symbol">
+            <div class="preview-heading">
+              <span>Store Preview</span>
+              <span class="preview-status">Concept</span>
+            </div>
+            <div class="preview-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="preview-line"></div>
+            <div class="preview-line medium"></div>
+          </div>
+        </div>
+
+        <div class="project-body">
+          <h3>E-commerce Experience</h3>
+          <p>
+            An online shopping experience concept with product discovery,
+            product details, shopping cart functionality, and a
+            user-friendly interface.
+          </p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">UI Design</span>
+          </div>
+          <div class="project-foot">
+            <span>Concept / Planned</span>
+            <span>04 ↗</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 005: CORPORATE WEBSITE -->
+      <article class="project reveal">
+        <div class="project-art">
+          <span class="project-index">PROJECT / 005</span>
+          <span class="project-type">CORPORATE WEB</span>
+
+          <div class="project-symbol">
+            <div class="preview-heading">
+              <span>Company Portal</span>
+              <span class="preview-status">Concept</span>
+            </div>
+            <div class="preview-line"></div>
+            <div class="preview-line medium"></div>
+            <div class="preview-line short"></div>
+            <div class="preview-dots">
+              <span></span><span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-body">
+          <h3>Corporate Business Website</h3>
+          <p>
+            A professional business website concept designed to present
+            company services, communicate credibility, and provide
+            a smooth visitor experience.
+          </p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Responsive Design</span>
+          </div>
+          <div class="project-foot">
+            <span>Concept / Planned</span>
+            <span>05 ↗</span>
+          </div>
+        </div>
+      </article>
+
     </div>
-    <p class="disclaimer">Project concepts are labelled transparently. Add screenshots, repositories, live demos, and verified outcomes as each implementation becomes available.</p>
+
+    <p class="disclaimer">
+      These projects are currently planned concepts, not completed products.
+      Dedicated previews, live demonstrations, repositories, and project
+      details will be added as their implementations become available.
+    </p>
+
   </div>
 </section>
+
+
+<!-- DIGITAL LAB -->
+<section id="digital-lab">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <span class="eyebrow">INTERACTIVE LEARNING</span>
+      <h2>Digital Lab</h2>
+      <p>
+        Explore interactive experiments in Artificial Intelligence,
+        Data Science, Statistics, and Data Structures.
+      </p>
+    </div>
+
+    <div class="lab-filters reveal">
+      <button class="lab-filter active" data-filter="all">All Labs</button>
+      <button class="lab-filter" data-filter="ai">AI & Intelligent Systems</button>
+      <button class="lab-filter" data-filter="data">Data & Statistics</button>
+      <button class="lab-filter" data-filter="ds">Data Structures</button>
+    </div>
+
+    <div class="lab-grid">
+
+      <!-- AI LABS -->
+      
+<article class="lab-card" data-category="ai">
+  <div class="lab-card-top">
+    <span class="lab-number">LAB 01</span>
+    <span class="lab-tag">Interactive</span>
+  </div>
+  <div class="lab-icon">✍️</div>
+  <h3>Prompt Engineering Lab</h3>
+  <p>Build, structure, and improve prompts using practical prompt engineering techniques.</p>
+
+  <div class="prompt-demo" data-prompt-widget>
+    <label for="prompt-role">Choose a technique</label>
+    <select id="prompt-role" data-prompt-technique>
+      <option value="zero">Zero-shot</option>
+      <option value="one">One-shot</option>
+      <option value="few">Few-shot</option>
+      <option value="role">Role-based</option>
+      <option value="context">Contextual</option>
+    </select>
+
+    <label for="prompt-input">Your original prompt</label>
+    <textarea id="prompt-input" data-prompt-input rows="4"
+      placeholder="Example: Explain machine learning"></textarea>
+
+    <button type="button" class="prompt-improve" data-prompt-improve>
+      Improve My Prompt
+    </button>
+
+    <div class="prompt-result" data-prompt-result hidden>
+      <div class="prompt-result-heading">
+        <strong>Improved Prompt</strong>
+        <button type="button" data-prompt-copy>Copy</button>
+      </div>
+      <pre data-prompt-output></pre>
+    </div>
+
+    <p class="prompt-feedback" data-prompt-feedback aria-live="polite">
+      Write a prompt to get started.
+    </p>
+  </div>
+</article>
+
+
+      
+<article class="lab-card" data-category="ai">
+  <div class="lab-card-top">
+    <span class="lab-number">LAB 02</span>
+    <span class="lab-tag">Interactive</span>
+  </div>
+  <div class="lab-icon">🧠</div>
+  <h3>Neural Network Visualizer</h3>
+  <p>Explore how information travels through input, hidden, and output layers of a neural network.</p>
+
+  <div class="nn-demo" data-nn-widget>
+    <div class="nn-inputs">
+      <label>Input 1
+        <input type="number" data-nn-input value="0.5" min="0" max="1" step="0.1">
+      </label>
+      <label>Input 2
+        <input type="number" data-nn-input value="0.8" min="0" max="1" step="0.1">
+      </label>
+    </div>
+
+    <div class="nn-network">
+      <div class="nn-layer">
+        <span>INPUT</span>
+        <div class="nn-node" data-nn-node="0">0.5</div>
+        <div class="nn-node" data-nn-node="1">0.8</div>
+      </div>
+      <div class="nn-arrow">→</div>
+      <div class="nn-layer">
+        <span>HIDDEN</span>
+        <div class="nn-node" data-nn-node="2">—</div>
+        <div class="nn-node" data-nn-node="3">—</div>
+        <div class="nn-node" data-nn-node="4">—</div>
+      </div>
+      <div class="nn-arrow">→</div>
+      <div class="nn-layer">
+        <span>OUTPUT</span>
+        <div class="nn-node nn-output" data-nn-node="5">—</div>
+      </div>
+    </div>
+
+    <button type="button" class="nn-run" data-nn-run>Run Network</button>
+    <button type="button" class="nn-reset" data-nn-reset>Reset</button>
+
+    <div class="nn-result">
+      <span>Network Output</span>
+      <strong data-nn-result>Waiting for input</strong>
+    </div>
+
+    <p class="nn-feedback" data-nn-feedback aria-live="polite">
+      Adjust the inputs and run the network.
+    </p>
+  </div>
+</article>
+
+
+      
+<article class="lab-card" data-category="ai">
+  <div class="lab-card-top">
+    <span class="lab-number">LAB 03</span>
+    <span class="lab-tag">Interactive</span>
+  </div>
+  <div class="lab-icon">🤖</div>
+  <h3>AI Agent Simulator</h3>
+  <p>Explore how an intelligent agent perceives an environment, makes decisions, and takes actions to achieve a goal.</p>
+
+  <div class="agent-demo" data-agent-widget>
+    <div class="agent-toolbar">
+      <label for="agent-task">Choose a task</label>
+      <select id="agent-task" data-agent-task>
+        <option value="clean">Clean the environment</option>
+        <option value="goal">Find the target</option>
+        <option value="sort">Organize objects</option>
+      </select>
+    </div>
+
+    <div class="agent-world" data-agent-world>
+      <div class="agent-cell" data-agent-cell="0">🧹</div>
+      <div class="agent-cell" data-agent-cell="1">🗑️</div>
+      <div class="agent-cell" data-agent-cell="2">📦</div>
+      <div class="agent-cell" data-agent-cell="3">🤖</div>
+      <div class="agent-cell" data-agent-cell="4">🎯</div>
+      <div class="agent-cell" data-agent-cell="5">📦</div>
+      <div class="agent-cell" data-agent-cell="6">🗑️</div>
+      <div class="agent-cell" data-agent-cell="7">⭐</div>
+      <div class="agent-cell" data-agent-cell="8">📦</div>
+    </div>
+
+    <div class="agent-controls">
+      <button type="button" data-agent-start>Start Agent</button>
+      <button type="button" data-agent-pause>Pause</button>
+      <button type="button" data-agent-reset>Reset</button>
+    </div>
+
+    <div class="agent-stats">
+      <div><span>Actions</span><strong data-agent-actions>0</strong></div>
+      <div><span>Agent State</span><strong data-agent-state>Idle</strong></div>
+    </div>
+
+    <div class="agent-log">
+      <strong>Decision Log</strong>
+      <div data-agent-log aria-live="polite">Agent is waiting for instructions.</div>
+    </div>
+
+    <p class="agent-feedback" data-agent-feedback>
+      Select a task and start the agent.
+    </p>
+  </div>
+</article>
+
+
+      
+<article class="lab-card" data-category="ai">
+  <div class="lab-card-top">
+    <span class="lab-number">LAB 04</span>
+    <span class="lab-tag">Interactive</span>
+  </div>
+  <div class="lab-icon">📊</div>
+  <h3>Machine Learning Playground</h3>
+  <p>Build a dataset, train a KNN classifier, and explore how machine learning predicts unseen examples.</p>
+
+  <div class="ml-demo" data-ml-widget>
+    <div class="ml-fields">
+      <label>Feature X
+        <input type="number" data-ml-x value="2" min="0" max="10" step="0.5">
+      </label>
+      <label>Feature Y
+        <input type="number" data-ml-y value="2" min="0" max="10" step="0.5">
+      </label>
+    </div>
+
+    <div class="ml-controls">
+      <button type="button" data-ml-add-a>Add Class A</button>
+      <button type="button" data-ml-add-b>Add Class B</button>
+    </div>
+
+    <div class="ml-dataset">
+      <div><span class="ml-dot ml-a"></span> Class A: <strong data-ml-count-a>0</strong></div>
+      <div><span class="ml-dot ml-b"></span> Class B: <strong data-ml-count-b>0</strong></div>
+    </div>
+
+    <div class="ml-canvas-wrap">
+      <canvas data-ml-canvas width="320" height="220" aria-label="Machine learning dataset plot"></canvas>
+    </div>
+
+    <label class="ml-k-label">Number of neighbors (K)
+      <select data-ml-k>
+        <option value="1">K = 1</option>
+        <option value="3" selected>K = 3</option>
+        <option value="5">K = 5</option>
+      </select>
+    </label>
+
+    <div class="ml-controls">
+      <button type="button" data-ml-train>Train Model</button>
+      <button type="button" data-ml-predict>Predict New Point</button>
+      <button type="button" data-ml-reset>Reset</button>
+    </div>
+
+    <div class="ml-result" data-ml-result aria-live="polite">
+      Add training points to get started.
+    </div>
+    <p class="ml-feedback" data-ml-feedback>
+      The model needs at least one example from each class.
+    </p>
+  </div>
+</article>
+
+
+      
+<article class="lab-card" data-category="ai">
+  <div class="lab-card-top">
+    <span class="lab-number">LAB 05</span>
+    <span class="lab-tag">Interactive</span>
+  </div>
+  <div class="lab-icon">📚</div>
+  <h3>RAG Knowledge Assistant</h3>
+  <p>Build a knowledge base, retrieve relevant information, and generate answers grounded in your documents.</p>
+
+  <div class="rag-demo" data-rag-widget>
+    <label for="rag-document">Add a knowledge document</label>
+    <textarea id="rag-document" data-rag-document rows="4"
+      placeholder="Paste your document content here..."></textarea>
+
+    <button type="button" data-rag-add class="rag-button">
+      Add to Knowledge Base
+    </button>
+
+    <div class="rag-library">
+      <div>
+        <strong>Knowledge Base</strong>
+        <span data-rag-count>0 documents</span>
+      </div>
+      <div data-rag-documents class="rag-documents">
+        No documents added yet.
+      </div>
+    </div>
+
+    <label for="rag-question">Ask a question</label>
+    <textarea id="rag-question" data-rag-question rows="2"
+      placeholder="Ask something about your documents..."></textarea>
+
+    <button type="button" data-rag-ask class="rag-button">
+      Retrieve & Answer
+    </button>
+
+    <div class="rag-answer" data-rag-answer aria-live="polite">
+      Your answer will appear here.
+    </div>
+
+    <div class="rag-sources">
+      <strong>Retrieved Sources</strong>
+      <div data-rag-sources>No sources retrieved yet.</div>
+    </div>
+
+    <p class="rag-feedback" data-rag-feedback>
+      Add documents before asking questions.
+    </p>
+  </div>
+</article>
+
+
+      <!-- DATA & STATISTICS LABS -->
+      
+<article class="lab-card" data-category="data">
+  <div class="lab-card-top">
+    <span class="lab-number">LAB 06</span>
+    <span class="lab-tag">Interactive</span>
+  </div>
+  <div class="lab-icon">📈</div>
+  <h3>Exploratory Data Analysis</h3>
+  <p>Explore datasets, identify missing values, and calculate statistical summaries directly in your browser.</p>
+
+  <div class="eda-demo" data-eda-widget>
+    <label for="eda-data">Paste CSV Dataset</label>
+    <textarea data-eda-input id="eda-data" rows="7"
+      placeholder="Name,Age,Salary&#10;Ali,22,45000&#10;Sara,25,55000"></textarea>
+
+    <div class="eda-actions">
+      <button type="button" data-eda-sample>Load Sample</button>
+      <button type="button" data-eda-analyze>Analyze Dataset</button>
+      <button type="button" data-eda-clear>Clear</button>
+    </div>
+
+    <p data-eda-feedback class="eda-feedback" aria-live="polite">
+      Add a CSV dataset to begin.
+    </p>
+
+    <div data-eda-results hidden>
+      <div class="eda-metrics">
+        <div><span>Rows</span><strong data-eda-rows>0</strong></div>
+        <div><span>Columns</span><strong data-eda-columns>0</strong></div>
+        <div><span>Missing Values</span><strong data-eda-missing>0</strong></div>
+      </div>
+
+      <div class="eda-section">
+        <strong>Dataset Preview</strong>
+        <div class="eda-table-wrap">
+          <table class="eda-table" data-eda-table></table>
+        </div>
+      </div>
+
+      <div class="eda-section">
+        <strong>Numeric Column Statistics</strong>
+        <div class="eda-table-wrap">
+          <table class="eda-table" data-eda-stats></table>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+
+      <article class="lab-card" data-category="data">
+  <div class="lab-card-top">
+    <span class="lab-number">LAB 7</span>
+    <span class="lab-tag">Data & Statistics</span>
+  </div>
+
+  <div class="lab-icon">📊</div>
+  <h3>Statistical Analysis Playground</h3>
+  <p>Explore a dataset using statistical measures and understand what the numbers reveal.</p>
+
+  <div class="stats-widget" data-stats-widget>
+    <label class="stats-label">Enter your dataset</label>
+    <textarea class="stats-input" data-stats-input rows="3" placeholder="Example: 12, 15, 18, 20, 22, 25, 30"></textarea>
+
+    <div class="stats-controls">
+      <select class="stats-select" data-stats-type aria-label="Variance type">
+        <option value="population">Population statistics</option>
+        <option value="sample">Sample statistics</option>
+      </select>
+    </div>
+
+    <div class="stats-actions">
+      <button type="button" class="stats-btn stats-primary" data-stats-calculate>Analyze Dataset</button>
+      <button type="button" class="stats-btn" data-stats-sample>Load Sample</button>
+      <button type="button" class="stats-btn" data-stats-clear>Clear</button>
+    </div>
+
+    <p class="stats-message" data-stats-message aria-live="polite">Enter numbers to begin your analysis.</p>
+
+    <div class="stats-results" data-stats-results aria-live="polite">
+      <div class="stats-result">
+        <span>Mean</span>
+        <strong data-stat="mean">—</strong>
+      </div>
+      <div class="stats-result">
+        <span>Median</span>
+        <strong data-stat="median">—</strong>
+      </div>
+      <div class="stats-result">
+        <span>Mode</span>
+        <strong data-stat="mode">—</strong>
+      </div>
+      <div class="stats-result">
+        <span>Range</span>
+        <strong data-stat="range">—</strong>
+      </div>
+      <div class="stats-result">
+        <span>Variance</span>
+        <strong data-stat="variance">—</strong>
+      </div>
+      <div class="stats-result">
+        <span>Standard Deviation</span>
+        <strong data-stat="stddev">—</strong>
+      </div>
+    </div>
+
+    <div class="stats-details">
+      <h4>Dataset Summary</h4>
+      <p>Number of values: <strong data-stat="count">—</strong></p>
+      <p>Minimum: <strong data-stat="min">—</strong></p>
+      <p>Maximum: <strong data-stat="max">—</strong></p>
+      <p>Sorted data: <strong data-stat="sorted">—</strong></p>
+    </div>
+
+    <div class="stats-explanation">
+      <h4>What do these values mean?</h4>
+      <ul>
+        <li><strong>Mean:</strong> The average of all values.</li>
+        <li><strong>Median:</strong> The middle value after sorting.</li>
+        <li><strong>Mode:</strong> The most frequently occurring value.</li>
+        <li><strong>Range:</strong> Maximum minus minimum.</li>
+        <li><strong>Variance:</strong> How spread out the values are.</li>
+        <li><strong>Standard deviation:</strong> The typical spread around the mean.</li>
+      </ul>
+      <p class="stats-note">Population variance divides by N. Sample variance divides by N − 1.</p>
+    </div>
+  </div>
+</article>
+
+      <article class="lab-card" data-category="data">
+  <div class="lab-card-top">
+    <span class="lab-number">LAB 8</span>
+    <span class="lab-tag">Data & Statistics</span>
+  </div>
+
+  <div class="lab-icon">📈</div>
+  <h3>Data Visualization Studio</h3>
+  <p>Transform numerical data into charts and discover patterns through visualization.</p>
+
+  <div class="viz-widget" data-viz-widget>
+    <label class="viz-label">Category labels</label>
+    <input class="viz-input" data-viz-labels
+      type="text" placeholder="Example: Jan, Feb, Mar, Apr">
+
+    <label class="viz-label">Numerical values</label>
+    <textarea class="viz-input" data-viz-values rows="2"
+      placeholder="Example: 25, 40, 30, 55"></textarea>
+
+    <label class="viz-label">Choose chart type</label>
+    <select class="viz-input" data-viz-type>
+      <option value="bar">Bar Chart</option>
+      <option value="line">Line Chart</option>
+      <option value="pie">Pie Chart</option>
+    </select>
+
+    <div class="viz-actions">
+      <button type="button" class="viz-btn viz-primary" data-viz-generate>
+        Generate Chart
+      </button>
+      <button type="button" class="viz-btn" data-viz-sample>
+        Load Sample
+      </button>
+      <button type="button" class="viz-btn" data-viz-clear>
+        Clear
+      </button>
+    </div>
+
+    <p class="viz-message" data-viz-message aria-live="polite">
+      Enter labels and values to create your first chart.
+    </p>
+
+    <div class="viz-chart-container">
+      <canvas class="viz-canvas" data-viz-canvas
+        role="img" aria-label="Data visualization chart">
+      </canvas>
+    </div>
+
+    <div class="viz-legend" data-viz-legend></div>
+
+    <div class="viz-explanation">
+      <h4>Understanding the charts</h4>
+      <ul>
+        <li><strong>Bar Chart:</strong> Compares values across categories.</li>
+        <li><strong>Line Chart:</strong> Shows trends and changes over time.</li>
+        <li><strong>Pie Chart:</strong> Displays how values contribute to a whole.</li>
+      </ul>
+      <p class="viz-note">This visualization is generated locally in your browser. No external service is used.</p>
+    </div>
+  </div>
+</article>
+
+      <article class="lab-card" data-category="data">
+  <div class="lab-card-top">
+    <span class="lab-number">LAB 9</span>
+    <span class="lab-tag">Data & Statistics</span>
+  </div>
+
+  <div class="lab-icon">🔮</div>
+  <h3>Predictive Analytics Lab</h3>
+  <p>Use historical data and simple forecasting algorithms to estimate future values.</p>
+
+  <div class="pred-widget" data-pred-widget>
+    <label class="pred-label">Historical values</label>
+    <textarea class="pred-input" data-pred-values rows="3"
+      placeholder="Example: 20, 24, 27, 31, 35, 40, 44"></textarea>
+
+    <label class="pred-label">Prediction method</label>
+    <select class="pred-input" data-pred-method>
+      <option value="linear">Linear Regression</option>
+      <option value="moving">Moving Average</option>
+    </select>
+
+    <div class="pred-options" data-pred-moving-options hidden>
+      <label class="pred-label">Moving average window</label>
+      <select class="pred-input" data-pred-window>
+        <option value="2">Last 2 values</option>
+        <option value="3" selected>Last 3 values</option>
+        <option value="4">Last 4 values</option>
+        <option value="5">Last 5 values</option>
+      </select>
+    </div>
+
+    <label class="pred-label">Number of future predictions</label>
+    <select class="pred-input" data-pred-horizon>
+      <option value="1">1 future value</option>
+      <option value="3" selected>3 future values</option>
+      <option value="5">5 future values</option>
+    </select>
+
+    <div class="pred-actions">
+      <button type="button" class="pred-btn pred-primary" data-pred-run>
+        Generate Predictions
+      </button>
+      <button type="button" class="pred-btn" data-pred-sample>
+        Load Sample
+      </button>
+      <button type="button" class="pred-btn" data-pred-clear>
+        Clear
+      </button>
+    </div>
+
+    <p class="pred-message" data-pred-message aria-live="polite">
+      Enter historical values to begin forecasting.
+    </p>
+
+    <div class="pred-summary">
+      <div class="pred-stat">
+        <span>Historical values</span>
+        <strong data-pred-count>—</strong>
+      </div>
+      <div class="pred-stat">
+        <span>Next prediction</span>
+        <strong data-pred-next>—</strong>
+      </div>
+      <div class="pred-stat">
+        <span>Trend direction</span>
+        <strong data-pred-trend>—</strong>
+      </div>
+    </div>
+
+    <div class="pred-results">
+      <h4>Forecast Results</h4>
+      <div data-pred-output class="pred-output">
+        Your predictions will appear here.
+      </div>
+    </div>
+
+    <div class="pred-chart-wrap">
+      <h4>Historical Data vs Forecast</h4>
+      <canvas data-pred-canvas class="pred-canvas"
+        role="img" aria-label="Historical data and predicted values">
+      </canvas>
+    </div>
+
+    <div class="pred-explanation">
+      <h4>How prediction works</h4>
+      <ul>
+        <li><strong>Linear Regression:</strong> Estimates a straight-line trend from historical observations.</li>
+        <li><strong>Moving Average:</strong> Predicts using the average of the most recent values.</li>
+        <li><strong>Forecast:</strong> Extends the calculated pattern into future periods.</li>
+      </ul>
+      <p class="pred-note">Educational forecasting demonstration. Predictions are estimates, not guaranteed future outcomes.</p>
+    </div>
+  </div>
+</article>
+
+      <!-- DATA STRUCTURES LABS -->
+      
+<article class="lab-card reveal" data-category="ds">
+  <span class="lab-number">LAB 10</span>
+  <h3>Stack Visualizer</h3>
+  <p>Explore the Last In, First Out (LIFO) principle through real stack operations.</p>
+
+  <div class="stack-demo" data-stack-widget>
+    <div class="stack-status" data-stack-status aria-live="polite">
+      Stack is empty. Push an element to begin.
+    </div>
+
+    <div class="stack-visual" data-stack-visual aria-live="polite">
+      <span class="stack-empty">Your stack is empty</span>
+    </div>
+
+    <input
+      type="text"
+      data-stack-input
+      maxlength="12"
+      placeholder="Enter an element"
+      aria-label="Element to push"
+    >
+
+    <div class="stack-actions">
+      <button type="button" data-stack-push>Push</button>
+      <button type="button" data-stack-pop>Pop</button>
+      <button type="button" data-stack-peek>Peek</button>
+      <button type="button" data-stack-reset>Reset</button>
+    </div>
+
+    <div class="stack-count" data-stack-count>Elements: 0</div>
+  </div>
+
+  <span class="lab-tag">Data Structures · LIFO</span>
+</article>
+
+
+      
+<article class="lab-card reveal" data-category="ds">
+  <span class="lab-number">LAB 11</span>
+  <h3>Queue Visualizer</h3>
+  <p>Explore the First In, First Out (FIFO) principle through real queue operations.</p>
+
+  <div class="queue-demo" data-queue-widget>
+    <div class="queue-status" data-queue-status aria-live="polite">
+      Queue is empty. Enqueue an element to begin.
+    </div>
+
+    <div class="queue-visual" data-queue-visual aria-live="polite">
+      <span class="queue-empty">Your queue is empty</span>
+    </div>
+
+    <input
+      type="text"
+      data-queue-input
+      maxlength="12"
+      placeholder="Enter an element"
+      aria-label="Element to enqueue"
+    >
+
+    <div class="queue-actions">
+      <button type="button" data-queue-enqueue>Enqueue</button>
+      <button type="button" data-queue-dequeue>Dequeue</button>
+      <button type="button" data-queue-front>Front</button>
+      <button type="button" data-queue-reset>Reset</button>
+    </div>
+
+    <div class="queue-count" data-queue-count>Elements: 0</div>
+  </div>
+
+  <span class="lab-tag">Data Structures · FIFO</span>
+</article>
+
+
+      
+<article class="lab-card reveal" data-category="ds">
+  <span class="lab-number">LAB 12</span>
+  <h3>Linked List Explorer</h3>
+  <p>Explore nodes, links, insertion, and deletion in a singly linked list.</p>
+
+  <div class="list-demo" data-list-widget>
+    <div class="list-status" data-list-status aria-live="polite">
+      Your linked list is empty.
+    </div>
+
+    <div class="list-visual" data-list-visual aria-live="polite">
+      <span class="list-empty">HEAD → NULL</span>
+    </div>
+
+    <input type="text" data-list-input maxlength="12"
+      placeholder="Enter node value" aria-label="New node value">
+
+    <div class="list-actions">
+      <button type="button" data-list-add>Add Node</button>
+      <button type="button" data-list-remove>Remove Last</button>
+      <button type="button" data-list-reset>Reset</button>
+    </div>
+
+    <div class="list-count" data-list-count>Nodes: 0</div>
+  </div>
+
+  <span class="lab-tag">Data Structures · Linked List</span>
+</article>
+
+
+      
+<article class="lab-card reveal" data-category="ds">
+  <span class="lab-number">LAB 13</span>
+  <h3>Binary Tree & BST Visualizer</h3>
+  <p>Build a Binary Search Tree, insert values, search nodes, and explore tree relationships.</p>
+
+  <div class="bst-demo" data-bst-widget>
+    <div class="bst-status" data-bst-status aria-live="polite">
+      Enter a number to build your tree.
+    </div>
+
+    <div class="bst-visual" data-bst-visual aria-live="polite">
+      <span class="bst-empty">Your tree is empty</span>
+    </div>
+
+    <input type="number" data-bst-input placeholder="Enter a number" aria-label="BST number">
+
+    <div class="bst-actions">
+      <button type="button" data-bst-insert>Insert</button>
+      <button type="button" data-bst-search>Search</button>
+      <button type="button" data-bst-reset>Reset</button>
+    </div>
+
+    <div class="bst-count" data-bst-count>Nodes: 0</div>
+    <div class="bst-legend">Left: smaller values | Right: larger values</div>
+  </div>
+
+  <span class="lab-tag">Data Structures · Binary Search Tree</span>
+</article>
+
+
+      
+<article class="lab-card reveal" data-category="ds">
+  <span class="lab-number">LAB 14</span>
+  <h3>Sorting Algorithm Visualizer</h3>
+  <p>Watch sorting algorithms compare and rearrange values step by step.</p>
+
+  <div class="sort-demo" data-sort-widget>
+    <div class="sort-status" data-sort-status aria-live="polite">
+      Generate an array or start sorting.
+    </div>
+
+    <label class="sort-label">
+      Choose Algorithm
+      <select data-sort-algorithm>
+        <option value="bubble">Bubble Sort</option>
+        <option value="selection">Selection Sort</option>
+        <option value="insertion">Insertion Sort</option>
+      </select>
+    </label>
+
+    <div class="sort-bars" data-sort-bars aria-label="Array visualization"></div>
+
+    <div class="sort-legend">
+      <span><i class="sort-dot sort-default"></i> Unsorted</span>
+      <span><i class="sort-dot sort-active"></i> Comparing</span>
+      <span><i class="sort-dot sort-sorted"></i> Sorted</span>
+    </div>
+
+    <div class="sort-actions">
+      <button type="button" data-sort-generate>New Array</button>
+      <button type="button" data-sort-start>Start Sorting</button>
+      <button type="button" data-sort-reset>Reset</button>
+    </div>
+
+    <div class="sort-stats">
+      <div>Comparisons: <strong data-sort-comparisons>0</strong></div>
+      <div>Moves: <strong data-sort-moves>0</strong></div>
+    </div>
+  </div>
+
+  <span class="lab-tag">Data Structures · Sorting Algorithms</span>
+</article>
+
+
+    </div>
+
+    <p class="lab-disclaimer">
+      These labs are educational demonstrations. Simulated AI experiments
+      do not represent live AI model inference.
+    </p>
+
+  </div>
+</section>
+<!-- END DIGITAL LAB -->
 
 <!-- APPROACH -->
 <section id="approach">
@@ -769,6 +3957,2489 @@ if ("IntersectionObserver" in window) {
 
   sections.forEach(section => sectionObserver.observe(section));
 }
+
+// DIGITAL LAB CATEGORY FILTERS
+const labFilters = document.querySelectorAll(".lab-filter");
+const labCards = document.querySelectorAll(".lab-card");
+
+labFilters.forEach((button) => {
+  button.addEventListener("click", () => {
+    const selectedCategory = button.dataset.filter;
+
+    labFilters.forEach((filter) => {
+      filter.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    labCards.forEach((card) => {
+      const matches =
+        selectedCategory === "all" ||
+        card.dataset.category === selectedCategory;
+
+      card.hidden = !matches;
+    });
+  });
+});
+
+// STACK VISUALIZER FUNCTIONALITY
+
+document.querySelectorAll("[data-stack-widget]").forEach((widget) => {
+  const stack = [];
+  const input = widget.querySelector("[data-stack-input]");
+  const visual = widget.querySelector("[data-stack-visual]");
+  const status = widget.querySelector("[data-stack-status]");
+  const count = widget.querySelector("[data-stack-count]");
+
+  function renderStack() {
+    visual.innerHTML = "";
+
+    if (stack.length === 0) {
+      const empty = document.createElement("span");
+      empty.className = "stack-empty";
+      empty.textContent = "Your stack is empty";
+      visual.appendChild(empty);
+    } else {
+      stack.forEach((value, index) => {
+        const element = document.createElement("div");
+        element.className = "stack-element";
+
+        if (index === stack.length - 1) {
+          element.classList.add("is-top");
+          element.textContent = value + " (TOP)";
+        } else {
+          element.textContent = value;
+        }
+
+        visual.appendChild(element);
+      });
+    }
+
+    count.textContent = "Elements: " + stack.length;
+  }
+
+  widget.querySelector("[data-stack-push]").addEventListener("click", () => {
+    const value = input.value.trim();
+
+    if (!value) {
+      status.textContent = "Please enter an element first.";
+      input.focus();
+      return;
+    }
+
+    if (stack.length >= 8) {
+      status.textContent = "Stack is full. Maximum capacity is 8.";
+      return;
+    }
+
+    stack.push(value);
+    input.value = "";
+    status.textContent = "Pushed " + value + " onto the stack.";
+    renderStack();
+    input.focus();
+  });
+
+  widget.querySelector("[data-stack-pop]").addEventListener("click", () => {
+    if (stack.length === 0) {
+      status.textContent = "Stack Underflow: Nothing to remove.";
+      return;
+    }
+
+    const removed = stack.pop();
+    status.textContent = "Popped " + removed + " from the stack.";
+    renderStack();
+  });
+
+  widget.querySelector("[data-stack-peek]").addEventListener("click", () => {
+    if (stack.length === 0) {
+      status.textContent = "Stack is empty. Nothing to peek.";
+      return;
+    }
+
+    status.textContent = "Top element: " + stack[stack.length - 1];
+  });
+
+  widget.querySelector("[data-stack-reset]").addEventListener("click", () => {
+    stack.length = 0;
+    status.textContent = "Stack has been reset.";
+    renderStack();
+  });
+
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      widget.querySelector("[data-stack-push]").click();
+    }
+  });
+
+  renderStack();
+});
+
+
+// QUEUE VISUALIZER FUNCTIONALITY
+
+document.querySelectorAll("[data-queue-widget]").forEach((widget) => {
+  const queue = [];
+  const input = widget.querySelector("[data-queue-input]");
+  const visual = widget.querySelector("[data-queue-visual]");
+  const status = widget.querySelector("[data-queue-status]");
+  const count = widget.querySelector("[data-queue-count]");
+
+  function renderQueue() {
+    visual.innerHTML = "";
+
+    if (queue.length === 0) {
+      const empty = document.createElement("span");
+      empty.className = "queue-empty";
+      empty.textContent = "Your queue is empty";
+      visual.appendChild(empty);
+    } else {
+      queue.forEach((value, index) => {
+        const element = document.createElement("div");
+        element.className = "queue-element";
+
+        if (index === 0) {
+          element.classList.add("is-front");
+          element.textContent = value + " (FRONT)";
+        } else {
+          element.textContent = value;
+        }
+
+        visual.appendChild(element);
+      });
+    }
+
+    count.textContent = "Elements: " + queue.length;
+  }
+
+  widget.querySelector("[data-queue-enqueue]").addEventListener("click", () => {
+    const value = input.value.trim();
+
+    if (!value) {
+      status.textContent = "Please enter an element first.";
+      input.focus();
+      return;
+    }
+
+    if (queue.length >= 8) {
+      status.textContent = "Queue is full. Maximum capacity is 8.";
+      return;
+    }
+
+    queue.push(value);
+    input.value = "";
+    status.textContent = "Enqueued " + value + " at the rear.";
+    renderQueue();
+    input.focus();
+  });
+
+  widget.querySelector("[data-queue-dequeue]").addEventListener("click", () => {
+    if (queue.length === 0) {
+      status.textContent = "Queue Underflow: Nothing to remove.";
+      return;
+    }
+
+    const removed = queue.shift();
+    status.textContent = "Dequeued " + removed + " from the front.";
+    renderQueue();
+  });
+
+  widget.querySelector("[data-queue-front]").addEventListener("click", () => {
+    if (queue.length === 0) {
+      status.textContent = "Queue is empty. Nothing at the front.";
+      return;
+    }
+
+    status.textContent = "Front element: " + queue[0];
+  });
+
+  widget.querySelector("[data-queue-reset]").addEventListener("click", () => {
+    queue.length = 0;
+    status.textContent = "Queue has been reset.";
+    renderQueue();
+  });
+
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      widget.querySelector("[data-queue-enqueue]").click();
+    }
+  });
+
+  renderQueue();
+});
+
+
+// LINKED LIST EXPLORER FUNCTIONALITY
+
+document.querySelectorAll("[data-list-widget]").forEach((widget) => {
+  const nodes = [];
+  const input = widget.querySelector("[data-list-input]");
+  const visual = widget.querySelector("[data-list-visual]");
+  const status = widget.querySelector("[data-list-status]");
+  const count = widget.querySelector("[data-list-count]");
+
+  function renderList() {
+    visual.innerHTML = "";
+
+    if (nodes.length === 0) {
+      const empty = document.createElement("span");
+      empty.className = "list-empty";
+      empty.textContent = "HEAD → NULL";
+      visual.appendChild(empty);
+    } else {
+      nodes.forEach((value, index) => {
+        const node = document.createElement("div");
+        node.className = "list-node";
+
+        const box = document.createElement("span");
+        box.className = "list-node-value";
+        box.textContent = (index === 0 ? "HEAD: " : "") + value;
+
+        node.appendChild(box);
+
+        const arrow = document.createElement("span");
+        arrow.className = "list-arrow";
+        arrow.textContent = "→";
+        node.appendChild(arrow);
+
+        visual.appendChild(node);
+      });
+
+      const nullLabel = document.createElement("span");
+      nullLabel.className = "list-null";
+      nullLabel.textContent = "NULL";
+      visual.appendChild(nullLabel);
+    }
+
+    count.textContent = "Nodes: " + nodes.length;
+  }
+
+  widget.querySelector("[data-list-add]").addEventListener("click", () => {
+    const value = input.value.trim();
+
+    if (!value) {
+      status.textContent = "Enter a value before adding a node.";
+      input.focus();
+      return;
+    }
+
+    if (nodes.length >= 8) {
+      status.textContent = "Maximum capacity of 8 nodes reached.";
+      return;
+    }
+
+    nodes.push(value);
+    input.value = "";
+    status.textContent = "Added node: " + value;
+    renderList();
+    input.focus();
+  });
+
+  widget.querySelector("[data-list-remove]").addEventListener("click", () => {
+    if (nodes.length === 0) {
+      status.textContent = "List is empty. Nothing to remove.";
+      return;
+    }
+
+    const removed = nodes.pop();
+    status.textContent = "Removed node: " + removed;
+    renderList();
+  });
+
+  widget.querySelector("[data-list-reset]").addEventListener("click", () => {
+    nodes.length = 0;
+    status.textContent = "Linked list reset.";
+    renderList();
+  });
+
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      widget.querySelector("[data-list-add]").click();
+    }
+  });
+
+  renderList();
+});
+
+
+// BINARY SEARCH TREE FUNCTIONALITY
+
+document.querySelectorAll("[data-bst-widget]").forEach((widget) => {
+  let root = null;
+  let nodeCount = 0;
+  let highlightedValue = null;
+
+  const input = widget.querySelector("[data-bst-input]");
+  const visual = widget.querySelector("[data-bst-visual]");
+  const status = widget.querySelector("[data-bst-status]");
+  const count = widget.querySelector("[data-bst-count]");
+
+  function insertNode(value) {
+    if (!root) {
+      root = { value, left: null, right: null };
+      return true;
+    }
+
+    let current = root;
+
+    while (true) {
+      if (value === current.value) return false;
+
+      if (value < current.value) {
+        if (!current.left) {
+          current.left = { value, left: null, right: null };
+          return true;
+        }
+        current = current.left;
+      } else {
+        if (!current.right) {
+          current.right = { value, left: null, right: null };
+          return true;
+        }
+        current = current.right;
+      }
+    }
+  }
+
+  function searchNode(value) {
+    let current = root;
+
+    while (current) {
+      if (current.value === value) return true;
+      current = value < current.value ? current.left : current.right;
+    }
+
+    return false;
+  }
+
+  function getLevels() {
+    if (!root) return [];
+
+    const levels = [];
+    let currentLevel = [root];
+
+    while (currentLevel.some(Boolean)) {
+      levels.push(currentLevel);
+
+      const nextLevel = [];
+
+      currentLevel.forEach((node) => {
+        nextLevel.push(node ? node.left : null);
+        nextLevel.push(node ? node.right : null);
+      });
+
+      currentLevel = nextLevel;
+    }
+
+    return levels;
+  }
+
+  function renderTree() {
+    visual.innerHTML = "";
+
+    if (!root) {
+      const empty = document.createElement("span");
+      empty.className = "bst-empty";
+      empty.textContent = "Your tree is empty";
+      visual.appendChild(empty);
+    } else {
+      const tree = document.createElement("div");
+      tree.className = "bst-tree";
+
+      const levels = getLevels();
+
+      levels.forEach((level, index) => {
+        if (index > 0) {
+          const connector = document.createElement("div");
+          connector.className = "bst-connector";
+          tree.appendChild(connector);
+        }
+
+        const row = document.createElement("div");
+        row.className = "bst-level";
+
+        level.forEach((node) => {
+          const circle = document.createElement("div");
+          circle.className = "bst-node";
+
+          if (node) {
+            circle.textContent = node.value;
+
+            if (node.value === highlightedValue) {
+              circle.classList.add("found");
+            }
+          } else {
+            circle.style.visibility = "hidden";
+            circle.textContent = "0";
+          }
+
+          row.appendChild(circle);
+        });
+
+        tree.appendChild(row);
+      });
+
+      visual.appendChild(tree);
+    }
+
+    count.textContent = "Nodes: " + nodeCount;
+  }
+
+  widget.querySelector("[data-bst-insert]").addEventListener("click", () => {
+    if (input.value.trim() === "") {
+      status.textContent = "Please enter a number.";
+      return;
+    }
+
+    const value = Number(input.value);
+
+    if (!Number.isSafeInteger(value)) {
+      status.textContent = "Enter a valid whole number.";
+      return;
+    }
+
+    if (nodeCount >= 7) {
+      status.textContent = "Demo limit reached: 7 nodes.";
+      return;
+    }
+
+    if (!insertNode(value)) {
+      status.textContent = "Value already exists in the tree.";
+      return;
+    }
+
+    nodeCount++;
+    highlightedValue = null;
+    status.textContent = "Inserted " + value + " successfully.";
+    input.value = "";
+    renderTree();
+  });
+
+  widget.querySelector("[data-bst-search]").addEventListener("click", () => {
+    if (input.value.trim() === "") {
+      status.textContent = "Enter a number to search.";
+      return;
+    }
+
+    const value = Number(input.value);
+
+    if (!Number.isSafeInteger(value)) {
+      status.textContent = "Enter a valid whole number.";
+      return;
+    }
+
+    const found = searchNode(value);
+    highlightedValue = found ? value : null;
+
+    status.textContent = found
+      ? "Found " + value + " in the tree."
+      : value + " was not found in the tree.";
+
+    renderTree();
+  });
+
+  widget.querySelector("[data-bst-reset]").addEventListener("click", () => {
+    root = null;
+    nodeCount = 0;
+    highlightedValue = null;
+    input.value = "";
+    status.textContent = "Tree has been reset.";
+    renderTree();
+  });
+
+  renderTree();
+});
+
+
+// SORTING ALGORITHM VISUALIZER
+
+document.querySelectorAll("[data-sort-widget]").forEach((widget) => {
+  const bars = widget.querySelector("[data-sort-bars]");
+  const status = widget.querySelector("[data-sort-status]");
+  const algorithm = widget.querySelector("[data-sort-algorithm]");
+  const comparisonsDisplay = widget.querySelector("[data-sort-comparisons]");
+  const movesDisplay = widget.querySelector("[data-sort-moves]");
+
+  const startButton = widget.querySelector("[data-sort-start]");
+  const generateButton = widget.querySelector("[data-sort-generate]");
+  const resetButton = widget.querySelector("[data-sort-reset]");
+
+  let original = [];
+  let values = [];
+  let running = false;
+  let runId = 0;
+  let comparisons = 0;
+  let moves = 0;
+
+  function generateArray() {
+    return Array.from(
+      { length: 12 },
+      () => Math.floor(Math.random() * 85) + 10
+    );
+  }
+
+  function renderBars(active = [], sorted = []) {
+    bars.innerHTML = "";
+
+    const max = Math.max(...values, 1);
+
+    values.forEach((value, index) => {
+      const bar = document.createElement("div");
+      bar.className = "sort-bar";
+      bar.style.height = (value / max * 100) + "%";
+      bar.title = "Value: " + value;
+
+      if (sorted.includes(index)) {
+        bar.classList.add("sorted");
+      } else if (active.includes(index)) {
+        bar.classList.add("comparing");
+      }
+
+      bars.appendChild(bar);
+    });
+  }
+
+  function updateStats() {
+    comparisonsDisplay.textContent = comparisons;
+    movesDisplay.textContent = moves;
+  }
+
+  function resetCounters() {
+    comparisons = 0;
+    moves = 0;
+    updateStats();
+  }
+
+  function setControls(disabled) {
+    algorithm.disabled = disabled;
+    generateButton.disabled = disabled;
+    resetButton.disabled = disabled;
+    startButton.disabled = disabled;
+  }
+
+  function addFrame(array, active, sorted, message, comparison, move) {
+    return {
+      array: [...array],
+      active: [...active],
+      sorted: [...sorted],
+      message,
+      comparison,
+      move
+    };
+  }
+
+  function createFrames() {
+    const array = [...values];
+    const frames = [];
+    let comparison = 0;
+    let move = 0;
+    const sorted = [];
+
+    const type = algorithm.value;
+
+    if (type === "bubble") {
+      for (let i = 0; i < array.length - 1; i++) {
+        for (let j = 0; j < array.length - i - 1; j++) {
+          comparison++;
+
+          frames.push(addFrame(
+            array, [j, j + 1], sorted,
+            "Comparing " + array[j] + " and " + array[j + 1],
+            comparison, move
+          ));
+
+          if (array[j] > array[j + 1]) {
+            [array[j], array[j + 1]] = [array[j + 1], array[j]];
+            move++;
+
+            frames.push(addFrame(
+              array, [j, j + 1], sorted,
+              "Swapped two elements.",
+              comparison, move
+            ));
+          }
+        }
+
+        sorted.push(array.length - 1 - i);
+      }
+
+    } else if (type === "selection") {
+      for (let i = 0; i < array.length - 1; i++) {
+        let min = i;
+
+        for (let j = i + 1; j < array.length; j++) {
+          comparison++;
+
+          frames.push(addFrame(
+            array, [min, j], sorted,
+            "Finding the smallest remaining element.",
+            comparison, move
+          ));
+
+          if (array[j] < array[min]) min = j;
+        }
+
+        if (min !== i) {
+          [array[i], array[min]] = [array[min], array[i]];
+          move++;
+        }
+
+        sorted.push(i);
+
+        frames.push(addFrame(
+          array, [i, min], sorted,
+          "Placed the next smallest element.",
+          comparison, move
+        ));
+      }
+
+    } else if (type === "insertion") {
+      for (let i = 1; i < array.length; i++) {
+        const key = array[i];
+        let j = i - 1;
+
+        while (j >= 0) {
+          comparison++;
+
+          frames.push(addFrame(
+            array, [j, j + 1], sorted,
+            "Comparing the current value with the sorted section.",
+            comparison, move
+          ));
+
+          if (array[j] <= key) break;
+
+          array[j + 1] = array[j];
+          move++;
+
+          frames.push(addFrame(
+            array, [j, j + 1], sorted,
+            "Shifting an element to the right.",
+            comparison, move
+          ));
+
+          j--;
+        }
+
+        array[j + 1] = key;
+        move++;
+
+        frames.push(addFrame(
+          array, [j + 1], sorted,
+          "Inserted " + key + " into its correct position.",
+          comparison, move
+        ));
+
+        sorted.push(...Array.from({ length: i }, (_, k) => k));
+      }
+    }
+
+    frames.push(addFrame(
+      array,
+      [],
+      array.map((_, index) => index),
+      "Sorting complete! The array is now sorted.",
+      comparison,
+      move
+    ));
+
+    return frames;
+  }
+
+  function wait(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  async function startSorting() {
+    if (running) return;
+
+    running = true;
+    const currentRun = ++runId;
+    setControls(true);
+    resetCounters();
+
+    const frames = createFrames();
+    status.textContent = "Sorting in progress...";
+
+    for (const frame of frames) {
+      if (currentRun !== runId) return;
+
+      values = frame.array;
+      comparisons = frame.comparison;
+      moves = frame.move;
+
+      renderBars(frame.active, frame.sorted);
+      updateStats();
+      status.textContent = frame.message;
+
+      await wait(350);
+    }
+
+    if (currentRun === runId) {
+      running = false;
+      setControls(false);
+      startButton.textContent = "Sort Again";
+    }
+  }
+
+  function resetDemo() {
+    runId++;
+    running = false;
+    values = [...original];
+    resetCounters();
+    setControls(false);
+    startButton.textContent = "Start Sorting";
+    status.textContent = "Array reset. Ready to sort.";
+    renderBars();
+  }
+
+  function newArray() {
+    runId++;
+    running = false;
+    original = generateArray();
+    values = [...original];
+    resetCounters();
+    setControls(false);
+    startButton.textContent = "Start Sorting";
+    status.textContent = "New array generated.";
+    renderBars();
+  }
+
+  startButton.addEventListener("click", startSorting);
+  generateButton.addEventListener("click", newArray);
+  resetButton.addEventListener("click", resetDemo);
+
+  original = generateArray();
+  values = [...original];
+  renderBars();
+  updateStats();
+});
+
+/* PROMPT ENGINEERING LAB */
+document.querySelectorAll("[data-prompt-widget]").forEach(widget => {
+  const technique = widget.querySelector("[data-prompt-technique]");
+  const input = widget.querySelector("[data-prompt-input]");
+  const improve = widget.querySelector("[data-prompt-improve]");
+  const result = widget.querySelector("[data-prompt-result]");
+  const output = widget.querySelector("[data-prompt-output]");
+  const feedback = widget.querySelector("[data-prompt-feedback]");
+  const copy = widget.querySelector("[data-prompt-copy]");
+
+  improve.addEventListener("click", () => {
+    const original = input.value.trim();
+
+    if (!original) {
+      feedback.textContent = "Please enter a prompt first.";
+      result.hidden = true;
+      input.focus();
+      return;
+    }
+
+    const instructions = {
+      zero: `Complete the following task clearly and accurately:\n\n${original}\n\nProvide a well-structured answer with relevant details and examples where useful.`,
+
+      one: `Complete the following task:\n\nExample:\nInput: Explain photosynthesis.\nOutput: Photosynthesis is the process through which plants use sunlight to make food.\n\nNow apply the same style to this task:\n${original}`,
+
+      few: `Complete the following task by following these examples:\n\nExample 1:\nTask: Define AI.\nResponse: AI enables machines to perform tasks that normally require human intelligence.\n\nExample 2:\nTask: Define ML.\nResponse: Machine Learning allows systems to learn patterns from data.\n\nYour task:\n${original}\n\nFollow the examples' concise and clear response style.`,
+
+      role: `Act as a knowledgeable subject-matter expert and helpful educator.\n\nYour task:\n${original}\n\nExplain your response clearly, use accurate information, and include practical examples where appropriate.`,
+
+      context: `Context: The audience needs a clear, practical, and understandable response.\n\nTask:\n${original}\n\nRequirements:\n- Use simple and precise language.\n- Organize the answer logically.\n- Include relevant real-world examples.\n- Avoid unnecessary complexity.`
+    };
+
+    output.textContent = instructions[technique.value];
+    result.hidden = false;
+    feedback.textContent = "Your prompt has been structured successfully.";
+  });
+
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(output.textContent);
+      feedback.textContent = "Improved prompt copied successfully.";
+    } catch {
+      feedback.textContent = "Copy was blocked by your browser. You can select and copy the text manually.";
+    }
+  });
+});
+
+
+/* NEURAL NETWORK VISUALIZER */
+document.querySelectorAll("[data-nn-widget]").forEach(widget => {
+  const inputs = [...widget.querySelectorAll("[data-nn-input]")];
+  const nodes = [...widget.querySelectorAll("[data-nn-node]")];
+  const run = widget.querySelector("[data-nn-run]");
+  const reset = widget.querySelector("[data-nn-reset]");
+  const result = widget.querySelector("[data-nn-result]");
+  const feedback = widget.querySelector("[data-nn-feedback]");
+
+  function clearNetwork() {
+    nodes.forEach(node => {
+      node.classList.remove("active");
+    });
+
+    nodes[0].textContent = inputs[0].value || "0";
+    nodes[1].textContent = inputs[1].value || "0";
+
+    nodes.slice(2).forEach(node => {
+      node.textContent = "—";
+    });
+
+    result.textContent = "Waiting for input";
+    feedback.textContent = "Adjust the inputs and run the network.";
+  }
+
+  inputs.forEach(input => {
+    input.addEventListener("input", clearNetwork);
+  });
+
+  run.addEventListener("click", () => {
+    const values = inputs.map(input => Number(input.value));
+
+    if (values.some(value =>
+      !Number.isFinite(value) || value < 0 || value > 1
+    )) {
+      feedback.textContent = "Please enter values between 0 and 1.";
+      return;
+    }
+
+    const [a, b] = values;
+
+    // Hidden layer: weighted sums with sigmoid activation.
+    const sigmoid = x => 1 / (1 + Math.exp(-x));
+
+    const h1 = sigmoid(a * 0.7 + b * 0.3);
+    const h2 = sigmoid(a * 0.4 + b * 0.8);
+    const h3 = sigmoid(a * 0.6 + b * 0.5);
+
+    // Output layer.
+    const output = sigmoid(
+      h1 * 0.5 + h2 * 0.3 + h3 * 0.7 - 0.5
+    );
+
+    const activations = [a, b, h1, h2, h3, output];
+
+    nodes.forEach((node, index) => {
+      node.textContent = activations[index].toFixed(2);
+      node.classList.add("active");
+    });
+
+    result.textContent = output.toFixed(4);
+    feedback.textContent =
+      "Forward propagation completed. Hidden neurons and output were calculated using sigmoid activation.";
+  });
+
+  reset.addEventListener("click", () => {
+    inputs[0].value = "0.5";
+    inputs[1].value = "0.8";
+    clearNetwork();
+  });
+
+  clearNetwork();
+});
+
+/* AI AGENT SIMULATOR */
+document.querySelectorAll("[data-agent-widget]").forEach(widget => {
+  const task = widget.querySelector("[data-agent-task]");
+  const cells = [...widget.querySelectorAll("[data-agent-cell]")];
+  const start = widget.querySelector("[data-agent-start]");
+  const pause = widget.querySelector("[data-agent-pause]");
+  const reset = widget.querySelector("[data-agent-reset]");
+  const actionCount = widget.querySelector("[data-agent-actions]");
+  const state = widget.querySelector("[data-agent-state]");
+  const log = widget.querySelector("[data-agent-log]");
+  const feedback = widget.querySelector("[data-agent-feedback]");
+
+  const layouts = {
+    clean: ["🧹", "🗑️", "📦", "🤖", "🎯", "📦", "🗑️", "⭐", "📦"],
+    goal: ["🌳", "⬜", "⬜", "🤖", "⬜", "🎯", "⬜", "⬜", "⭐"],
+    sort: ["📦", "📦", "⭐", "🤖", "📦", "📦", "⭐", "📦", "📦"]
+  };
+
+  let actions = 0;
+  let position = 3;
+  let timer = null;
+  let running = false;
+  let finished = false;
+  let currentTask = task.value;
+  let world = [...layouts[currentTask]];
+  let visited = new Set();
+  let target = null;
+
+  function draw() {
+    cells.forEach((cell, index) => {
+      cell.textContent = world[index];
+      cell.classList.toggle("current", index === position);
+      cell.classList.toggle("completed", visited.has(index));
+    });
+
+    actionCount.textContent = actions;
+  }
+
+  function write(message) {
+    const line = document.createElement("div");
+    line.textContent = "• " + message;
+    log.prepend(line);
+  }
+
+  function stopTimer() {
+    if (timer !== null) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    running = false;
+  }
+
+  function resetWorld() {
+    stopTimer();
+    actions = 0;
+    position = 3;
+    visited = new Set();
+    finished = false;
+    currentTask = task.value;
+    world = [...layouts[currentTask]];
+    target = null;
+
+    if (currentTask === "goal") target = 5;
+
+    log.textContent = "Agent is waiting for instructions.";
+    state.textContent = "Idle";
+    feedback.textContent = "Select a task and start the agent.";
+    draw();
+  }
+
+  function neighbors(index) {
+    const row = Math.floor(index / 3);
+    const col = index % 3;
+
+    return [
+      row > 0 ? index - 3 : -1,
+      row < 2 ? index + 3 : -1,
+      col > 0 ? index - 1 : -1,
+      col < 2 ? index + 1 : -1
+    ].filter(index => index !== -1);
+  }
+
+  function nextAction() {
+    if (finished) return false;
+
+    const available = neighbors(position);
+
+    if (currentTask === "clean") {
+      const dirty = world.findIndex((item, index) =>
+        item === "🗑️" && !visited.has(index)
+      );
+
+      if (dirty === -1) {
+        finish("Environment cleaned successfully!");
+        return false;
+      }
+
+      if (position === dirty) {
+        world[position] = "✨";
+        visited.add(position);
+        write("Perceived waste. Cleaned the current location.");
+      } else {
+        const next = available.sort((a, b) =>
+          Math.abs(a - dirty) - Math.abs(b - dirty)
+        )[0];
+
+        position = next;
+        write("Observed environment and moved toward waste.");
+      }
+    }
+
+    if (currentTask === "goal") {
+      if (position === target) {
+        finish("Target found successfully!");
+        return false;
+      }
+
+      const row = Math.floor(position / 3);
+      const col = position % 3;
+      const targetRow = Math.floor(target / 3);
+      const targetCol = target % 3;
+
+      position = available.sort((a, b) => {
+        const distanceA = Math.abs(Math.floor(a / 3) - targetRow) +
+          Math.abs(a % 3 - targetCol);
+        const distanceB = Math.abs(Math.floor(b / 3) - targetRow) +
+          Math.abs(b % 3 - targetCol);
+        return distanceA - distanceB;
+      })[0];
+
+      write("Analyzed target location and selected the next move.");
+    }
+
+    if (currentTask === "sort") {
+      const unsorted = world.findIndex((item, index) =>
+        item === "⭐" && !visited.has(index)
+      );
+
+      if (unsorted === -1) {
+        finish("All special objects organized!");
+        return false;
+      }
+
+      if (position === unsorted) {
+        world[position] = "📦";
+        visited.add(position);
+        write("Identified and organized a special object.");
+      } else {
+        position = available.sort((a, b) =>
+          Math.abs(a - unsorted) - Math.abs(b - unsorted)
+        )[0];
+
+        write("Scanned the environment and moved toward an object.");
+      }
+    }
+
+    actions++;
+    draw();
+
+    return true;
+  }
+
+  function finish(message) {
+    finished = true;
+    stopTimer();
+    state.textContent = "Completed";
+    feedback.textContent = message;
+    write(message);
+    draw();
+  }
+
+  function runStep() {
+    if (!running) return;
+
+    if (nextAction() && !finished) {
+      timer = setTimeout(runStep, 650);
+    }
+  }
+
+  start.addEventListener("click", () => {
+    if (running || finished) return;
+
+    running = true;
+    state.textContent = "Running";
+    feedback.textContent = "Agent is observing and taking actions.";
+    write("Agent started. Beginning environment perception.");
+
+    runStep();
+  });
+
+  pause.addEventListener("click", () => {
+    if (!running) return;
+
+    stopTimer();
+    state.textContent = "Paused";
+    feedback.textContent = "Agent paused. Press Start Agent to continue.";
+    write("Agent paused.");
+  });
+
+  reset.addEventListener("click", resetWorld);
+
+  task.addEventListener("change", resetWorld);
+
+  resetWorld();
+});
+
+/* MACHINE LEARNING PLAYGROUND */
+document.querySelectorAll("[data-ml-widget]").forEach(widget => {
+  const xInput = widget.querySelector("[data-ml-x]");
+  const yInput = widget.querySelector("[data-ml-y]");
+  const addA = widget.querySelector("[data-ml-add-a]");
+  const addB = widget.querySelector("[data-ml-add-b]");
+  const train = widget.querySelector("[data-ml-train]");
+  const predict = widget.querySelector("[data-ml-predict]");
+  const reset = widget.querySelector("[data-ml-reset]");
+  const kSelect = widget.querySelector("[data-ml-k]");
+  const canvas = widget.querySelector("[data-ml-canvas]");
+  const ctx = canvas.getContext("2d");
+  const countA = widget.querySelector("[data-ml-count-a]");
+  const countB = widget.querySelector("[data-ml-count-b]");
+  const result = widget.querySelector("[data-ml-result]");
+  const feedback = widget.querySelector("[data-ml-feedback]");
+
+  let dataset = [];
+  let trained = false;
+  let predictionPoint = null;
+
+  const colors = {
+    A: "#a78bfa",
+    B: "#38bdf8"
+  };
+
+  function validInputs() {
+    const x = Number(xInput.value);
+    const y = Number(yInput.value);
+
+    if (
+      xInput.value.trim() === "" ||
+      yInput.value.trim() === "" ||
+      !Number.isFinite(x) ||
+      !Number.isFinite(y) ||
+      x < 0 || x > 10 ||
+      y < 0 || y > 10
+    ) {
+      feedback.textContent = "Enter valid feature values between 0 and 10.";
+      return null;
+    }
+
+    return { x, y };
+  }
+
+  function draw() {
+    const width = canvas.width;
+    const height = canvas.height;
+    const padding = 25;
+    const plotWidth = width - padding * 2;
+    const plotHeight = height - padding * 2;
+
+    const px = value => padding + (value / 10) * plotWidth;
+    const py = value => height - padding - (value / 10) * plotHeight;
+
+    ctx.clearRect(0, 0, width, height);
+
+    ctx.strokeStyle = "rgba(150,150,150,.2)";
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i <= 10; i += 2) {
+      ctx.beginPath();
+      ctx.moveTo(px(i), padding);
+      ctx.lineTo(px(i), height - padding);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(padding, py(i));
+      ctx.lineTo(width - padding, py(i));
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = getComputedStyle(widget).color || "#ffffff";
+    ctx.font = "10px sans-serif";
+    ctx.fillText("Feature X", width / 2 - 20, height - 5);
+
+    ctx.save();
+    ctx.translate(10, height / 2 + 20);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillText("Feature Y", 0, 0);
+    ctx.restore();
+
+    dataset.forEach(point => {
+      ctx.beginPath();
+      ctx.arc(px(point.x), py(point.y), 6, 0, Math.PI * 2);
+      ctx.fillStyle = colors[point.label];
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+
+    if (predictionPoint) {
+      ctx.beginPath();
+      ctx.arc(px(predictionPoint.x), py(predictionPoint.y), 9, 0, Math.PI * 2);
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(px(predictionPoint.x) - 5, py(predictionPoint.y));
+      ctx.lineTo(px(predictionPoint.x) + 5, py(predictionPoint.y));
+      ctx.moveTo(px(predictionPoint.x), py(predictionPoint.y) - 5);
+      ctx.lineTo(px(predictionPoint.x), py(predictionPoint.y) + 5);
+      ctx.stroke();
+    }
+  }
+
+  function updateCounts() {
+    countA.textContent = dataset.filter(p => p.label === "A").length;
+    countB.textContent = dataset.filter(p => p.label === "B").length;
+  }
+
+  function addPoint(label) {
+    const point = validInputs();
+    if (!point) return;
+
+    if (dataset.length >= 100) {
+      feedback.textContent = "Dataset limit reached (100 points).";
+      return;
+    }
+
+    dataset.push({ ...point, label });
+    trained = false;
+    predictionPoint = null;
+    updateCounts();
+    draw();
+
+    result.textContent = "Training data updated.";
+    feedback.textContent = `Added (${point.x}, ${point.y}) to Class ${label}. Train the model again.`;
+  }
+
+  function trainModel() {
+    const hasA = dataset.some(p => p.label === "A");
+    const hasB = dataset.some(p => p.label === "B");
+
+    if (!hasA || !hasB) {
+      trained = false;
+      result.textContent = "Training requires both classes.";
+      feedback.textContent = "Add at least one Class A and one Class B point.";
+      return;
+    }
+
+    trained = true;
+    predictionPoint = null;
+    result.textContent = `Model trained successfully using ${dataset.length} data points.`;
+    feedback.textContent = "The KNN classifier is ready to predict new points.";
+    draw();
+  }
+
+  function predictPoint() {
+    if (!trained) {
+      result.textContent = "Train the model first.";
+      feedback.textContent = "Add training examples from both classes, then train.";
+      return;
+    }
+
+    const point = validInputs();
+    if (!point) return;
+
+    const k = Number(kSelect.value);
+
+    const nearest = dataset
+      .map(item => ({
+        ...item,
+        distance: Math.hypot(item.x - point.x, item.y - point.y)
+      }))
+      .sort((a, b) => a.distance - b.distance)
+      .slice(0, Math.min(k, dataset.length));
+
+    const votesA = nearest.filter(p => p.label === "A").length;
+    const votesB = nearest.filter(p => p.label === "B").length;
+
+    const predicted = votesA > votesB ? "A" :
+      votesB > votesA ? "B" : "Tie";
+
+    predictionPoint = point;
+    draw();
+
+    result.textContent = predicted === "Tie"
+      ? `Prediction: Tie (${votesA} votes A, ${votesB} votes B)`
+      : `Prediction: Class ${predicted} (${predicted === "A" ? votesA : votesB} votes)`;
+
+    feedback.textContent =
+      `Used the ${nearest.length} nearest neighbors. Distances were calculated using Euclidean distance.`;
+  }
+
+  addA.addEventListener("click", () => addPoint("A"));
+  addB.addEventListener("click", () => addPoint("B"));
+  train.addEventListener("click", trainModel);
+  predict.addEventListener("click", predictPoint);
+
+  reset.addEventListener("click", () => {
+    dataset = [];
+    trained = false;
+    predictionPoint = null;
+    updateCounts();
+    draw();
+    result.textContent = "Dataset cleared.";
+    feedback.textContent = "Add training points to get started.";
+  });
+
+  [xInput, yInput].forEach(input => {
+    input.addEventListener("input", () => {
+      predictionPoint = null;
+      draw();
+    });
+  });
+
+  draw();
+  updateCounts();
+});
+
+/* RAG KNOWLEDGE ASSISTANT */
+document.querySelectorAll("[data-rag-widget]").forEach(widget => {
+  const documentInput = widget.querySelector("[data-rag-document]");
+  const questionInput = widget.querySelector("[data-rag-question]");
+  const addButton = widget.querySelector("[data-rag-add]");
+  const askButton = widget.querySelector("[data-rag-ask]");
+  const count = widget.querySelector("[data-rag-count]");
+  const documentsView = widget.querySelector("[data-rag-documents]");
+  const answerView = widget.querySelector("[data-rag-answer]");
+  const sourcesView = widget.querySelector("[data-rag-sources]");
+  const feedback = widget.querySelector("[data-rag-feedback]");
+
+  let documents = [];
+
+  function tokenize(text) {
+    return text.toLowerCase()
+      .replace(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter(word => word.length > 2);
+  }
+
+  function renderDocuments() {
+    count.textContent = `${documents.length} documents`;
+
+    documentsView.replaceChildren();
+
+    if (!documents.length) {
+      documentsView.textContent = "No documents added yet.";
+      return;
+    }
+
+    documents.forEach((doc, index) => {
+      const item = document.createElement("div");
+      item.className = "rag-document-item";
+
+      const name = document.createElement("span");
+      name.textContent = doc.name;
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "Remove";
+      remove.addEventListener("click", () => {
+        documents.splice(index, 1);
+        renderDocuments();
+        answerView.textContent = "Knowledge base updated. Ask a new question.";
+        sourcesView.textContent = "No sources retrieved yet.";
+        feedback.textContent = "A document was removed from the knowledge base.";
+      });
+
+      item.append(name, remove);
+      documentsView.appendChild(item);
+    });
+  }
+
+  function addDocument() {
+    const content = documentInput.value.trim();
+
+    if (!content) {
+      feedback.textContent = "Please enter some document content.";
+      return;
+    }
+
+    if (documents.length >= 10) {
+      feedback.textContent = "Maximum limit: 10 documents.";
+      return;
+    }
+
+    documents.push({
+      name: `Document ${documents.length + 1}`,
+      content
+    });
+
+    documentInput.value = "";
+    renderDocuments();
+
+    answerView.textContent = "Document added. You can now ask a question.";
+    sourcesView.textContent = "No sources retrieved yet.";
+    feedback.textContent = "Knowledge base updated successfully.";
+  }
+
+  function retrieve(question) {
+    const questionWords = [...new Set(tokenize(question))];
+
+    if (!questionWords.length) return [];
+
+    return documents.map(doc => {
+      const passages = doc.content
+        .split(/(?<=[.!?])\s+|\n+/)
+        .map(text => text.trim())
+        .filter(Boolean);
+
+      const ranked = passages.map(text => {
+        const words = tokenize(text);
+        const uniqueWords = new Set(words);
+
+        const matches = questionWords.filter(word =>
+          uniqueWords.has(word)
+        ).length;
+
+        return {
+          text,
+          score: matches / questionWords.length
+        };
+      });
+
+      return {
+        name: doc.name,
+        passages: ranked
+          .filter(item => item.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 3)
+      };
+    })
+    .filter(doc => doc.passages.length)
+    .sort((a, b) =>
+      b.passages[0].score - a.passages[0].score
+    )
+    .slice(0, 3);
+  }
+
+  function askQuestion() {
+    const question = questionInput.value.trim();
+
+    if (!documents.length) {
+      feedback.textContent = "Add at least one document first.";
+      return;
+    }
+
+    if (!question) {
+      feedback.textContent = "Please enter a question.";
+      return;
+    }
+
+    const results = retrieve(question);
+    sourcesView.replaceChildren();
+
+    if (!results.length) {
+      answerView.textContent =
+        "I couldn't find relevant information in your knowledge base. Try using different keywords or adding a more relevant document.";
+
+      sourcesView.textContent = "No relevant sources found.";
+      feedback.textContent = "Retrieval completed, but no matching passages were found.";
+      return;
+    }
+
+    const passages = results.flatMap(doc =>
+      doc.passages.map(passage => ({
+        name: doc.name,
+        ...passage
+      }))
+    );
+
+    answerView.textContent =
+      "Based on your knowledge base:\n\n" +
+      passages.map(item => item.text).join("\n\n");
+
+    passages.forEach(item => {
+      const source = document.createElement("div");
+      source.className = "rag-source-item";
+
+      const title = document.createElement("strong");
+      title.textContent =
+        `${item.name} · Relevance: ${Math.round(item.score * 100)}%`;
+
+      const text = document.createElement("p");
+      text.textContent = item.text;
+
+      source.append(title, text);
+      sourcesView.appendChild(source);
+    });
+
+    feedback.textContent =
+      `Retrieved ${passages.length} relevant passage(s) from ${results.length} document(s).`;
+  }
+
+  addButton.addEventListener("click", addDocument);
+  askButton.addEventListener("click", askQuestion);
+
+  renderDocuments();
+});
+
+/* EXPLORATORY DATA ANALYSIS */
+document.querySelectorAll("[data-eda-widget]").forEach(widget => {
+  const input = widget.querySelector("[data-eda-input]");
+  const sample = widget.querySelector("[data-eda-sample]");
+  const analyze = widget.querySelector("[data-eda-analyze]");
+  const clear = widget.querySelector("[data-eda-clear]");
+  const feedback = widget.querySelector("[data-eda-feedback]");
+  const results = widget.querySelector("[data-eda-results]");
+  const table = widget.querySelector("[data-eda-table]");
+  const stats = widget.querySelector("[data-eda-stats]");
+
+  const sampleData = `Name,Age,Salary,Department
+Ali,22,45000,IT
+Sara,25,55000,HR
+Ahmed,28,65000,IT
+Fatima,24,50000,Marketing
+Usman,30,75000,Finance
+Ayesha,27,,HR
+Hamza,,60000,IT
+Zain,26,58000,Marketing`;
+
+  function parseCSV(text) {
+    const rows = [];
+    let row = [];
+    let value = "";
+    let quoted = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const char = text[i];
+
+      if (char === '"') {
+        if (quoted && text[i + 1] === '"') {
+          value += '"';
+          i++;
+        } else {
+          quoted = !quoted;
+        }
+      } else if (char === "," && !quoted) {
+        row.push(value.trim());
+        value = "";
+      } else if ((char === "\n" || char === "\r") && !quoted) {
+        row.push(value.trim());
+
+        if (row.some(cell => cell !== "")) {
+          rows.push(row);
+        }
+
+        row = [];
+        value = "";
+
+        if (char === "\r" && text[i + 1] === "\n") i++;
+      } else {
+        value += char;
+      }
+    }
+
+    if (quoted) {
+      throw new Error("CSV contains an unclosed quotation mark.");
+    }
+
+    row.push(value.trim());
+
+    if (row.some(cell => cell !== "")) {
+      rows.push(row);
+    }
+
+    return rows;
+  }
+
+  function addCell(target, value, tag) {
+    const cell = document.createElement(tag);
+    cell.textContent = value;
+    target.appendChild(cell);
+  }
+
+  function buildTable(target, headers, rows) {
+    target.replaceChildren();
+
+    const thead = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+
+    headers.forEach(header => addCell(headerRow, header, "th"));
+    thead.appendChild(headerRow);
+
+    const tbody = document.createElement("tbody");
+
+    rows.forEach(row => {
+      const tr = document.createElement("tr");
+      row.forEach(value => addCell(tr, String(value), "td"));
+      tbody.appendChild(tr);
+    });
+
+    target.append(thead, tbody);
+  }
+
+  function median(values) {
+    const sorted = [...values].sort((a, b) => a - b);
+    const middle = Math.floor(sorted.length / 2);
+
+    return sorted.length % 2
+      ? sorted[middle]
+      : (sorted[middle - 1] + sorted[middle]) / 2;
+  }
+
+  function analyzeDataset() {
+    const text = input.value.trim();
+
+    if (!text) {
+      feedback.textContent = "Please enter a CSV dataset first.";
+      results.hidden = true;
+      return;
+    }
+
+    try {
+      const parsed = parseCSV(text);
+
+      if (parsed.length < 2) {
+        throw new Error("Add a header row and at least one data row.");
+      }
+
+      const headers = parsed[0];
+
+      if (headers.length < 1 || headers.some(h => !h)) {
+        throw new Error("Column names cannot be empty.");
+      }
+
+      if (new Set(headers).size !== headers.length) {
+        throw new Error("Column names must be unique.");
+      }
+
+      if (parsed.length > 501) {
+        throw new Error("Maximum supported size is 500 data rows.");
+      }
+
+      const rows = parsed.slice(1).map(row =>
+        headers.map((_, index) => row[index] ?? "")
+      );
+
+      const missing = rows.reduce((total, row) =>
+        total + row.filter(value => value === "").length, 0
+      );
+
+      const numericColumns = headers
+        .map((header, index) => {
+          const values = rows
+            .map(row => row[index])
+            .filter(value => value !== "");
+
+          const numbers = values.map(Number);
+
+          const isNumeric = values.length > 0 &&
+            numbers.every(value => Number.isFinite(value));
+
+          if (!isNumeric) return null;
+
+          const sum = numbers.reduce((a, b) => a + b, 0);
+
+          return {
+            header,
+            count: numbers.length,
+            mean: sum / numbers.length,
+            median: median(numbers),
+            min: Math.min(...numbers),
+            max: Math.max(...numbers)
+          };
+        })
+        .filter(Boolean);
+
+      widget.querySelector("[data-eda-rows]").textContent = rows.length;
+      widget.querySelector("[data-eda-columns]").textContent = headers.length;
+      widget.querySelector("[data-eda-missing]").textContent = missing;
+
+      buildTable(
+        table,
+        headers,
+        rows.slice(0, 8).map(row =>
+          row.map(value => value || "Missing")
+        )
+      );
+
+      if (numericColumns.length) {
+        buildTable(
+          stats,
+          ["Column", "Count", "Mean", "Median", "Min", "Max"],
+          numericColumns.map(item => [
+            item.header,
+            item.count,
+            item.mean.toFixed(2),
+            item.median.toFixed(2),
+            item.min,
+            item.max
+          ])
+        );
+      } else {
+        stats.replaceChildren();
+        stats.textContent = "No numeric columns detected.";
+      }
+
+      results.hidden = false;
+
+      feedback.textContent =
+        `Analysis complete. Previewing ${Math.min(rows.length, 8)} of ${rows.length} rows. ${missing} missing values detected.`;
+    } catch (error) {
+      results.hidden = true;
+      feedback.textContent = error.message;
+    }
+  }
+
+  sample.addEventListener("click", () => {
+    input.value = sampleData;
+    analyzeDataset();
+  });
+
+  analyze.addEventListener("click", analyzeDataset);
+
+  clear.addEventListener("click", () => {
+    input.value = "";
+    results.hidden = true;
+    feedback.textContent = "Dataset cleared. Add a new CSV dataset.";
+  });
+});
+// STATISTICAL ANALYSIS PLAYGROUND
+document.querySelectorAll("[data-stats-widget]").forEach(widget => {
+  const input = widget.querySelector("[data-stats-input]");
+  const typeSelect = widget.querySelector("[data-stats-type]");
+  const message = widget.querySelector("[data-stats-message]");
+
+  const calculateBtn = widget.querySelector("[data-stats-calculate]");
+  const sampleBtn = widget.querySelector("[data-stats-sample]");
+  const clearBtn = widget.querySelector("[data-stats-clear]");
+
+  const display = (name, value) => {
+    const element = widget.querySelector(`[data-stat="${name}"]`);
+    if (element) element.textContent = value;
+  };
+
+  const format = number => {
+    if (!Number.isFinite(number)) return "—";
+    return Number(number.toFixed(4)).toString();
+  };
+
+  function resetResults() {
+    [
+      "mean", "median", "mode", "range",
+      "variance", "stddev", "count",
+      "min", "max", "sorted"
+    ].forEach(name => display(name, "—"));
+  }
+
+  function analyze() {
+    const raw = input.value.trim();
+
+    if (!raw) {
+      message.textContent = "Please enter some numbers first.";
+      resetResults();
+      return;
+    }
+
+    const tokens = raw.split(/[,\s;]+/).filter(Boolean);
+    const numbers = tokens.map(Number);
+
+    if (
+      numbers.length === 0 ||
+      numbers.some(number => !Number.isFinite(number))
+    ) {
+      message.textContent = "Invalid data. Please enter numbers separated by commas, spaces, or new lines.";
+      resetResults();
+      return;
+    }
+
+    if (numbers.length > 5000) {
+      message.textContent = "Please enter no more than 5,000 values.";
+      resetResults();
+      return;
+    }
+
+    const sorted = [...numbers].sort((a, b) => a - b);
+    const count = numbers.length;
+
+    const mean = numbers.reduce((sum, value) => sum + value, 0) / count;
+
+    const middle = Math.floor(count / 2);
+    const median = count % 2 === 0
+      ? (sorted[middle - 1] + sorted[middle]) / 2
+      : sorted[middle];
+
+    const frequencies = new Map();
+
+    numbers.forEach(value => {
+      frequencies.set(value, (frequencies.get(value) || 0) + 1);
+    });
+
+    const highestFrequency = Math.max(...frequencies.values());
+
+    const modes = [...frequencies.entries()]
+      .filter(([, frequency]) => frequency === highestFrequency)
+      .map(([value]) => value);
+
+    const mode = highestFrequency === 1
+      ? "No mode"
+      : modes.map(format).join(", ");
+
+    const range = sorted[count - 1] - sorted[0];
+
+    const squaredDifferences = numbers.reduce(
+      (sum, value) => sum + Math.pow(value - mean, 2),
+      0
+    );
+
+    const sample = typeSelect.value === "sample";
+
+    if (sample && count < 2) {
+      message.textContent = "Sample variance requires at least two values.";
+      resetResults();
+      return;
+    }
+
+    const variance = squaredDifferences / (sample ? count - 1 : count);
+    const standardDeviation = Math.sqrt(variance);
+
+    display("mean", format(mean));
+    display("median", format(median));
+    display("mode", mode);
+    display("range", format(range));
+    display("variance", format(variance));
+    display("stddev", format(standardDeviation));
+
+    display("count", count);
+    display("min", format(sorted[0]));
+    display("max", format(sorted[count - 1]));
+    display("sorted", sorted.map(format).join(", "));
+
+    message.textContent =
+      `Analysis complete: ${count} values using ${sample ? "sample" : "population"} statistics.`;
+  }
+
+  calculateBtn.addEventListener("click", analyze);
+
+  sampleBtn.addEventListener("click", () => {
+    input.value = "12, 15, 18, 20, 22, 25, 30";
+    analyze();
+  });
+
+  clearBtn.addEventListener("click", () => {
+    input.value = "";
+    resetResults();
+    message.textContent = "Dataset cleared. Enter new numbers to begin.";
+  });
+
+  typeSelect.addEventListener("change", () => {
+    if (input.value.trim()) analyze();
+  });
+});
+// DATA VISUALIZATION STUDIO
+document.querySelectorAll("[data-viz-widget]").forEach(widget => {
+  const labelsInput = widget.querySelector("[data-viz-labels]");
+  const valuesInput = widget.querySelector("[data-viz-values]");
+  const typeInput = widget.querySelector("[data-viz-type]");
+  const canvas = widget.querySelector("[data-viz-canvas]");
+  const message = widget.querySelector("[data-viz-message]");
+  const legend = widget.querySelector("[data-viz-legend]");
+
+  const ctx = canvas.getContext("2d");
+
+  const colors = [
+    "#8b5cf6", "#06b6d4", "#3b82f6", "#ec4899",
+    "#10b981", "#f59e0b", "#a78bfa", "#f97316",
+    "#14b8a6", "#6366f1", "#e879f9", "#84cc16"
+  ];
+
+  let currentData = null;
+
+  function prepareCanvas() {
+    const width = Math.max(canvas.clientWidth, 200);
+    const height = 260;
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    return { width, height };
+  }
+
+  function clearChart() {
+    const { width, height } = prepareCanvas();
+    ctx.clearRect(0, 0, width, height);
+    legend.innerHTML = "";
+    currentData = null;
+    canvas.setAttribute("aria-label", "Empty chart");
+  }
+
+  function showLegend(labels, type) {
+    legend.innerHTML = "";
+
+    labels.forEach((label, index) => {
+      const item = document.createElement("div");
+      item.className = "viz-legend-item";
+
+      const color = document.createElement("span");
+      color.className = "viz-legend-color";
+      color.style.background = type === "pie"
+        ? colors[index % colors.length]
+        : colors[0];
+
+      const text = document.createElement("span");
+      text.textContent = label;
+
+      item.append(color, text);
+      legend.appendChild(item);
+    });
+  }
+
+  function drawBar(labels, values, width, height) {
+    const left = 43;
+    const right = 15;
+    const top = 15;
+    const bottom = 45;
+
+    const chartWidth = width - left - right;
+    const chartHeight = height - top - bottom;
+
+    const minValue = Math.min(0, ...values);
+    const maxValue = Math.max(0, ...values);
+    const span = maxValue - minValue || 1;
+    const zeroY = top + (maxValue / span) * chartHeight;
+
+    ctx.font = "10px Arial";
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#94a3b8";
+    ctx.strokeStyle = "rgba(148,163,184,.18)";
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i <= 4; i++) {
+      const value = maxValue - (span * i / 4);
+      const y = top + chartHeight * i / 4;
+
+      ctx.beginPath();
+      ctx.moveTo(left, y);
+      ctx.lineTo(width - right, y);
+      ctx.stroke();
+
+      ctx.fillText(value.toFixed(1), left - 7, y + 3);
+    }
+
+    const slot = chartWidth / values.length;
+    const barWidth = Math.min(38, slot * 0.65);
+
+    values.forEach((value, index) => {
+      const x = left + slot * index + (slot - barWidth) / 2;
+      const valueY = top + ((maxValue - value) / span) * chartHeight;
+
+      ctx.fillStyle = colors[0];
+      ctx.beginPath();
+      ctx.roundRect(
+        x,
+        Math.min(valueY, zeroY),
+        barWidth,
+        Math.max(Math.abs(zeroY - valueY), 1),
+        4
+      );
+      ctx.fill();
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.textAlign = "center";
+      ctx.font = "10px Arial";
+      ctx.fillText(value, x + barWidth / 2, valueY - 7);
+
+      ctx.fillStyle = "#94a3b8";
+      const label = labels[index].length > 8
+        ? labels[index].slice(0, 7) + "…"
+        : labels[index];
+
+      ctx.fillText(label, x + barWidth / 2, height - 15);
+    });
+  }
+
+  function drawLine(labels, values, width, height) {
+    const left = 43;
+    const right = 15;
+    const top = 15;
+    const bottom = 45;
+
+    const chartWidth = width - left - right;
+    const chartHeight = height - top - bottom;
+
+    const minValue = Math.min(0, ...values);
+    const maxValue = Math.max(0, ...values);
+    const span = maxValue - minValue || 1;
+
+    const points = values.map((value, index) => ({
+      x: values.length === 1
+        ? left + chartWidth / 2
+        : left + index * chartWidth / (values.length - 1),
+      y: top + ((maxValue - value) / span) * chartHeight
+    }));
+
+    ctx.strokeStyle = "rgba(148,163,184,.18)";
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "10px Arial";
+    ctx.textAlign = "right";
+
+    for (let i = 0; i <= 4; i++) {
+      const value = maxValue - span * i / 4;
+      const y = top + chartHeight * i / 4;
+
+      ctx.beginPath();
+      ctx.moveTo(left, y);
+      ctx.lineTo(width - right, y);
+      ctx.stroke();
+
+      ctx.fillText(value.toFixed(1), left - 7, y + 3);
+    }
+
+    ctx.strokeStyle = colors[1];
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+
+    points.forEach((point, index) => {
+      if (index === 0) ctx.moveTo(point.x, point.y);
+      else ctx.lineTo(point.x, point.y);
+    });
+
+    ctx.stroke();
+
+    points.forEach((point, index) => {
+      ctx.fillStyle = colors[1];
+      ctx.beginPath();
+      ctx.arc(point.x, point.y, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.textAlign = "center";
+      ctx.fillText(values[index], point.x, point.y - 10);
+
+      ctx.fillStyle = "#94a3b8";
+      const label = labels[index].length > 8
+        ? labels[index].slice(0, 7) + "…"
+        : labels[index];
+
+      ctx.fillText(label, point.x, height - 15);
+    });
+  }
+
+  function drawPie(labels, values, width, height) {
+    const total = values.reduce((sum, value) => sum + value, 0);
+
+    if (total <= 0) {
+      throw new Error("Pie chart values must add up to more than zero.");
+    }
+
+    const radius = Math.min(width * 0.27, 88);
+    const centerX = width / 2;
+    const centerY = height / 2;
+
+    let angle = -Math.PI / 2;
+
+    values.forEach((value, index) => {
+      const slice = (value / total) * Math.PI * 2;
+
+      ctx.beginPath();
+      ctx.moveTo(centerX, centerY);
+      ctx.arc(centerX, centerY, radius, angle, angle + slice);
+      ctx.closePath();
+
+      ctx.fillStyle = colors[index % colors.length];
+      ctx.fill();
+
+      if (slice > 0.2) {
+        const middleAngle = angle + slice / 2;
+        const labelX = centerX + Math.cos(middleAngle) * radius * 0.65;
+        const labelY = centerY + Math.sin(middleAngle) * radius * 0.65;
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 10px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText(
+          Math.round(value / total * 100) + "%",
+          labelX,
+          labelY
+        );
+      }
+
+      angle += slice;
+    });
+  }
+
+  function generate() {
+    const labels = labelsInput.value.split(",").map(v => v.trim());
+    const rawValues = valuesInput.value.split(/[,;\s]+/).filter(Boolean);
+    const values = rawValues.map(Number);
+    const type = typeInput.value;
+
+    if (
+      !labelsInput.value.trim() ||
+      !valuesInput.value.trim() ||
+      labels.some(label => !label) ||
+      values.some(value => !Number.isFinite(value))
+    ) {
+      message.textContent = "Please provide valid labels and numerical values.";
+      clearChart();
+      return;
+    }
+
+    if (labels.length !== values.length) {
+      message.textContent = "The number of labels must match the number of values.";
+      clearChart();
+      return;
+    }
+
+    if (values.length > 12) {
+      message.textContent = "Please use no more than 12 data points.";
+      clearChart();
+      return;
+    }
+
+    if (type === "pie" && values.some(value => value < 0)) {
+      message.textContent = "Pie charts cannot display negative values.";
+      clearChart();
+      return;
+    }
+
+    try {
+      const { width, height } = prepareCanvas();
+      ctx.clearRect(0, 0, width, height);
+
+      if (type === "bar") {
+        drawBar(labels, values, width, height);
+      } else if (type === "line") {
+        drawLine(labels, values, width, height);
+      } else {
+        drawPie(labels, values, width, height);
+      }
+
+      currentData = { labels, values, type };
+      showLegend(labels, type);
+
+      canvas.setAttribute(
+        "aria-label",
+        `${type} chart: ${labels.map((label, i) => `${label}: ${values[i]}`).join(", ")}`
+      );
+
+      message.textContent =
+        `${type.charAt(0).toUpperCase() + type.slice(1)} chart generated successfully with ${values.length} data points.`;
+
+    } catch (error) {
+      clearChart();
+      message.textContent = error.message;
+    }
+  }
+
+  widget.querySelector("[data-viz-generate]")
+    .addEventListener("click", generate);
+
+  widget.querySelector("[data-viz-sample]")
+    .addEventListener("click", () => {
+      labelsInput.value = "Jan, Feb, Mar, Apr, May";
+      valuesInput.value = "25, 40, 30, 55, 70";
+      typeInput.value = "bar";
+      generate();
+    });
+
+  widget.querySelector("[data-viz-clear]")
+    .addEventListener("click", () => {
+      labelsInput.value = "";
+      valuesInput.value = "";
+      clearChart();
+      message.textContent = "Chart cleared. Enter new data to begin.";
+    });
+
+  window.addEventListener("resize", () => {
+    if (currentData) generate();
+  });
+
+  clearChart();
+});
+
+// PREDICTIVE ANALYTICS LAB
+document.querySelectorAll("[data-pred-widget]").forEach(widget => {
+  const valuesInput = widget.querySelector("[data-pred-values]");
+  const methodInput = widget.querySelector("[data-pred-method]");
+  const windowInput = widget.querySelector("[data-pred-window]");
+  const movingOptions = widget.querySelector("[data-pred-moving-options]");
+  const horizonInput = widget.querySelector("[data-pred-horizon]");
+
+  const message = widget.querySelector("[data-pred-message]");
+  const output = widget.querySelector("[data-pred-output]");
+  const canvas = widget.querySelector("[data-pred-canvas]");
+  const ctx = canvas.getContext("2d");
+
+  const countDisplay = widget.querySelector("[data-pred-count]");
+  const nextDisplay = widget.querySelector("[data-pred-next]");
+  const trendDisplay = widget.querySelector("[data-pred-trend]");
+
+  let chartData = null;
+
+  const format = value =>
+    Number.isFinite(value) ? Number(value.toFixed(3)).toString() : "—";
+
+  function reset() {
+    countDisplay.textContent = "—";
+    nextDisplay.textContent = "—";
+    trendDisplay.textContent = "—";
+    output.textContent = "Your predictions will appear here.";
+    chartData = null;
+    drawEmptyChart();
+  }
+
+  function setupCanvas() {
+    const width = Math.max(canvas.clientWidth, 200);
+    const height = 230;
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    return { width, height };
+  }
+
+  function drawEmptyChart() {
+    const { width, height } = setupCanvas();
+    ctx.clearRect(0, 0, width, height);
+    canvas.setAttribute("aria-label", "No forecast available");
+  }
+
+  function calculateRegression(values) {
+    const n = values.length;
+    const meanX = (n - 1) / 2;
+    const meanY = values.reduce((sum, value) => sum + value, 0) / n;
+
+    let numerator = 0;
+    let denominator = 0;
+
+    values.forEach((value, index) => {
+      numerator += (index - meanX) * (value - meanY);
+      denominator += Math.pow(index - meanX, 2);
+    });
+
+    const slope = denominator === 0 ? 0 : numerator / denominator;
+    const intercept = meanY - slope * meanX;
+
+    return { slope, intercept };
+  }
+
+  function forecastLinear(values, horizon) {
+    const { slope, intercept } = calculateRegression(values);
+
+    const predictions = [];
+
+    for (let step = 0; step < horizon; step++) {
+      const futureIndex = values.length + step;
+      predictions.push(intercept + slope * futureIndex);
+    }
+
+    return { predictions, slope };
+  }
+
+  function forecastMoving(values, horizon, windowSize) {
+    const workingValues = [...values];
+    const predictions = [];
+
+    for (let step = 0; step < horizon; step++) {
+      const recent = workingValues.slice(-windowSize);
+      const average =
+        recent.reduce((sum, value) => sum + value, 0) / recent.length;
+
+      predictions.push(average);
+      workingValues.push(average);
+    }
+
+    const { slope } = calculateRegression(values);
+
+    return { predictions, slope };
+  }
+
+  function drawChart(historical, predictions) {
+    const { width, height } = setupCanvas();
+    ctx.clearRect(0, 0, width, height);
+
+    const allValues = [...historical, ...predictions];
+    const min = Math.min(0, ...allValues);
+    const max = Math.max(0, ...allValues);
+    const span = max - min || 1;
+
+    const left = 42;
+    const right = 12;
+    const top = 16;
+    const bottom = 30;
+
+    const chartWidth = width - left - right;
+    const chartHeight = height - top - bottom;
+
+    const x = index =>
+      left + (allValues.length === 1
+        ? chartWidth / 2
+        : index * chartWidth / (allValues.length - 1));
+
+    const y = value =>
+      top + ((max - value) / span) * chartHeight;
+
+    // Grid and axis labels
+    ctx.font = "10px Arial";
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#94a3b8";
+    ctx.strokeStyle = "rgba(148,163,184,.18)";
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i <= 4; i++) {
+      const value = max - span * i / 4;
+      const positionY = top + chartHeight * i / 4;
+
+      ctx.beginPath();
+      ctx.moveTo(left, positionY);
+      ctx.lineTo(width - right, positionY);
+      ctx.stroke();
+
+      ctx.fillText(format(value), left - 7, positionY + 3);
+    }
+
+    // Historical line
+    ctx.beginPath();
+    ctx.strokeStyle = "#06b6d4";
+    ctx.lineWidth = 2.5;
+
+    historical.forEach((value, index) => {
+      if (index === 0) ctx.moveTo(x(index), y(value));
+      else ctx.lineTo(x(index), y(value));
+    });
+
+    ctx.stroke();
+
+    // Forecast line starts at the final historical point
+    const forecastPoints = [
+      historical[historical.length - 1],
+      ...predictions
+    ];
+
+    ctx.beginPath();
+    ctx.strokeStyle = "#a78bfa";
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([5, 4]);
+
+    forecastPoints.forEach((value, index) => {
+      const position = historical.length - 1 + index;
+
+      if (index === 0) ctx.moveTo(x(position), y(value));
+      else ctx.lineTo(x(position), y(value));
+    });
+
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Historical points
+    historical.forEach((value, index) => {
+      ctx.beginPath();
+      ctx.fillStyle = "#06b6d4";
+      ctx.arc(x(index), y(value), 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Predicted points
+    predictions.forEach((value, index) => {
+      const position = historical.length + index;
+
+      ctx.beginPath();
+      ctx.fillStyle = "#a78bfa";
+      ctx.arc(x(position), y(value), 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#c4b5fd";
+      ctx.textAlign = "center";
+      ctx.fillText(format(value), x(position), y(value) - 10);
+    });
+
+    ctx.fillStyle = "#94a3b8";
+    ctx.textAlign = "center";
+    ctx.fillText("Historical", left + chartWidth * 0.25, height - 7);
+    ctx.fillText("Forecast", left + chartWidth * 0.8, height - 7);
+
+    canvas.setAttribute(
+      "aria-label",
+      `Forecast chart. Historical values: ${historical.join(", ")}. Predicted values: ${predictions.map(format).join(", ")}.`
+    );
+  }
+
+  function generate() {
+    const raw = valuesInput.value.trim();
+
+    if (!raw) {
+      reset();
+      message.textContent = "Please enter historical values first.";
+      return;
+    }
+
+    const tokens = raw.split(/[,;\s]+/).filter(Boolean);
+    const values = tokens.map(Number);
+
+    if (
+      values.some(value => !Number.isFinite(value)) ||
+      values.length < 2
+    ) {
+      reset();
+      message.textContent =
+        "Enter at least two valid numbers separated by commas, spaces, or new lines.";
+      return;
+    }
+
+    if (values.length > 100) {
+      reset();
+      message.textContent = "Please enter no more than 100 historical values.";
+      return;
+    }
+
+    const method = methodInput.value;
+    const horizon = Number(horizonInput.value);
+    const windowSize = Number(windowInput.value);
+
+    if (method === "moving" && values.length < windowSize) {
+      reset();
+      message.textContent =
+        `The moving average needs at least ${windowSize} historical values.`;
+      return;
+    }
+
+    const result = method === "linear"
+      ? forecastLinear(values, horizon)
+      : forecastMoving(values, horizon, windowSize);
+
+    if (
+      result.predictions.some(value => !Number.isFinite(value)) ||
+      !Number.isFinite(result.slope)
+    ) {
+      reset();
+      message.textContent = "Could not calculate a reliable forecast from these values.";
+      return;
+    }
+
+    const predictions = result.predictions;
+
+    countDisplay.textContent = values.length;
+    nextDisplay.textContent = format(predictions[0]);
+
+    trendDisplay.textContent =
+      result.slope > 0.000001 ? "Increasing" :
+      result.slope < -0.000001 ? "Decreasing" : "Stable";
+
+    output.replaceChildren();
+
+    predictions.forEach((prediction, index) => {
+      const row = document.createElement("div");
+      row.className = "pred-row";
+
+      const label = document.createElement("span");
+      label.textContent = `Future period ${index + 1}`;
+
+      const value = document.createElement("strong");
+      value.textContent = format(prediction);
+
+      row.append(label, value);
+      output.appendChild(row);
+    });
+
+    chartData = { values, predictions };
+    drawChart(values, predictions);
+
+    message.textContent =
+      `Forecast generated successfully using ${method === "linear" ? "Linear Regression" : "Moving Average"}.`;
+  }
+
+  methodInput.addEventListener("change", () => {
+    movingOptions.hidden = methodInput.value !== "moving";
+    if (valuesInput.value.trim()) generate();
+  });
+
+  widget.querySelector("[data-pred-run]")
+    .addEventListener("click", generate);
+
+  widget.querySelector("[data-pred-sample]")
+    .addEventListener("click", () => {
+      valuesInput.value = "20, 24, 27, 31, 35, 40, 44";
+      methodInput.value = "linear";
+      movingOptions.hidden = true;
+      horizonInput.value = "3";
+      generate();
+    });
+
+  widget.querySelector("[data-pred-clear]")
+    .addEventListener("click", () => {
+      valuesInput.value = "";
+      reset();
+      message.textContent = "Dataset cleared. Enter new values to begin.";
+    });
+
+  window.addEventListener("resize", () => {
+    if (chartData) {
+      drawChart(chartData.values, chartData.predictions);
+    }
+  });
+
+  movingOptions.hidden = methodInput.value !== "moving";
+  reset();
+});
 </script>
 </body>
 </html>
