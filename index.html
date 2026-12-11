@@ -311,7 +311,17 @@ h1 {
   min-height:420px;position:relative;display:grid;place-items:center;
   isolation:isolate;
 }
+/* HERO ORBITAL STRUCTURE */
+.art .orbit {
+  position: absolute;
+  width: min(440px, 96vw);
+  z-index: 0;
+  pointer-events: none;
+}
 
+.art .profile-photo-wrap {
+  z-index: 1;
+}
 /* SIGNATURE INTELLIGENCE ORB */
 .art::before {
   content:"";
@@ -2879,6 +2889,11 @@ body.light .lab-card .pred-explanation {
     <p class="hero-note">CURIOUS BY NATURE &nbsp;·&nbsp; BUILDER BY CHOICE &nbsp;·&nbsp; ALWAYS LEARNING</p>
   </div>
 <div class="art reveal">
+  <div class="art-glow"></div>
+
+<div class="orbit">
+  <div class="orbit-ring"></div>
+</div>
   <div class="profile-photo-wrap">
     <img
       src="portfolio.png"
