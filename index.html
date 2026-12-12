@@ -318,7 +318,69 @@ h1 {
   z-index: 0;
   pointer-events: none;
 }
+/* FLOATING AI PARTICLES */
+.art-particles {
+  position: absolute;
+  inset: 5%;
+  z-index: 2;
+  pointer-events: none;
+}
 
+.art-particles span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #67e8f9;
+  box-shadow: 0 0 12px #67e8f9;
+  animation: particleFloat 6s ease-in-out infinite alternate;
+}
+
+.art-particles span:nth-child(1) {
+  top: 12%;
+  left: 15%;
+}
+
+.art-particles span:nth-child(2) {
+  top: 25%;
+  right: 12%;
+  animation-delay: 1s;
+}
+
+.art-particles span:nth-child(3) {
+  bottom: 18%;
+  left: 12%;
+  animation-delay: 2s;
+}
+
+.art-particles span:nth-child(4) {
+  bottom: 12%;
+  right: 18%;
+  animation-delay: 3s;
+}
+
+.art-particles span:nth-child(5) {
+  top: 50%;
+  left: 5%;
+  animation-delay: 1.5s;
+}
+
+.art-particles span:nth-child(6) {
+  top: 45%;
+  right: 5%;
+  animation-delay: 2.5s;
+}
+
+@keyframes particleFloat {
+  from {
+    transform: translateY(0) scale(.7);
+    opacity: .3;
+  }
+  to {
+    transform: translateY(-13px) scale(1.3);
+    opacity: .9;
+  }
+}
 .art .profile-photo-wrap {
   z-index: 1;
 }
@@ -2968,6 +3030,15 @@ body.light .lab-card .pred-explanation {
   <span class="orbit-node node-one"></span>
   <span class="orbit-node node-two"></span>
   <span class="orbit-node node-three"></span>
+</div>
+<!-- FLOATING AI PARTICLES -->
+<div class="art-particles">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
 </div>
   <div class="profile-photo-wrap">
     <img
