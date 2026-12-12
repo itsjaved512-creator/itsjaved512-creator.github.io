@@ -421,7 +421,30 @@ h1 {
   z-index: 3;
   animation: labelFloat 5s ease-in-out infinite;
 }
+/* AI SYSTEM STATUS */
+.system-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: #67e8f9;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
 
+.system-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #67e8f9;
+  box-shadow: 0 0 9px #67e8f9;
+  animation: statusPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: .4; }
+  50% { opacity: 1; }
+}
 .art .label-left {
   animation-delay: 1.5s;
 }
@@ -3093,6 +3116,9 @@ body.light .lab-card .pred-explanation {
   <div class="label-icon">✦</div>
   <div>
     <strong>AI INTELLIGENCE</strong>
+    <span class="system-status">
+  <i></i> SYSTEM ACTIVE
+</span>
     <small>Reasoning · Learning · Systems</small>
   </div>
 </div>
