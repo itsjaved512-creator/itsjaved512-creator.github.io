@@ -315,7 +315,23 @@ h1 {
   letter-spacing: 1.5px;
   backdrop-filter: blur(12px);
 }
+/* PORTRAIT SCANNING LIGHT */
+.profile-photo-wrap {
+  overflow: hidden;
+}
 
+.profile-photo-wrap::after {
+  animation: captionGlow 4s ease-in-out infinite;
+}
+
+@keyframes captionGlow {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(56,189,248,.08);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(56,189,248,.30);
+  }
+}
 @media(max-width:720px) {
   .profile-photo-wrap {
     width: min(300px, 82%);
