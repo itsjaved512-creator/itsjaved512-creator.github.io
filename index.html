@@ -3061,6 +3061,17 @@ body.light .lab-card .pred-explanation {
     right: 4%;
   }
 }
+
+/* INTERACTIVE ORBITAL MOVEMENT */
+.art .orbit {
+  translate: var(--orb-x, 0px) var(--orb-y, 0px);
+  transition: translate .25s ease-out;
+}
+
+.art .profile-photo-wrap {
+  translate: var(--photo-x, 0px) var(--photo-y, 0px);
+  transition: translate .25s ease-out;
+}
 </style>
 </head>
 
@@ -6936,6 +6947,35 @@ document.querySelectorAll("[data-pred-widget]").forEach(widget => {
   movingOptions.hidden = methodInput.value !== "moving";
   reset();
 });
+</script>
+<script>
+/* INTERACTIVE ORBITAL RESPONSE */
+const heroArt = document.querySelector(".art");
+
+if (
+  heroArt &&
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches
+) {
+  heroArt.addEventListener("pointermove", (event) => {
+    const rect = heroArt.getBoundingClientRect();
+
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+    heroArt.style.setProperty("--orb-x", `${x * 12}px`);
+    heroArt.style.setProperty("--orb-y", `${y * 12}px`);
+
+    heroArt.style.setProperty("--photo-x", `${x * 4}px`);
+    heroArt.style.setProperty("--photo-y", `${y * 4}px`);
+  });
+
+  heroArt.addEventListener("pointerleave", () => {
+    heroArt.style.setProperty("--orb-x", "0px");
+    heroArt.style.setProperty("--orb-y", "0px");
+    heroArt.style.setProperty("--photo-x", "0px");
+    heroArt.style.setProperty("--photo-y", "0px");
+  });
+}
 </script>
 </body>
 </html>
