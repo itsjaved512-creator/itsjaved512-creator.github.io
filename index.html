@@ -357,7 +357,13 @@ h1 {
   z-index: 2;
   pointer-events: none;
 }
-
+.art .art-particles {
+  transform: translate(
+    var(--particles-x, 0px),
+    var(--particles-y, 0px)
+  );
+  transition: transform .3s ease-out;
+}
 .art-particles span {
   position: absolute;
   width: 4px;
@@ -6967,6 +6973,8 @@ if (
 
     heroArt.style.setProperty("--photo-x", `${x * 4}px`);
     heroArt.style.setProperty("--photo-y", `${y * 4}px`);
+    heroArt.style.setProperty("--particles-x", `${x * -8}px`);
+    heroArt.style.setProperty("--particles-y", `${y * -8}px`);
   });
 
   heroArt.addEventListener("pointerleave", () => {
@@ -6974,6 +6982,8 @@ if (
     heroArt.style.setProperty("--orb-y", "0px");
     heroArt.style.setProperty("--photo-x", "0px");
     heroArt.style.setProperty("--photo-y", "0px");
+    heroArt.style.setProperty("--particles-x", "0px");
+    heroArt.style.setProperty("--particles-y", "0px");
   });
 }
 </script>
