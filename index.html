@@ -734,6 +734,32 @@ h2 {font-size:clamp(29px,4vw,42px);letter-spacing:-1.4px;margin-top:9px}
   transform:translateY(-6px);border-color:#a78bfa65;
   box-shadow:0 18px 45px #0002;
 }
+
+/* DYNAMIC PROJECT LIGHTING */
+.project {
+  position: relative;
+  isolation: isolate;
+}
+
+.project::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+  background: radial-gradient(
+    350px circle at var(--light-x, 50%) var(--light-y, 50%),
+    #8b5cf626,
+    transparent 65%
+  );
+  transition: opacity .3s ease;
+}
+
+.project:hover::before {
+  opacity: 1;
+}
 /* INTERACTIVE PROJECT TILT */
 .project {
   transform-style: preserve-3d;
@@ -7013,6 +7039,24 @@ if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     });
   });
 }
+
+/* PROJECT CURSOR LIGHTING */
+projectCards.forEach((card) => {
+  card.addEventListener("pointermove", (event) => {
+    const rect = card.getBoundingClientRect();
+
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    card.style.setProperty("--light-x", `${x}px`);
+    card.style.setProperty("--light-y", `${y}px`);
+  });
+
+  card.addEventListener("pointerleave", () => {
+    card.style.setProperty("--light-x", "50%");
+    card.style.setProperty("--light-y", "50%");
+  });
+});
 </script>
 </body>
 </html>
