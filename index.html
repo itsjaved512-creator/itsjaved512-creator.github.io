@@ -421,6 +421,30 @@ h1 {
   z-index: 3;
   animation: labelFloat 5s ease-in-out infinite;
 }
+/* AI CONNECTION LINE */
+.connection-line {
+  position: absolute;
+  top: 17%;
+  right: 12%;
+  width: 65px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #67e8f9,
+    transparent
+  );
+  transform: rotate(-35deg);
+  opacity: .65;
+  z-index: 2;
+  pointer-events: none;
+  animation: connectionPulse 3s ease-in-out infinite;
+}
+
+@keyframes connectionPulse {
+  0%, 100% { opacity: .25; }
+  50% { opacity: .85; }
+}
 /* AI SYSTEM STATUS */
 .system-status {
   display: flex;
@@ -3112,6 +3136,7 @@ body.light .lab-card .pred-explanation {
     >
   </div>
   <!-- FLOATING INTELLIGENCE LABELS -->
+  <div class="connection-line"></div>
 <div class="art-label label-top">
   <div class="label-icon">✦</div>
   <div>
