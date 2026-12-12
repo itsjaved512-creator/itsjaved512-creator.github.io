@@ -424,6 +424,24 @@ h1 {
   transform:rotate(-25deg) scaleY(.74);
 }
 .orbit:after {inset:53px;border-color:#a78bfa35;transform:rotate(35deg) scaleY(.77)}
+/* ANIMATED ORBITAL RINGS */
+.art .orbit::before {
+  animation: orbitSpinOne 18s linear infinite;
+}
+
+.art .orbit::after {
+  animation: orbitSpinTwo 24s linear infinite;
+}
+
+@keyframes orbitSpinOne {
+  from { transform: rotate(-25deg) scaleY(.74); }
+  to { transform: rotate(335deg) scaleY(.74); }
+}
+
+@keyframes orbitSpinTwo {
+  from { transform: rotate(35deg) scaleY(.77); }
+  to { transform: rotate(-325deg) scaleY(.77); }
+}
 .orbit-ring {
   position:absolute;inset:-14px;border:1px dashed #a78bfa30;
   border-radius:50%;transform:rotate(-25deg) scaleY(.75);
