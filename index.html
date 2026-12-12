@@ -715,6 +715,39 @@ h2 {font-size:clamp(29px,4vw,42px);letter-spacing:-1.4px;margin-top:9px}
   padding:23px;border:1px solid var(--border);
   border-radius:15px;background:#ffffff02;
 }
+/* INTERACTIVE SKILL CARDS */
+.skill-group {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+.skill-group:hover {
+  transform: translateY(-5px);
+  border-color: #8b5cf675;
+  box-shadow: 0 14px 35px #8b5cf620;
+}
+/* SKILL CARD CURSOR LIGHT */
+.skill-group::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    250px circle at var(--skill-x, 50%) var(--skill-y, 50%),
+    #8b5cf625,
+    transparent 70%
+  );
+  transition: opacity .3s ease;
+}
+
+.skill-group:hover::before {
+  opacity: 1;
+}
 .skill-group h3 {font-size:15px;margin-bottom:17px}
 .skill-group p {font-size:11px;color:var(--muted);margin-bottom:16px}
 .tags {display:flex;flex-wrap:wrap;gap:8px}
@@ -7055,6 +7088,25 @@ projectCards.forEach((card) => {
   card.addEventListener("pointerleave", () => {
     card.style.setProperty("--light-x", "50%");
     card.style.setProperty("--light-y", "50%");
+  });
+});
+/* SKILL CARD CURSOR LIGHTING */
+const skillCards = document.querySelectorAll(".skill-group");
+
+skillCards.forEach((card) => {
+  card.addEventListener("pointermove", (event) => {
+    const rect = card.getBoundingClientRect();
+
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    card.style.setProperty("--skill-x", `${x}px`);
+    card.style.setProperty("--skill-y", `${y}px`);
+  });
+
+  card.addEventListener("pointerleave", () => {
+    card.style.setProperty("--skill-x", "50%");
+    card.style.setProperty("--skill-y", "50%");
   });
 });
 </script>
