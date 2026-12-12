@@ -587,10 +587,31 @@ h1 {
   }
 }
 
+/* INTELLIGENCE ORB — ENERGY GLOW */
 .art-glow {
-  position:absolute;width:310px;height:310px;border-radius:50%;
-  background:linear-gradient(135deg,#7c3aed,#0891b2);
-  filter:blur(100px);opacity:.22;z-index:-1;
+  position: absolute;
+  width: 310px;
+  height: 310px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #0891b2);
+  filter: blur(100px);
+  opacity: .25;
+  z-index: -1;
+  animation: orbEnergy 5s ease-in-out infinite alternate;
+  transition: opacity .4s ease, filter .4s ease;
+}
+
+@keyframes orbEnergy {
+  0% {
+    opacity: .18;
+    filter: blur(100px);
+    scale: .94;
+  }
+  100% {
+    opacity: .32;
+    filter: blur(115px);
+    scale: 1.08;
+  }
 }
 /* INTERACTIVE HERO GLOW */
 .art-glow {
