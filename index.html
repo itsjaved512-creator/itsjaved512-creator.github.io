@@ -322,6 +322,24 @@ h1 {
 .art .profile-photo-wrap {
   z-index: 1;
 }
+/* FLOATING LABEL LAYER */
+.art .art-label {
+  z-index: 3;
+  animation: labelFloat 5s ease-in-out infinite;
+}
+
+.art .label-left {
+  animation-delay: 1.5s;
+}
+
+@keyframes labelFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -7px;
+  }
+}
 /* ORBITAL ENERGY NODES */
 .art .orbit-node {
   position: absolute;
@@ -2958,6 +2976,22 @@ body.light .lab-card .pred-explanation {
       class="profile-photo"
     >
   </div>
+  <!-- FLOATING INTELLIGENCE LABELS -->
+<div class="art-label label-top">
+  <div class="label-icon">✦</div>
+  <div>
+    <strong>AI INTELLIGENCE</strong>
+    <small>Reasoning · Learning · Systems</small>
+  </div>
+</div>
+
+<div class="art-label label-left">
+  <div class="label-icon">⌘</div>
+  <div>
+    <strong>AI AUTOMATION</strong>
+    <small>Agents · Workflows · Solutions</small>
+  </div>
+</div>
 </div>
   
 </section>
