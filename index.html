@@ -4504,43 +4504,41 @@ navLinks.querySelectorAll("a").forEach(link => {
     menuButton.textContent = "☰";
   });
 });
-// YOUR EXISTING MOBILE NAVIGATION CODE
+/* ACTIVE SECTION NAVIGATION */
+const pageSections = [
+  "home",
+  "about",
+  "skills",
+  "projects",
+  "digital-lab",
+  "approach",
+  "contact"
+];
 
-navLinks.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-label", "Open navigation");
-    menuButton.textContent = "☰";
+function updateActiveNavigation() {
+  let currentSection = "home";
+
+  pageSections.forEach((id) => {
+    const section = document.getElementById(id);
+
+    if (section && section.getBoundingClientRect().top <= 180) {
+      currentSection = id;
+    }
   });
-});
+
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.classList.toggle(
+      "active",
+      link.getAttribute("href") === `#${currentSection}`
+    );
+  });
+}
+
+window.addEventListener("scroll", updateActiveNavigation);
+window.addEventListener("load", updateActiveNavigation);
+updateActiveNavigation();
 
 
-/* PASTE NEW ACTIVE SECTION NAVIGATION CODE HERE */
-
-const sections = document.querySelectorAll(
-  "#home, #about, #skills, #projects, #digital-lab, #approach, #contact"
-);
-
-const sectionObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        navLinks.querySelectorAll("a").forEach((link) => {
-          link.classList.toggle(
-            "active",
-            link.getAttribute("href") === `#${entry.target.id}`
-          );
-        });
-      }
-    });
-  },
-  {
-    rootMargin: "-35% 0px -55% 0px"
-  }
-);
-
-sections.forEach((section) => sectionObserver.observe(section));
 document.getElementById("year").textContent = new Date().getFullYear();
 
 const themeButton = document.getElementById("themeToggle");
@@ -4564,26 +4562,6 @@ if ("IntersectionObserver" in window &&
   document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 } else {
   document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
-}
-
-const sections = document.querySelectorAll("main section[id]");
-const navItems = document.querySelectorAll(".nav-links a");
-
-if ("IntersectionObserver" in window) {
-  const sectionObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        navItems.forEach(link => {
-          link.classList.toggle(
-            "active",
-            link.getAttribute("href") === "#" + entry.target.id
-          );
-        });
-      }
-    });
-  }, {rootMargin:"-30% 0px -60% 0px"});
-
-  sections.forEach(section => sectionObserver.observe(section));
 }
 
 // DIGITAL LAB CATEGORY FILTERS
