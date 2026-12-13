@@ -3441,6 +3441,330 @@ body.light .lab-card .pred-explanation {
   }
 }
 
+/* =========================================
+   PROJECTS — PREMIUM SHOWCASE
+========================================= */
+
+#projects {
+  position: relative;
+}
+
+.project-grid {
+  gap: 24px;
+}
+
+.project {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: var(--surface);
+  transition:
+    transform .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+}
+
+.project:hover {
+  transform: translateY(-7px);
+  border-color: #8b5cf680;
+  box-shadow: 0 20px 45px #0003, 0 0 25px #8b5cf615;
+}
+
+.project-art {
+  position: relative;
+  min-height: 205px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 50% 45%, #8b5cf630, transparent 48%),
+    linear-gradient(145deg, #11182a, #080b14);
+}
+
+.project-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .5;
+  background-image:
+    linear-gradient(#ffffff08 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+  background-size: 27px 27px;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.project-index,
+.project-type {
+  position: absolute;
+  top: 17px;
+  font: 10px monospace;
+  letter-spacing: 1px;
+  color: #b8c5dc;
+}
+
+.project-index {
+  left: 17px;
+}
+
+.project-type {
+  right: 17px;
+  color: var(--cyan);
+}
+
+.project-symbol {
+  width: min(76%, 270px);
+  padding: 20px;
+  border: 1px solid #8b5cf650;
+  border-radius: 13px;
+  background: #10182cdd;
+  box-shadow: 0 0 35px #8b5cf620;
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.project:hover .project-symbol {
+  transform: scale(1.04);
+  box-shadow: 0 0 40px #8b5cf640;
+}
+
+.project-body {
+  padding: 25px;
+}
+
+.project-body h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.project-body > p {
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+.project-body .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.project-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font: 10px monospace;
+  letter-spacing: .6px;
+}
+
+/* =========================================
+   DIGITAL LAB — INTERACTIVE EXPERIENCE
+========================================= */
+
+#digital-lab {
+  position: relative;
+}
+
+#digital-lab .section-heading {
+  margin-bottom: 35px;
+}
+
+.lab-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.lab-filter {
+  padding: 10px 17px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.lab-filter:hover {
+  color: var(--text);
+  border-color: var(--purple);
+  transform: translateY(-2px);
+}
+
+.lab-filter.active {
+  color: white;
+  border-color: transparent;
+  background: linear-gradient(110deg, #7c3aed, #2563eb);
+  box-shadow: 0 5px 20px #7c3aed35;
+}
+
+.lab-grid {
+  gap: 22px;
+}
+
+.lab-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: 23px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background:
+    radial-gradient(circle at 100% 0%, #8b5cf610, transparent 45%),
+    var(--surface);
+  transition:
+    transform .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+.lab-card:hover {
+  transform: translateY(-5px);
+  border-color: #8b5cf675;
+  box-shadow: 0 15px 35px #0002, 0 0 20px #8b5cf615;
+}
+
+.lab-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.lab-number {
+  color: var(--cyan);
+  font: 10px monospace;
+  letter-spacing: 1px;
+}
+
+.lab-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--muted);
+  font: 9px monospace;
+}
+
+.lab-icon {
+  display: grid;
+  place-items: center;
+  width: 49px;
+  height: 49px;
+  margin-bottom: 17px;
+  border: 1px solid #8b5cf640;
+  border-radius: 13px;
+  background: #8b5cf614;
+  font-size: 23px;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.lab-card:hover .lab-icon {
+  transform: rotate(-6deg) scale(1.08);
+  box-shadow: 0 0 22px #8b5cf630;
+}
+
+.lab-card h3 {
+  font-size: 17px;
+  line-height: 1.45;
+  margin-bottom: 9px;
+}
+
+.lab-card > p {
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+/* Lab interactive workspace surfaces */
+
+.lab-card .prompt-demo,
+.lab-card .nn-demo,
+.lab-card .agent-demo,
+.lab-card .ml-demo,
+.lab-card .rag-demo,
+.lab-card .eda-demo,
+.lab-card .stats-widget,
+.lab-card .viz-widget,
+.lab-card .pred-widget,
+.lab-card .stack-demo,
+.lab-card .queue-demo,
+.lab-card .list-demo,
+.lab-card .bst-demo,
+.lab-card .sort-demo {
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg);
+}
+
+.lab-card input,
+.lab-card select,
+.lab-card textarea {
+  max-width: 100%;
+}
+
+.lab-card button {
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.lab-card button:hover {
+  transform: translateY(-2px);
+}
+
+/* Lab disclaimer */
+
+.lab-disclaimer {
+  margin-top: 30px;
+  padding: 17px 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 720px) {
+  .project-grid,
+  .lab-grid {
+    gap: 17px;
+  }
+
+  .project-art {
+    min-height: 180px;
+  }
+
+  .project-body {
+    padding: 20px;
+  }
+
+  .lab-card {
+    padding: 19px;
+  }
+
+  .lab-filters {
+    gap: 8px;
+  }
+
+  .lab-filter {
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+}
+
 </style>
 </head>
 
@@ -3811,17 +4135,14 @@ body.light .lab-card .pred-explanation {
   </div>
 </section>
 
-
-<!-- PROJECTS -->
-
 <!-- PROJECTS -->
 <section id="projects">
   <div class="container">
 
     <div class="section-heading reveal">
       <div>
-        <div class="kicker">03 / Selected work</div>
-        <h2>Ideas worth <span class="gradient">building.</span></h2>
+        <div class="kicker">03 / ENGINEERED PROJECTS</div>
+<h2>Turning ideas into<br><span class="gradient">intelligent solutions.</span></h2>
         <p class="section-subtitle">
           Practical applications of AI, intelligent automation, and modern web development.
         </p>
@@ -4052,12 +4373,12 @@ body.light .lab-card .pred-explanation {
   <div class="container">
 
     <div class="section-heading reveal">
-      <span class="eyebrow">INTERACTIVE LEARNING</span>
-      <h2>Digital Lab</h2>
-      <p>
-        Explore interactive experiments in Artificial Intelligence,
-        Data Science, Statistics, and Data Structures.
-      </p>
+      <span class="eyebrow">04 / INTERACTIVE EXPERIENCE</span>
+<h2>Explore the <span class="gradient">Digital Lab.</span></h2>
+<p>
+  Experiment with intelligent systems, machine learning,
+  statistical analysis, and interactive data structures.
+</p>
     </div>
 
     <div class="lab-filters reveal">
