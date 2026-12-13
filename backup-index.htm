@@ -4318,7 +4318,7 @@ body.light .lab-card .pred-explanation {
 ===================================== */
 
 .search-lab-card {
-  grid-column: 1 / -1;
+  display: block;
 }
 
 .search-lab {
@@ -4599,7 +4599,12 @@ body.light .search-cell.is-path { background: #7c3aed; }
     padding: 12px;
   }
 }
-
+#digital-lab .lab-grid > .search-lab-card {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+}
 </style>
 </head>
 
