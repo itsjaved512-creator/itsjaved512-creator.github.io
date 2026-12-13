@@ -4187,6 +4187,132 @@ body.light .lab-card .pred-explanation {
   }
 }
 
+/* PREMIUM FOOTER */
+
+.site-footer {
+  position: relative;
+  margin-top: 65px;
+  padding: 35px 0 22px;
+  border-top: 1px solid var(--border);
+  background:
+    radial-gradient(ellipse at 50% 0%, #8b5cf610, transparent 65%),
+    var(--bg);
+}
+
+.footer-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding-bottom: 30px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--text);
+  text-decoration: none;
+  font: 11px monospace;
+  letter-spacing: 1.5px;
+}
+
+.footer-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border: 1px solid #8b5cf680;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #8b5cf625, #38bdf615);
+  color: var(--cyan);
+  font: bold 13px "Space Grotesk", sans-serif;
+}
+
+.footer-statement {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.footer-top {
+  color: var(--muted);
+  text-decoration: none;
+  font: 10px monospace;
+  letter-spacing: 1px;
+  transition: color .25s ease;
+}
+
+.footer-top span {
+  display: inline-block;
+  margin-left: 5px;
+  color: var(--cyan);
+  transition: transform .25s ease;
+}
+
+.footer-top:hover {
+  color: var(--text);
+}
+
+.footer-top:hover span {
+  transform: translateY(-4px);
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 19px;
+  border-top: 1px solid var(--border);
+}
+
+.footer-bottom p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.footer-signature {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 9px monospace;
+  letter-spacing: .8px;
+}
+
+.footer-signature i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 7px var(--cyan);
+}
+
+@media (max-width: 720px) {
+  .footer-main {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-statement {
+    order: 3;
+    width: 100%;
+    text-align: left;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-signature {
+    flex-wrap: wrap;
+  }
+}
+
 </style>
 </head>
 
@@ -5690,13 +5816,38 @@ body.light .lab-card .pred-explanation {
 
 </main>
 
-<footer>
-  <div class="container footer-inner">
-    <p>© <span id="year"></span> Javed Ahmad. Built with purpose.</p>
-    <p>Intelligence · Engineering · Impact</p>
-    <a href="#home">Back to top ↑</a>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-main">
+      <a href="#home" class="footer-brand">
+        <span class="footer-brand-mark">JA</span>
+        <span>JAVED AHMAD</span>
+      </a>
+
+      <p class="footer-statement">
+        Building intelligent systems.<br>
+        Creating meaningful impact.
+      </p>
+
+      <a href="#home" class="footer-top">
+        BACK TO TOP <span>↑</span>
+      </a>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Javed Ahmad. All rights reserved.</p>
+      <p class="footer-signature">
+        <span>INTELLIGENCE</span>
+        <i></i>
+        <span>ENGINEERING</span>
+        <i></i>
+        <span>IMPACT</span>
+      </p>
+    </div>
   </div>
 </footer>
+
 
 <script>
 const menuButton = document.getElementById("menuToggle");
