@@ -4777,19 +4777,22 @@ body.light .lab-card .pred-explanation {
     max-width: 100%;
   }
 }
-/* LAB 16 — KNOWLEDGE REASONING ENGINE */
-#digital-lab .reasoning-lab-card {
+
+/* LAB 16 — HEALTHCARE ADVISORY EXPERT SYSTEM */
+
+#digital-lab .healthcare-lab-card {
   grid-column: 1 / -1;
 }
 
-#digital-lab .reasoning-lab {
+#digital-lab .healthcare-lab {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 18px;
-  margin-top: 18px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 16px;
 }
 
-#digital-lab .reasoning-panel {
+#digital-lab .healthcare-input-panel,
+#digital-lab .healthcare-result-panel {
   min-width: 0;
   padding: 16px;
   border: 1px solid var(--border);
@@ -4797,42 +4800,62 @@ body.light .lab-card .pred-explanation {
   background: var(--surface2);
 }
 
-#digital-lab .reasoning-panel h4 {
-  margin: 0 0 12px;
-  color: var(--text);
-}
-
-#digital-lab .reasoning-facts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
-}
-
-#digital-lab .reasoning-facts label {
+#digital-lab .healthcare-section-heading {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+#digital-lab .healthcare-section-heading h4 {
+  margin: 4px 0 0;
+  color: var(--text);
+  font-size: 15px;
+}
+
+#digital-lab .healthcare-eyebrow,
+#digital-lab .healthcare-field-label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+#digital-lab .healthcare-step {
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#digital-lab .healthcare-input-panel label {
+  display: block;
+  margin: 12px 0 7px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#digital-lab .healthcare-add-row {
+  display: flex;
   gap: 8px;
+}
+
+#digital-lab .healthcare-add-row select,
+#digital-lab .healthcare-fields select {
+  width: 100%;
+  min-width: 0;
   padding: 10px;
   border: 1px solid var(--border);
   border-radius: 9px;
+  background: var(--surface);
   color: var(--text);
-  font-size: 13px;
-  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
 }
 
-#digital-lab .reasoning-facts input {
-  accent-color: var(--purple);
-}
-
-#digital-lab .reasoning-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 14px;
-}
-
-#digital-lab .reasoning-actions button {
-  padding: 9px 13px;
+#digital-lab .healthcare-add-row button {
+  padding: 9px 15px;
   border: 1px solid var(--border);
   border-radius: 9px;
   background: var(--surface);
@@ -4842,88 +4865,255 @@ body.light .lab-card .pred-explanation {
   font-size: 12px;
 }
 
-#digital-lab .reasoning-actions button:hover {
+#digital-lab .healthcare-add-row button:hover {
   border-color: var(--purple);
 }
 
-#digital-lab .reasoning-status {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-#digital-lab .reasoning-rules {
-  display: grid;
-  gap: 8px;
-}
-
-#digital-lab .reasoning-rule {
-  padding: 10px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-#digital-lab .reasoning-output {
+#digital-lab .healthcare-selected-area {
   margin-top: 16px;
 }
 
-#digital-lab .reasoning-step {
-  margin-top: 9px;
-  padding: 11px;
-  border-left: 3px solid var(--blue);
-  border-radius: 7px;
-  background: var(--surface);
-  color: var(--text);
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-#digital-lab .reasoning-conclusions {
+#digital-lab .healthcare-symptom-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
+  gap: 7px;
+  min-height: 30px;
+  margin-top: 9px;
 }
 
-#digital-lab .reasoning-conclusion {
-  padding: 7px 10px;
+#digital-lab .healthcare-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
   border: 1px solid var(--border);
   border-radius: 20px;
   background: var(--surface);
-  color: var(--cyan);
-  font-size: 12px;
+  color: var(--text);
+  font-size: 11px;
 }
 
-#digital-lab .reasoning-empty {
+#digital-lab .healthcare-chip button {
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--muted);
-  font-size: 12px;
+  cursor: pointer;
+  font-size: 14px;
 }
 
-#digital-lab .reasoning-explanation {
-  margin-top: 16px;
+#digital-lab .healthcare-empty {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+#digital-lab .healthcare-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+#digital-lab .healthcare-actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 17px;
+}
+
+#digital-lab .healthcare-actions button {
+  padding: 10px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#digital-lab .healthcare-analyze-btn {
+  flex: 1;
+  border: 1px solid var(--purple);
+  background: var(--purple);
+  color: white;
+}
+
+#digital-lab .healthcare-analyze-btn:hover {
+  filter: brightness(1.12);
+}
+
+#digital-lab .healthcare-analyze-btn span {
+  margin-left: 6px;
+}
+
+#digital-lab .healthcare-reset-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+#digital-lab .healthcare-disclaimer {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+#digital-lab .healthcare-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e80;
+}
+
+#digital-lab .healthcare-empty-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 205px;
+  text-align: center;
+}
+
+#digital-lab .healthcare-result-symbol {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+  color: var(--cyan);
+  font-size: 23px;
+}
+
+#digital-lab .healthcare-empty-result h4 {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+}
+
+#digital-lab .healthcare-empty-result p {
+  max-width: 230px;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+#digital-lab .healthcare-results[hidden],
+#digital-lab .healthcare-empty-result[hidden],
+#digital-lab .healthcare-metrics[hidden],
+#digital-lab [data-healthcare-explanation][hidden] {
+  display: none !important;
+}
+
+#digital-lab .healthcare-result-label {
+  display: inline-block;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--cyan);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .8px;
+}
+
+#digital-lab .healthcare-results h3 {
+  margin: 13px 0 7px;
+  color: var(--text);
+  font-size: 18px;
+}
+
+#digital-lab .healthcare-results > p {
+  margin: 0;
   color: var(--muted);
   font-size: 12px;
   line-height: 1.7;
 }
 
+#digital-lab .healthcare-guidance {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+#digital-lab .healthcare-reasoning {
+  margin-top: 13px;
+  border-top: 1px solid var(--border);
+}
+
+#digital-lab .healthcare-reasoning > button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  font-size: 11px;
+}
+
+#digital-lab .healthcare-reasoning > div {
+  padding: 9px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+#digital-lab .healthcare-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+#digital-lab .healthcare-metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+#digital-lab .healthcare-metrics strong {
+  color: var(--text);
+  font-size: 17px;
+}
+
+#digital-lab .healthcare-metrics span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
 @media (max-width: 800px) {
-  #digital-lab .reasoning-lab {
+  #digital-lab .healthcare-lab {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 480px) {
-  #digital-lab .reasoning-facts {
-    grid-template-columns: 1fr;
-  }
-
-  #digital-lab .reasoning-panel {
+  #digital-lab .healthcare-input-panel,
+  #digital-lab .healthcare-result-panel {
     padding: 12px;
   }
+
+  #digital-lab .healthcare-fields {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
 }
+
 </style>
 </head>
 
@@ -6410,192 +6600,159 @@ body.light .lab-card .pred-explanation {
 <!-- END LAB 15 -->
 
 <!-- LAB 16: KNOWLEDGE REPRESENTATION & REASONING -->
-<article class="lab-card reasoning-lab-card" data-category="ai">
 
-  <div class="lab-card-top">
-    <span class="lab-number">LAB 16</span>
-    <span class="lab-tag">AI Competition Lab</span>
+<article class="lab-card healthcare-lab-card" data-category="ai">
+  <div class="lab-card-header">
+    <div>
+      <span class="lab-number">LAB 16</span>
+      <h3>Healthcare Advisory Expert System</h3>
+    </div>
+    <span class="lab-icon">✚</span>
   </div>
 
-  <div class="lab-icon">🧩</div>
-
-  <h3>Knowledge Representation & Reasoning Engine</h3>
-
-  <p>
-    Build a knowledge base using facts and IF–THEN rules.
-    Observe how an intelligent system derives new conclusions
-    through forward chaining.
+  <p class="lab-description">
+    An intelligent healthcare advisory system that evaluates general
+    symptoms using a knowledge base and rule-based reasoning.
   </p>
 
-  <div class="reasoning-lab" data-reasoning-widget>
+  <div class="healthcare-lab" data-healthcare-widget>
 
-    <div class="reasoning-layout">
+    <div class="healthcare-input-panel">
+      <div class="healthcare-section-heading">
+        <div>
+          <span class="healthcare-eyebrow">PATIENT INFORMATION</span>
+          <h4>Describe your symptoms</h4>
+        </div>
+        <span class="healthcare-step">01</span>
+      </div>
 
-      <!-- FACT INPUT -->
-      <div class="reasoning-panel">
+      <label for="healthcare-symptom">Select a symptom</label>
+      <div class="healthcare-add-row">
+        <select id="healthcare-symptom" data-healthcare-symptom>
+          <option value="">Choose a symptom</option>
+          <option value="fever">Fever</option>
+          <option value="cough">Cough</option>
+          <option value="sneezing">Sneezing</option>
+          <option value="runny_nose">Runny nose</option>
+          <option value="sore_throat">Sore throat</option>
+          <option value="headache">Headache</option>
+          <option value="fatigue">Fatigue</option>
+          <option value="body_ache">Body aches</option>
+          <option value="nausea">Nausea</option>
+          <option value="stomach_pain">Stomach discomfort</option>
+          <option value="diarrhea">Diarrhea</option>
+          <option value="vomiting">Vomiting</option>
+          <option value="itchy_eyes">Itchy or watery eyes</option>
+          <option value="rash">Skin rash</option>
+          <option value="dizziness">Dizziness</option>
+          <option value="chest_pain">Chest pain</option>
+          <option value="breathing_difficulty">Difficulty breathing</option>
+          <option value="confusion">Sudden confusion</option>
+          <option value="fainting">Fainting</option>
+          <option value="severe_bleeding">Severe bleeding</option>
+          <option value="stroke_signs">Sudden face or limb weakness</option>
+        </select>
+        <button type="button" data-healthcare-add>Add</button>
+      </div>
 
-        <h4>1. Knowledge Base: Initial Facts</h4>
+      <div class="healthcare-selected-area">
+        <span class="healthcare-field-label">Selected symptoms</span>
+        <div class="healthcare-symptom-chips" data-healthcare-chips>
+          <span class="healthcare-empty">No symptoms added yet</span>
+        </div>
+      </div>
 
-        <p class="reasoning-description">
-          Select the facts currently known to the system.
+      <div class="healthcare-fields">
+        <div>
+          <label for="healthcare-severity">Overall severity</label>
+          <select id="healthcare-severity" data-healthcare-severity>
+            <option value="mild">Mild</option>
+            <option value="moderate">Moderate</option>
+            <option value="severe">Severe</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="healthcare-duration">Duration</label>
+          <select id="healthcare-duration" data-healthcare-duration>
+            <option value="recent">Less than 24 hours</option>
+            <option value="short">1–3 days</option>
+            <option value="several">4–7 days</option>
+            <option value="long">More than 7 days</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="healthcare-actions">
+        <button type="button" class="healthcare-analyze-btn"
+          data-healthcare-analyze>
+          Analyze Symptoms <span>→</span>
+        </button>
+        <button type="button" class="healthcare-reset-btn"
+          data-healthcare-reset>
+          Reset
+        </button>
+      </div>
+
+      <p class="healthcare-disclaimer">
+        Educational guidance only. This system does not diagnose
+        medical conditions or replace a healthcare professional.
+      </p>
+    </div>
+
+    <div class="healthcare-result-panel">
+      <div class="healthcare-section-heading">
+        <div>
+          <span class="healthcare-eyebrow">AI ANALYSIS</span>
+          <h4>Assessment results</h4>
+        </div>
+        <span class="healthcare-status-dot"></span>
+      </div>
+
+      <div class="healthcare-empty-result" data-healthcare-empty>
+        <div class="healthcare-result-symbol">✚</div>
+        <h4>Ready to analyze</h4>
+        <p>
+          Add your symptoms and run the analysis.
+          Your results will appear here.
         </p>
+      </div>
 
-        <div class="reasoning-facts" data-reasoning-facts>
+      <div class="healthcare-results" data-healthcare-results hidden>
+        <span class="healthcare-result-label" data-healthcare-level>
+          ASSESSMENT
+        </span>
 
-          <label>
-            <input type="checkbox" value="fever">
-            Has fever
-          </label>
+        <h3 data-healthcare-title></h3>
+        <p data-healthcare-summary></p>
 
-          <label>
-            <input type="checkbox" value="cough">
-            Has cough
-          </label>
+        <div class="healthcare-guidance" data-healthcare-guidance></div>
 
-          <label>
-            <input type="checkbox" value="sneezing">
-            Has sneezing
-          </label>
-
-          <label>
-            <input type="checkbox" value="fatigue">
-            Has fatigue
-          </label>
-
-          <label>
-            <input type="checkbox" value="headache">
-            Has headache
-          </label>
-
-          <label>
-            <input type="checkbox" value="high_temperature">
-            High temperature
-          </label>
-
-        </div>
-
-        <div class="reasoning-actions">
-
-          <button type="button" data-reasoning-run>
-            Run Reasoning
+        <div class="healthcare-reasoning">
+          <button type="button" data-healthcare-explain
+            aria-expanded="false">
+            How did the system reach this result?
+            <span>＋</span>
           </button>
-
-          <button type="button" data-reasoning-sample>
-            Load Sample
-          </button>
-
-          <button type="button" data-reasoning-reset>
-            Reset
-          </button>
-
+          <div data-healthcare-explanation hidden></div>
         </div>
+      </div>
 
-        <div class="reasoning-status"
-             data-reasoning-status
-             aria-live="polite">
-          Select some facts and run the reasoning engine.
+      <div class="healthcare-metrics" data-healthcare-metrics hidden>
+        <div>
+          <strong data-healthcare-facts>0</strong>
+          <span>Facts evaluated</span>
         </div>
-
-      </div>
-
-      <!-- RULE BASE -->
-      <div class="reasoning-panel">
-
-        <h4>2. Rule Base: IF–THEN Knowledge</h4>
-
-        <div class="reasoning-rules">
-
-          <div class="reasoning-rule">
-            <strong>Rule 1</strong>
-            <p>IF fever AND cough THEN possible_flu</p>
-          </div>
-
-          <div class="reasoning-rule">
-            <strong>Rule 2</strong>
-            <p>IF sneezing AND cough THEN possible_allergy</p>
-          </div>
-
-          <div class="reasoning-rule">
-            <strong>Rule 3</strong>
-            <p>IF possible_flu AND fatigue THEN needs_rest</p>
-          </div>
-
-          <div class="reasoning-rule">
-            <strong>Rule 4</strong>
-            <p>IF fever AND headache THEN possible_infection</p>
-          </div>
-
-          <div class="reasoning-rule">
-            <strong>Rule 5</strong>
-            <p>IF high_temperature AND fatigue THEN needs_monitoring</p>
-          </div>
-
-          <div class="reasoning-rule">
-            <strong>Rule 6</strong>
-            <p>IF possible_infection AND needs_rest THEN seek_medical_advice</p>
-          </div>
-
+        <div>
+          <strong data-healthcare-rules>0</strong>
+          <span>Rules applied</span>
         </div>
-
       </div>
-
-    </div>
-
-    <!-- REASONING PROCESS -->
-    <div class="reasoning-output">
-
-      <h4>3. Forward Chaining: Inference Process</h4>
-
-      <p class="reasoning-description">
-        Watch how the system applies rules and generates new facts.
-      </p>
-
-      <div class="reasoning-steps"
-           data-reasoning-steps
-           aria-live="polite">
-        <p>No reasoning steps yet. Run the engine to begin.</p>
-      </div>
-
-    </div>
-
-    <!-- FINAL CONCLUSIONS -->
-    <div class="reasoning-conclusions">
-
-      <h4>4. Derived Knowledge & Conclusions</h4>
-
-      <div data-reasoning-conclusions>
-        <p>Conclusions will appear after reasoning.</p>
-      </div>
-
-    </div>
-
-    <div class="reasoning-theory">
-
-      <h4>Understanding Forward Chaining</h4>
-
-      <p>
-        Forward chaining is a data-driven inference technique.
-        It begins with known facts, checks which IF–THEN rules
-        are satisfied, and adds their conclusions to the knowledge base.
-      </p>
-
-      <div class="reasoning-formula">
-        <strong>Reasoning principle</strong>
-        <p>Known Facts + Matching Rules → New Facts</p>
-      </div>
-
-      <p class="reasoning-note">
-        Educational rule-based reasoning demonstration.
-        The example rules are illustrative and are not a medical diagnosis.
-      </p>
-
     </div>
 
   </div>
-
-  <span class="lab-tag">AI · Knowledge Representation · Forward Chaining</span>
-
 </article>
+
 <!-- END LAB 16 -->
 
     </div>
@@ -9995,6 +10152,491 @@ skillCards.forEach((card) => {
     conclusionsBox.replaceChildren();
     status.textContent = "Select facts and run the reasoning engine.";
   });
+})();
+
+/* LAB 16 — HEALTHCARE KNOWLEDGE-BASED EXPERT SYSTEM */
+
+(() => {
+  const widget = document.querySelector("[data-healthcare-widget]");
+
+  if (!widget || widget.dataset.initialized) return;
+  widget.dataset.initialized = "true";
+
+  const symptomSelect = widget.querySelector("[data-healthcare-symptom]");
+  const addButton = widget.querySelector("[data-healthcare-add]");
+  const chipsBox = widget.querySelector("[data-healthcare-chips]");
+  const severitySelect = widget.querySelector("[data-healthcare-severity]");
+  const durationSelect = widget.querySelector("[data-healthcare-duration]");
+  const analyzeButton = widget.querySelector("[data-healthcare-analyze]");
+  const resetButton = widget.querySelector("[data-healthcare-reset]");
+
+  const emptyResult = widget.querySelector("[data-healthcare-empty]");
+  const results = widget.querySelector("[data-healthcare-results]");
+  const resultLevel = widget.querySelector("[data-healthcare-level]");
+  const resultTitle = widget.querySelector("[data-healthcare-title]");
+  const resultSummary = widget.querySelector("[data-healthcare-summary]");
+  const resultGuidance = widget.querySelector("[data-healthcare-guidance]");
+  const metrics = widget.querySelector("[data-healthcare-metrics]");
+  const factsMetric = widget.querySelector("[data-healthcare-facts]");
+  const rulesMetric = widget.querySelector("[data-healthcare-rules]");
+  const explainButton = widget.querySelector("[data-healthcare-explain]");
+  const explanationBox = widget.querySelector("[data-healthcare-explanation]");
+
+  const selectedSymptoms = new Set();
+
+  const symptomNames = {
+    fever: "Fever",
+    cough: "Cough",
+    sneezing: "Sneezing",
+    runny_nose: "Runny nose",
+    sore_throat: "Sore throat",
+    headache: "Headache",
+    fatigue: "Fatigue",
+    body_ache: "Body aches",
+    nausea: "Nausea",
+    stomach_pain: "Stomach discomfort",
+    diarrhea: "Diarrhea",
+    vomiting: "Vomiting",
+    itchy_eyes: "Itchy or watery eyes",
+    rash: "Skin rash",
+    dizziness: "Dizziness",
+    chest_pain: "Chest pain",
+    breathing_difficulty: "Difficulty breathing",
+    confusion: "Sudden confusion",
+    fainting: "Fainting",
+    severe_bleeding: "Severe bleeding",
+    stroke_signs: "Sudden face or limb weakness"
+  };
+
+  /*
+    KNOWLEDGE BASE
+
+    Each rule contains:
+    IF: required facts
+    THEN: newly inferred fact
+  */
+
+  const knowledgeBase = [
+    // Emergency-priority rules
+    {
+      if: ["chest_pain"],
+      then: "urgent_emergency",
+      explanation: "Chest pain requires urgent medical assessment."
+    },
+    {
+      if: ["breathing_difficulty"],
+      then: "urgent_emergency",
+      explanation: "Difficulty breathing requires urgent medical assessment."
+    },
+    {
+      if: ["confusion"],
+      then: "urgent_emergency",
+      explanation: "Sudden confusion can be a warning sign of an emergency."
+    },
+    {
+      if: ["fainting"],
+      then: "urgent_emergency",
+      explanation: "Fainting requires prompt medical assessment."
+    },
+    {
+      if: ["severe_bleeding"],
+      then: "urgent_emergency",
+      explanation: "Severe bleeding requires immediate emergency care."
+    },
+    {
+      if: ["stroke_signs"],
+      then: "urgent_emergency",
+      explanation: "Sudden face or limb weakness can indicate a stroke."
+    },
+
+    // General safety rules
+    {
+      if: ["severity_severe"],
+      then: "medical_assessment",
+      explanation: "The reported overall severity is severe."
+    },
+    {
+      if: ["duration_long"],
+      then: "medical_review",
+      explanation: "Symptoms lasting more than seven days should be reviewed by a healthcare professional."
+    },
+
+    // General healthcare patterns
+    {
+      if: ["fever", "cough"],
+      then: "respiratory_pattern",
+      explanation: "Fever and cough can occur together in respiratory illnesses."
+    },
+    {
+      if: ["fever", "body_ache"],
+      then: "flu_like_pattern",
+      explanation: "Fever and body aches can occur in flu-like illnesses."
+    },
+    {
+      if: ["sneezing", "runny_nose"],
+      then: "cold_or_allergy_pattern",
+      explanation: "Sneezing and a runny nose can occur with colds or allergies."
+    },
+    {
+      if: ["itchy_eyes", "sneezing"],
+      then: "allergy_pattern",
+      explanation: "Itchy eyes together with sneezing can occur with allergies."
+    },
+    {
+      if: ["cough", "sore_throat"],
+      then: "upper_respiratory_pattern",
+      explanation: "Cough and sore throat can occur in upper respiratory illnesses."
+    },
+    {
+      if: ["nausea", "vomiting"],
+      then: "digestive_pattern",
+      explanation: "Nausea and vomiting are common digestive symptoms."
+    },
+    {
+      if: ["stomach_pain", "diarrhea"],
+      then: "digestive_pattern",
+      explanation: "Stomach discomfort and diarrhea can occur together in digestive illnesses."
+    },
+    {
+      if: ["headache", "fatigue"],
+      then: "general_symptom_pattern",
+      explanation: "Headache and fatigue can occur together for many reasons."
+    },
+    {
+      if: ["rash"],
+      then: "skin_symptom_pattern",
+      explanation: "A skin rash requires consideration of its appearance, cause and duration."
+    },
+    {
+      if: ["dizziness"],
+      then: "dizziness_pattern",
+      explanation: "Dizziness can have several possible causes."
+    },
+
+    // Further inference rules
+    {
+      if: ["respiratory_pattern"],
+      then: "respiratory_guidance",
+      explanation: "The respiratory pattern activates general respiratory guidance."
+    },
+    {
+      if: ["flu_like_pattern"],
+      then: "general_rest_guidance",
+      explanation: "The flu-like pattern activates general rest and monitoring guidance."
+    },
+    {
+      if: ["allergy_pattern"],
+      then: "allergy_guidance",
+      explanation: "The allergy pattern activates general allergy guidance."
+    },
+    {
+      if: ["cold_or_allergy_pattern"],
+      then: "general_respiratory_guidance",
+      explanation: "The cold-like pattern activates general symptom monitoring guidance."
+    },
+    {
+      if: ["upper_respiratory_pattern"],
+      then: "general_respiratory_guidance",
+      explanation: "The upper respiratory pattern activates general symptom monitoring guidance."
+    },
+    {
+      if: ["digestive_pattern"],
+      then: "digestive_guidance",
+      explanation: "The digestive pattern activates general digestive guidance."
+    },
+    {
+      if: ["general_symptom_pattern"],
+      then: "general_monitoring_guidance",
+      explanation: "The general symptom pattern activates monitoring guidance."
+    }
+  ];
+
+  const patternDetails = {
+    respiratory_pattern: {
+      title: "Respiratory symptom pattern",
+      summary: "Your symptoms may be consistent with a general respiratory illness pattern. This does not identify a specific infection.",
+      guidance: "Monitor your symptoms, rest and maintain hydration. Seek medical advice if symptoms worsen or you have concerns."
+    },
+    flu_like_pattern: {
+      title: "Flu-like symptom pattern",
+      summary: "Fever and body aches can occur with flu-like illnesses, but these symptoms alone cannot establish a diagnosis.",
+      guidance: "Rest, maintain hydration and monitor your temperature. Contact a healthcare professional if symptoms worsen."
+    },
+    cold_or_allergy_pattern: {
+      title: "Cold or allergy-like pattern",
+      summary: "Sneezing and a runny nose can occur with either a common cold or allergies.",
+      guidance: "Monitor your symptoms and consider possible environmental triggers. Seek medical advice if symptoms persist or worsen."
+    },
+    allergy_pattern: {
+      title: "Allergy-like symptom pattern",
+      summary: "Sneezing and itchy or watery eyes can occur with allergies.",
+      guidance: "Consider possible environmental triggers. Seek professional advice if symptoms are persistent or troublesome."
+    },
+    upper_respiratory_pattern: {
+      title: "Upper respiratory symptom pattern",
+      summary: "Cough and sore throat can occur with common upper respiratory illnesses.",
+      guidance: "Rest, maintain hydration and monitor your symptoms. Seek medical advice if symptoms worsen."
+    },
+    digestive_pattern: {
+      title: "Digestive symptom pattern",
+      summary: "Your symptoms may indicate general digestive discomfort. Their cause cannot be determined from these facts alone.",
+      guidance: "Maintain hydration, monitor your symptoms and seek medical advice if symptoms are persistent or worsening."
+    },
+    general_symptom_pattern: {
+      title: "General symptom pattern",
+      summary: "Headache and fatigue can have many possible causes. More information and professional assessment may be needed.",
+      guidance: "Rest and monitor your symptoms. Seek medical advice if they persist, worsen or concern you."
+    },
+    skin_symptom_pattern: {
+      title: "Skin-related symptom",
+      summary: "A rash can have several causes and cannot be identified reliably from this information alone.",
+      guidance: "Seek medical advice if the rash spreads, becomes painful, or is accompanied by fever or other concerning symptoms."
+    },
+    dizziness_pattern: {
+      title: "Dizziness-related symptom",
+      summary: "Dizziness can have several possible causes and needs context to understand.",
+      guidance: "Avoid activities where dizziness could cause injury. Seek medical advice, especially if it is new, persistent or worsening."
+    }
+  };
+
+  function renderChips() {
+    chipsBox.replaceChildren();
+
+    if (selectedSymptoms.size === 0) {
+      const empty = document.createElement("span");
+      empty.className = "healthcare-empty";
+      empty.textContent = "No symptoms added yet";
+      chipsBox.appendChild(empty);
+      return;
+    }
+
+    selectedSymptoms.forEach(symptom => {
+      const chip = document.createElement("span");
+      chip.className = "healthcare-chip";
+
+      const name = document.createElement("span");
+      name.textContent = symptomNames[symptom];
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "×";
+      remove.setAttribute("aria-label", "Remove " + symptomNames[symptom]);
+      remove.dataset.healthcareRemove = symptom;
+
+      chip.append(name, remove);
+      chipsBox.appendChild(chip);
+    });
+  }
+
+  function addSymptom() {
+    const value = symptomSelect.value;
+
+    if (!value || selectedSymptoms.has(value)) return;
+
+    selectedSymptoms.add(value);
+    symptomSelect.value = "";
+    renderChips();
+  }
+
+  function runInference(initialFacts) {
+    const facts = new Set(initialFacts);
+    const appliedRules = new Set();
+    const trace = [];
+
+    let changed = true;
+
+    // Forward chaining: continue until no new facts are inferred.
+    while (changed) {
+      changed = false;
+
+      knowledgeBase.forEach((rule, index) => {
+        if (appliedRules.has(index)) return;
+
+        const matches = rule.if.every(fact => facts.has(fact));
+
+        if (matches) {
+          appliedRules.add(index);
+          facts.add(rule.then);
+          changed = true;
+
+          trace.push({
+            rule: index + 1,
+            explanation: rule.explanation,
+            conclusion: rule.then
+          });
+        }
+      });
+    }
+
+    return {
+      facts,
+      trace,
+      appliedRules: appliedRules.size
+    };
+  }
+
+  function displayResult(title, level, summary, guidance, trace, factsCount) {
+    emptyResult.hidden = true;
+    results.hidden = false;
+    metrics.hidden = false;
+
+    resultLevel.textContent = level;
+    resultTitle.textContent = title;
+    resultSummary.textContent = summary;
+    resultGuidance.textContent = guidance;
+
+    factsMetric.textContent = factsCount;
+    rulesMetric.textContent = trace.length;
+
+    explanationBox.replaceChildren();
+
+    trace.forEach((item, index) => {
+      const paragraph = document.createElement("p");
+      paragraph.textContent =
+        `Step ${index + 1}: ${item.explanation} Inferred fact: ` +
+        item.conclusion.replaceAll("_", " ") + ".";
+      explanationBox.appendChild(paragraph);
+    });
+
+    if (trace.length === 0) {
+      const paragraph = document.createElement("p");
+      paragraph.textContent =
+        "No specific knowledge-base rule matched the supplied facts. The system therefore provides general guidance rather than making an unsupported conclusion.";
+      explanationBox.appendChild(paragraph);
+    }
+
+    explainButton.setAttribute("aria-expanded", "false");
+    explanationBox.hidden = true;
+    explainButton.querySelector("span").textContent = "＋";
+  }
+
+  function analyzeSymptoms() {
+    if (selectedSymptoms.size === 0) {
+      results.hidden = true;
+      metrics.hidden = true;
+      emptyResult.hidden = false;
+
+      emptyResult.querySelector("h4").textContent = "Add a symptom first";
+      emptyResult.querySelector("p").textContent =
+        "Select at least one symptom before running the analysis.";
+      return;
+    }
+
+    const initialFacts = [...selectedSymptoms];
+
+    initialFacts.push("severity_" + severitySelect.value);
+    initialFacts.push("duration_" + durationSelect.value);
+
+    const outcome = runInference(initialFacts);
+    const facts = outcome.facts;
+    const trace = outcome.trace;
+
+    let title;
+    let level;
+    let summary;
+    let guidance;
+
+    // SAFETY PRIORITY: emergency findings override ordinary patterns.
+    if (facts.has("urgent_emergency")) {
+      title = "Urgent medical attention required";
+      level = "EMERGENCY WARNING";
+      summary =
+        "One or more reported symptoms may indicate a medical emergency. Do not rely on this system to assess or rule out an emergency.";
+      guidance =
+        "Seek emergency medical help now. Contact your local emergency service or go to the nearest emergency department. Do not delay care to complete this analysis.";
+    } else if (facts.has("medical_assessment")) {
+      title = "Medical assessment recommended";
+      level = "SEVERE SYMPTOMS";
+      summary =
+        "You reported severe symptoms. An online rule-based system cannot safely assess their cause or seriousness.";
+      guidance =
+        "Please seek prompt medical assessment. If symptoms become rapidly worse or emergency warning signs develop, seek emergency help immediately.";
+    } else if (facts.has("medical_review")) {
+      title = "Professional review recommended";
+      level = "PERSISTENT SYMPTOMS";
+      summary =
+        "You reported symptoms lasting more than seven days. Persistent symptoms may need professional assessment.";
+      guidance =
+        "Arrange an appointment with a healthcare professional. Seek help sooner if symptoms worsen or become severe.";
+    } else {
+      const matchedPattern = Object.keys(patternDetails).find(pattern =>
+        facts.has(pattern)
+      );
+
+      if (matchedPattern) {
+        const detail = patternDetails[matchedPattern];
+        title = detail.title;
+        level = "GENERAL HEALTH INFORMATION";
+        summary = detail.summary;
+        guidance = detail.guidance;
+      } else {
+        title = "General symptom information";
+        level = "GENERAL HEALTH INFORMATION";
+        summary =
+          "The supplied symptoms do not match a specific pattern in this system's knowledge base.";
+        guidance =
+          "Monitor your symptoms and seek medical advice if they persist, worsen or cause concern.";
+      }
+
+      if (severitySelect.value === "moderate") {
+        guidance +=
+          " Because you selected moderate severity, consider contacting a healthcare professional if symptoms continue or worsen.";
+      }
+    }
+
+    displayResult(
+      title,
+      level,
+      summary,
+      guidance,
+      trace,
+      initialFacts.length
+    );
+  }
+
+  function resetSystem() {
+    selectedSymptoms.clear();
+    symptomSelect.value = "";
+    severitySelect.value = "mild";
+    durationSelect.value = "recent";
+
+    renderChips();
+
+    results.hidden = true;
+    metrics.hidden = true;
+    emptyResult.hidden = false;
+
+    emptyResult.querySelector("h4").textContent = "Ready to analyze";
+    emptyResult.querySelector("p").textContent =
+      "Add your symptoms and run the analysis. Your results will appear here.";
+
+    explanationBox.replaceChildren();
+    explanationBox.hidden = true;
+    explainButton.setAttribute("aria-expanded", "false");
+    explainButton.querySelector("span").textContent = "＋";
+  }
+
+  addButton.addEventListener("click", addSymptom);
+  analyzeButton.addEventListener("click", analyzeSymptoms);
+  resetButton.addEventListener("click", resetSystem);
+
+  chipsBox.addEventListener("click", event => {
+    const removeButton = event.target.closest("[data-healthcare-remove]");
+    if (!removeButton) return;
+
+    selectedSymptoms.delete(removeButton.dataset.healthcareRemove);
+    renderChips();
+  });
+
+  explainButton.addEventListener("click", () => {
+    const opening = explanationBox.hidden;
+    explanationBox.hidden = !opening;
+
+    explainButton.setAttribute("aria-expanded", String(opening));
+    explainButton.querySelector("span").textContent = opening ? "−" : "＋";
+  });
+
+  renderChips();
 })();
 
 
