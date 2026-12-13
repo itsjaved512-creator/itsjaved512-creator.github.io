@@ -5113,7 +5113,225 @@ body.light .lab-card .pred-explanation {
     gap: 4px;
   }
 }
+/* LAB 17 — LOGIC & PROBABILITY STUDIO */
 
+#digital-lab .logic-probability-card {
+  grid-column: 1 / -1;
+}
+
+#digital-lab .lp-lab {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+#digital-lab .lp-panel {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface2);
+}
+
+#digital-lab .lp-heading {
+  margin-bottom: 17px;
+}
+
+#digital-lab .lp-eyebrow {
+  color: var(--purple);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+#digital-lab .lp-heading h4 {
+  margin: 7px 0;
+  color: var(--text);
+  font-size: 16px;
+}
+
+#digital-lab .lp-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+#digital-lab .lp-panel label {
+  display: block;
+  margin: 12px 0 6px;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+#digital-lab .lp-panel input,
+#digital-lab .lp-panel select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+}
+
+#digital-lab .lp-primary-btn {
+  width: 100%;
+  margin-top: 16px;
+  padding: 11px;
+  border: 1px solid var(--purple);
+  border-radius: 9px;
+  background: var(--purple);
+  color: white;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#digital-lab .lp-primary-btn:hover {
+  filter: brightness(1.12);
+}
+
+#digital-lab .lp-result {
+  margin-top: 15px;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+#digital-lab .lp-result-label {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+#digital-lab .lp-result strong {
+  display: block;
+  margin-top: 7px;
+  color: var(--cyan);
+  font-size: 27px;
+}
+
+#digital-lab .lp-result p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+#digital-lab .lp-formula {
+  margin-top: 13px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+#digital-lab .lp-formula strong {
+  font-size: 12px;
+}
+
+#digital-lab .lp-formula p {
+  margin: 9px 0;
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#digital-lab .lp-formula div {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+#digital-lab .lp-truth-table-wrap {
+  margin-top: 17px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+#digital-lab .lp-truth-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text);
+  font-size: 12px;
+  text-align: center;
+}
+
+#digital-lab .lp-truth-table th,
+#digital-lab .lp-truth-table td {
+  padding: 11px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+#digital-lab .lp-truth-table th {
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 10px;
+}
+
+#digital-lab .lp-truth-table tr:last-child td {
+  border-bottom: 0;
+}
+
+#digital-lab .lp-true {
+  color: #22c55e;
+  font-weight: 700;
+}
+
+#digital-lab .lp-false {
+  color: #f87171;
+  font-weight: 700;
+}
+
+#digital-lab .lp-logic-explanation,
+#digital-lab .lp-concept {
+  margin-top: 13px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+#digital-lab .lp-concept strong {
+  color: var(--text);
+}
+
+#digital-lab .lp-concept p {
+  margin: 5px 0 0;
+}
+
+#digital-lab .lp-disclaimer {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+@media (max-width: 800px) {
+  #digital-lab .lp-lab {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  #digital-lab .lp-panel {
+    padding: 12px;
+  }
+}
 </style>
 </head>
 
@@ -6754,7 +6972,127 @@ body.light .lab-card .pred-explanation {
 </article>
 
 <!-- END LAB 16 -->
+<!-- LAB 17: LOGIC & PROBABILITY STUDIO -->
 
+<article class="lab-card logic-probability-card" data-category="ai">
+
+  <div class="lab-card-header">
+    <div>
+      <span class="lab-number">LAB 17</span>
+      <h3>Logic & Probability Studio</h3>
+    </div>
+    <span class="lab-icon">∑</span>
+  </div>
+
+  <p class="lab-description">
+    Explore how intelligent systems use probability to reason under
+    uncertainty and Boolean logic to evaluate decisions.
+  </p>
+
+  <div class="lp-lab" data-lp-widget>
+
+    <!-- BAYES THEOREM -->
+
+    <section class="lp-panel">
+
+      <div class="lp-heading">
+        <span class="lp-eyebrow">01 / PROBABILISTIC REASONING</span>
+        <h4>Bayes' Theorem Calculator</h4>
+        <p>Calculate the probability of an event after receiving new evidence.</p>
+      </div>
+
+      <label for="lp-prior">Prior probability (%)</label>
+      <input id="lp-prior" type="number" min="0" max="100"
+        step="0.1" value="1" data-lp-prior>
+
+      <label for="lp-sensitivity">Test sensitivity (%)</label>
+      <input id="lp-sensitivity" type="number" min="0" max="100"
+        step="0.1" value="99" data-lp-sensitivity>
+
+      <label for="lp-false-positive">False-positive rate (%)</label>
+      <input id="lp-false-positive" type="number" min="0" max="100"
+        step="0.1" value="5" data-lp-false-positive>
+
+      <button type="button" class="lp-primary-btn" data-lp-calculate>
+        Calculate Probability →
+      </button>
+
+      <div class="lp-result" data-lp-result aria-live="polite">
+        <span class="lp-result-label">POSTERIOR PROBABILITY</span>
+        <strong data-lp-answer>16.67%</strong>
+        <p data-lp-interpretation>
+          The probability of the condition given a positive test result.
+        </p>
+      </div>
+
+      <div class="lp-formula">
+        <strong>Bayes' Theorem</strong>
+        <p>
+          P(A|B) = [P(B|A) × P(A)] / P(B)
+        </p>
+        <div data-lp-working>
+          Enter values and calculate to see the mathematical working.
+        </div>
+      </div>
+
+    </section>
+
+    <!-- BOOLEAN LOGIC -->
+
+    <section class="lp-panel">
+
+      <div class="lp-heading">
+        <span class="lp-eyebrow">02 / LOGICAL REASONING</span>
+        <h4>Boolean Logic Visualizer</h4>
+        <p>Choose a logical operator to generate its truth table.</p>
+      </div>
+
+      <label for="lp-operator">Logical operator</label>
+      <select id="lp-operator" data-lp-operator>
+        <option value="AND">AND (A ∧ B)</option>
+        <option value="OR">OR (A ∨ B)</option>
+        <option value="NOT">NOT (¬A)</option>
+        <option value="IMPLIES">IMPLICATION (A → B)</option>
+      </select>
+
+      <div class="lp-truth-table-wrap">
+        <table class="lp-truth-table">
+          <thead>
+            <tr>
+              <th>Input A</th>
+              <th data-lp-b-heading>Input B</th>
+              <th>Output</th>
+            </tr>
+          </thead>
+          <tbody data-lp-table>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="lp-logic-explanation" data-lp-logic-explanation>
+        AND returns TRUE only when both inputs are TRUE.
+      </div>
+
+      <div class="lp-concept">
+        <strong>Why this matters in AI</strong>
+        <p>
+          Logical operators help intelligent systems evaluate conditions,
+          apply rules and make decisions.
+        </p>
+      </div>
+
+    </section>
+
+  </div>
+
+  <p class="lp-disclaimer">
+    Educational demonstrations. The probability calculator uses a
+    simplified binary test model and assumes the supplied rates are accurate.
+  </p>
+
+</article>
+
+<!-- END LAB 17 -->
     </div>
 
     <p class="lab-disclaimer">
@@ -10638,7 +10976,171 @@ skillCards.forEach((card) => {
 
   renderChips();
 })();
+/* LAB 17 — LOGIC & PROBABILITY ENGINE */
 
+(() => {
+  const widget = document.querySelector("[data-lp-widget]");
+
+  if (!widget || widget.dataset.initialized) return;
+  widget.dataset.initialized = "true";
+
+  const priorInput = widget.querySelector("[data-lp-prior]");
+  const sensitivityInput = widget.querySelector("[data-lp-sensitivity]");
+  const falsePositiveInput = widget.querySelector("[data-lp-false-positive]");
+  const calculateButton = widget.querySelector("[data-lp-calculate]");
+
+  const answer = widget.querySelector("[data-lp-answer]");
+  const interpretation = widget.querySelector("[data-lp-interpretation]");
+  const working = widget.querySelector("[data-lp-working]");
+
+  const operatorSelect = widget.querySelector("[data-lp-operator]");
+  const tableBody = widget.querySelector("[data-lp-table]");
+  const bHeading = widget.querySelector("[data-lp-b-heading]");
+  const logicExplanation = widget.querySelector("[data-lp-logic-explanation]");
+
+  // BAYES' THEOREM CALCULATOR
+
+  function calculateBayes() {
+    const prior = Number(priorInput.value);
+    const sensitivity = Number(sensitivityInput.value);
+    const falsePositive = Number(falsePositiveInput.value);
+
+    const values = [prior, sensitivity, falsePositive];
+
+    if (
+      values.some(value => !Number.isFinite(value) || value < 0 || value > 100)
+    ) {
+      answer.textContent = "Invalid input";
+      interpretation.textContent =
+        "Please enter valid percentages between 0 and 100.";
+      working.textContent = "Calculation not performed.";
+      return;
+    }
+
+    const pA = prior / 100;
+    const pBA = sensitivity / 100;
+    const pNotA = 1 - pA;
+    const pBNotA = falsePositive / 100;
+
+    const numerator = pBA * pA;
+    const denominator = numerator + (pBNotA * pNotA);
+
+    if (denominator === 0) {
+      answer.textContent = "Undefined";
+      interpretation.textContent =
+        "A positive test result has zero probability with these inputs.";
+      working.textContent =
+        "The denominator is zero, so Bayes' formula cannot produce a result.";
+      return;
+    }
+
+    const posterior = numerator / denominator;
+    const percentage = posterior * 100;
+
+    answer.textContent = percentage.toFixed(2) + "%";
+
+    interpretation.textContent =
+      "Given a positive test result, the estimated probability of the condition is " +
+      percentage.toFixed(2) + "% under the supplied assumptions.";
+
+    working.textContent =
+      "Step 1 — Prior probability: " + pA.toFixed(4) +
+      "\nStep 2 — Sensitivity: " + pBA.toFixed(4) +
+      "\nStep 3 — False-positive rate: " + pBNotA.toFixed(4) +
+      "\nStep 4 — Numerator: " + numerator.toFixed(6) +
+      "\nStep 5 — Denominator: " + denominator.toFixed(6) +
+      "\nStep 6 — Posterior: " + numerator.toFixed(6) +
+      " / " + denominator.toFixed(6) +
+      " = " + percentage.toFixed(2) + "%";
+  }
+
+  calculateButton.addEventListener("click", calculateBayes);
+
+  // BOOLEAN LOGIC VISUALIZER
+
+  const explanations = {
+    AND: "AND returns TRUE only when both inputs are TRUE.",
+    OR: "OR returns TRUE when at least one input is TRUE.",
+    NOT: "NOT reverses the input: TRUE becomes FALSE and FALSE becomes TRUE.",
+    IMPLIES: "Implication (A → B) is FALSE only when A is TRUE and B is FALSE."
+  };
+
+  function evaluateLogic(a, b, operator) {
+    switch (operator) {
+      case "AND":
+        return a && b;
+
+      case "OR":
+        return a || b;
+
+      case "NOT":
+        return !a;
+
+      case "IMPLIES":
+        return !a || b;
+
+      default:
+        return false;
+    }
+  }
+
+  function createCell(value) {
+    const cell = document.createElement("td");
+
+    if (value === true || value === false) {
+      cell.textContent = value ? "TRUE" : "FALSE";
+      cell.className = value ? "lp-true" : "lp-false";
+    } else {
+      cell.textContent = value;
+    }
+
+    return cell;
+  }
+
+  function renderTruthTable() {
+    const operator = operatorSelect.value;
+
+    tableBody.replaceChildren();
+    bHeading.hidden = operator === "NOT";
+
+    const combinations = operator === "NOT"
+      ? [[true, null], [false, null]]
+      : [
+          [true, true],
+          [true, false],
+          [false, true],
+          [false, false]
+        ];
+
+    combinations.forEach(([a, b]) => {
+      const row = document.createElement("tr");
+      const output = evaluateLogic(a, b, operator);
+
+      row.appendChild(createCell(a));
+
+      const bCell = createCell(b === null ? "—" : b);
+
+      if (operator === "NOT") {
+        bCell.hidden = true;
+      }
+
+      row.appendChild(bCell);
+      row.appendChild(createCell(output));
+
+      tableBody.appendChild(row);
+    });
+
+    logicExplanation.textContent = explanations[operator];
+  }
+
+  operatorSelect.addEventListener("change", renderTruthTable);
+
+  // INITIALIZE BOTH DEMONSTRATIONS
+
+  calculateBayes();
+  renderTruthTable();
+
+})();
 
 </script>
 </body>
