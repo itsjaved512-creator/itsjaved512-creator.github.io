@@ -4313,6 +4313,293 @@ body.light .lab-card .pred-explanation {
   }
 }
 
+/* =====================================
+   COMPETITION: INTELLIGENT SEARCH STUDIO
+===================================== */
+
+.search-lab-card {
+  grid-column: 1 / -1;
+}
+
+.search-lab {
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: rgba(255,255,255,.025);
+}
+
+.search-layout {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.search-controls label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.search-controls select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+}
+
+.search-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.search-actions button {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface2);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.search-actions button:first-child {
+  background: linear-gradient(110deg,#8B5CF6,#2563EB);
+  border-color: transparent;
+  color: white;
+}
+
+.search-actions button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.search-status {
+  margin-top: 13px;
+  min-height: 42px;
+  color: var(--cyan);
+  font-size: 11px;
+}
+
+.search-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.search-legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.search-key {
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+  border-radius: 3px;
+  background: #64748b;
+}
+
+.search-key.start { background: #22c55e; }
+.search-key.goal { background: #f59e0b; }
+.search-key.wall { background: #475569; }
+.search-key.visited { background: #38bdf8; }
+.search-key.path { background: #a78bfa; }
+
+.search-metrics {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.search-metrics div {
+  padding: 11px 8px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+.search-metrics span {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.search-metrics strong {
+  display: block;
+  margin-top: 4px;
+  font-family: "Space Grotesk",sans-serif;
+  font-size: 17px;
+}
+
+.search-board-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.search-board-heading strong {
+  font-size: 12px;
+}
+
+.search-board-heading span {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.search-board {
+  display: grid;
+  grid-template-columns: repeat(8,minmax(0,1fr));
+  gap: 4px;
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+}
+
+.search-cell {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface2);
+  cursor: pointer;
+  transition: background .15s,border-color .15s;
+}
+
+.search-cell:hover {
+  border-color: var(--cyan);
+}
+
+.search-cell.is-start {
+  background: #16a34a;
+  border-color: #4ade80;
+}
+
+.search-cell.is-goal {
+  background: #d97706;
+  border-color: #fbbf24;
+}
+
+.search-cell.is-wall {
+  background: #475569;
+  border-color: #64748b;
+}
+
+.search-cell.is-visited {
+  background: #0e7490;
+  border-color: #38bdf8;
+}
+
+.search-cell.is-path {
+  background: #7c3aed;
+  border-color: #c4b5fd;
+}
+
+.search-explanation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.search-explanation h4 {
+  grid-column: 1 / -1;
+  font-family: "Space Grotesk",sans-serif;
+  font-size: 14px;
+}
+
+.search-explanation p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.search-formula,
+.search-decision {
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.search-formula strong,
+.search-decision strong {
+  display: block;
+  font-size: 10px;
+  margin-bottom: 7px;
+}
+
+.search-formula p {
+  color: var(--cyan);
+  font-family: "Space Grotesk",sans-serif;
+  font-size: 17px;
+}
+
+.search-formula small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.search-decision p {
+  max-height: 100px;
+  overflow-y: auto;
+  white-space: pre-line;
+}
+
+body.light .search-lab {
+  background: #f8f9fd;
+}
+
+body.light .search-cell {
+  background: #e6eaf4;
+}
+
+body.light .search-cell.is-start { background: #16a34a; }
+body.light .search-cell.is-goal { background: #d97706; }
+body.light .search-cell.is-wall { background: #475569; }
+body.light .search-cell.is-visited { background: #0e7490; }
+body.light .search-cell.is-path { background: #7c3aed; }
+
+@media(max-width:760px) {
+  .search-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .search-explanation {
+    grid-template-columns: 1fr;
+  }
+
+  .search-metrics {
+    grid-template-columns: repeat(3,1fr);
+  }
+
+  .search-board {
+    gap: 3px;
+  }
+
+  .search-lab {
+    padding: 12px;
+  }
+}
+
 </style>
 </head>
 
@@ -5684,6 +5971,108 @@ body.light .lab-card .pred-explanation {
       These labs are educational demonstrations. Simulated AI experiments
       do not represent live AI model inference.
     </p>
+   
+<!-- COMPETITION LAB: INTELLIGENT SEARCH STUDIO -->
+<article class="lab-card search-lab-card" data-category="ai">
+
+  <div class="lab-card-top">
+    <span class="lab-number">LAB 15</span>
+    <span class="lab-tag">AI Competition Lab</span>
+  </div>
+
+  <div class="lab-icon">🧭</div>
+  <h3>Intelligent Search Studio</h3>
+  <p>
+    Explore how AI search algorithms navigate an environment,
+    examine possible routes, and find paths toward a goal.
+  </p>
+
+  <div class="search-lab" data-search-widget>
+
+    <div class="search-layout">
+
+      <div class="search-controls">
+        <label for="search-algorithm">Select Search Algorithm</label>
+        <select id="search-algorithm" data-search-algorithm>
+          <option value="bfs">Breadth-First Search (BFS)</option>
+          <option value="dfs">Depth-First Search (DFS)</option>
+          <option value="astar">A* Search</option>
+        </select>
+
+        <div class="search-actions">
+          <button type="button" data-search-run>Run Algorithm</button>
+          <button type="button" data-search-random>Random Obstacles</button>
+          <button type="button" data-search-clear>Clear Grid</button>
+        </div>
+
+        <p class="search-status" data-search-status aria-live="polite">
+          Select an algorithm and run your first search.
+        </p>
+
+        <div class="search-legend">
+          <span><i class="search-key start"></i> Start</span>
+          <span><i class="search-key goal"></i> Goal</span>
+          <span><i class="search-key wall"></i> Obstacle</span>
+          <span><i class="search-key visited"></i> Explored</span>
+          <span><i class="search-key path"></i> Final path</span>
+        </div>
+
+        <div class="search-metrics">
+          <div>
+            <span>Explored Nodes</span>
+            <strong data-search-explored>0</strong>
+          </div>
+          <div>
+            <span>Path Length</span>
+            <strong data-search-length>—</strong>
+          </div>
+          <div>
+            <span>Execution Time</span>
+            <strong data-search-time>—</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-board-area">
+        <div class="search-board-heading">
+          <strong>Search Environment</strong>
+          <span>Click cells to add obstacles</span>
+        </div>
+
+        <div class="search-board" data-search-board
+             role="group" aria-label="Interactive search grid">
+        </div>
+      </div>
+
+    </div>
+
+    <div class="search-explanation">
+      <h4>How the algorithm works</h4>
+      <p data-search-explanation>
+        BFS explores neighboring nodes level by level.
+      </p>
+
+      <div class="search-formula">
+        <strong>A* Evaluation Function</strong>
+        <p>f(n) = g(n) + h(n)</p>
+        <small>
+          g(n): cost from the start. h(n): estimated cost to the goal.
+        </small>
+      </div>
+
+      <div class="search-decision">
+        <strong>Search Decision Log</strong>
+        <p data-search-log aria-live="polite">
+          Waiting for an algorithm to run.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <span class="lab-tag">AI · Uninformed & Informed Search</span>
+</article>
+<!-- END COMPETITION LAB -->
 
   </div>
 </section>
@@ -8510,6 +8899,342 @@ skillCards.forEach((card) => {
     card.style.setProperty("--skill-y", "50%");
   });
 });
+
+/* =====================================
+   COMPETITION: INTELLIGENT SEARCH STUDIO
+===================================== */
+
+document.querySelectorAll("[data-search-widget]").forEach(widget => {
+  const board = widget.querySelector("[data-search-board]");
+  const algorithm = widget.querySelector("[data-search-algorithm]");
+  const runButton = widget.querySelector("[data-search-run]");
+  const randomButton = widget.querySelector("[data-search-random]");
+  const clearButton = widget.querySelector("[data-search-clear]");
+
+  const status = widget.querySelector("[data-search-status]");
+  const exploredDisplay = widget.querySelector("[data-search-explored]");
+  const lengthDisplay = widget.querySelector("[data-search-length]");
+  const timeDisplay = widget.querySelector("[data-search-time]");
+  const explanation = widget.querySelector("[data-search-explanation]");
+  const log = widget.querySelector("[data-search-log]");
+
+  const SIZE = 8;
+  const START = 0;
+  const GOAL = SIZE * SIZE - 1;
+
+  let walls = new Set();
+  let cells = [];
+  let running = false;
+
+  const delay = ms =>
+    new Promise(resolve => setTimeout(resolve, ms));
+
+  function neighbors(id) {
+    const row = Math.floor(id / SIZE);
+    const col = id % SIZE;
+    const result = [];
+
+    if (row > 0) result.push(id - SIZE);
+    if (col < SIZE - 1) result.push(id + 1);
+    if (row < SIZE - 1) result.push(id + SIZE);
+    if (col > 0) result.push(id - 1);
+
+    return result;
+  }
+
+  function renderBoard() {
+    board.replaceChildren();
+    cells = [];
+
+    for (let id = 0; id < SIZE * SIZE; id++) {
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "search-cell";
+      cell.setAttribute("aria-label", `Grid cell ${id + 1}`);
+
+      if (id === START) {
+        cell.classList.add("is-start");
+        cell.setAttribute("aria-label", "Start position");
+      } else if (id === GOAL) {
+        cell.classList.add("is-goal");
+        cell.setAttribute("aria-label", "Goal position");
+      } else if (walls.has(id)) {
+        cell.classList.add("is-wall");
+        cell.setAttribute("aria-label", "Obstacle");
+      }
+
+      cell.addEventListener("click", () => {
+        if (running || id === START || id === GOAL) return;
+
+        if (walls.has(id)) {
+          walls.delete(id);
+        } else {
+          walls.add(id);
+        }
+
+        renderBoard();
+        resetMetrics();
+        status.textContent = "Grid updated. Run the search again.";
+      });
+
+      board.appendChild(cell);
+      cells.push(cell);
+    }
+  }
+
+  function resetMetrics() {
+    exploredDisplay.textContent = "0";
+    lengthDisplay.textContent = "—";
+    timeDisplay.textContent = "—";
+    log.textContent = "Waiting for an algorithm to run.";
+  }
+
+  function resetVisuals() {
+    cells.forEach(cell => {
+      cell.classList.remove("is-visited", "is-path");
+    });
+  }
+
+  function reconstructPath(parent) {
+    const path = [];
+    let current = GOAL;
+
+    while (current !== undefined) {
+      path.push(current);
+      if (current === START) break;
+      current = parent.get(current);
+    }
+
+    if (path[path.length - 1] !== START) return [];
+
+    return path.reverse();
+  }
+
+  function breadthFirstSearch() {
+    const queue = [START];
+    let head = 0;
+
+    const seen = new Set([START]);
+    const parent = new Map();
+    const visited = [];
+
+    while (head < queue.length) {
+      const current = queue[head++];
+      visited.push(current);
+
+      if (current === GOAL) {
+        return { visited, parent, found: true };
+      }
+
+      for (const next of neighbors(current)) {
+        if (walls.has(next) || seen.has(next)) continue;
+
+        seen.add(next);
+        parent.set(next, current);
+        queue.push(next);
+      }
+    }
+
+    return { visited, parent, found: false };
+  }
+
+  function depthFirstSearch() {
+    const stack = [START];
+    const discovered = new Set([START]);
+    const parent = new Map();
+    const visited = [];
+
+    while (stack.length) {
+      const current = stack.pop();
+      visited.push(current);
+
+      if (current === GOAL) {
+        return { visited, parent, found: true };
+      }
+
+      const nextCells = neighbors(current).reverse();
+
+      for (const next of nextCells) {
+        if (walls.has(next) || discovered.has(next)) continue;
+
+        discovered.add(next);
+        parent.set(next, current);
+        stack.push(next);
+      }
+    }
+
+    return { visited, parent, found: false };
+  }
+
+  function heuristic(id) {
+    const row = Math.floor(id / SIZE);
+    const col = id % SIZE;
+
+    const goalRow = Math.floor(GOAL / SIZE);
+    const goalCol = GOAL % SIZE;
+
+    return Math.abs(row - goalRow) + Math.abs(col - goalCol);
+  }
+
+  function aStarSearch() {
+    const open = [{ id: START, g: 0, f: heuristic(START) }];
+    const gScore = new Map([[START, 0]]);
+    const parent = new Map();
+    const closed = new Set();
+    const visited = [];
+
+    while (open.length) {
+      open.sort((a, b) => a.f - b.f || a.g - b.g);
+
+      const current = open.shift();
+
+      if (closed.has(current.id)) continue;
+
+      closed.add(current.id);
+      visited.push(current.id);
+
+      if (current.id === GOAL) {
+        return { visited, parent, found: true };
+      }
+
+      for (const next of neighbors(current.id)) {
+        if (walls.has(next) || closed.has(next)) continue;
+
+        const tentativeG = current.g + 1;
+
+        if (tentativeG < (gScore.get(next) ?? Infinity)) {
+          parent.set(next, current.id);
+          gScore.set(next, tentativeG);
+
+          open.push({
+            id: next,
+            g: tentativeG,
+            f: tentativeG + heuristic(next)
+          });
+        }
+      }
+    }
+
+    return { visited, parent, found: false };
+  }
+
+  function updateExplanation(method) {
+    const explanations = {
+      bfs: "BFS uses a FIFO queue. It explores all nodes at the current distance before moving farther away. With equal edge costs, BFS finds a shortest path.",
+      dfs: "DFS uses a stack. It follows one branch deeply before backtracking. It can find a path, but it does not guarantee the shortest path.",
+      astar: "A* prioritizes nodes using f(n) = g(n) + h(n). Here, g is the cost already travelled and h is the Manhattan-distance estimate to the goal."
+    };
+
+    explanation.textContent = explanations[method];
+  }
+
+  async function runSearch() {
+    if (running) return;
+
+    running = true;
+    runButton.disabled = true;
+    randomButton.disabled = true;
+    clearButton.disabled = true;
+
+    resetVisuals();
+    resetMetrics();
+
+    const method = algorithm.value;
+    updateExplanation(method);
+
+    status.textContent = "Searching the environment...";
+
+    const started = performance.now();
+
+    let result;
+
+    if (method === "bfs") result = breadthFirstSearch();
+    else if (method === "dfs") result = depthFirstSearch();
+    else result = aStarSearch();
+
+    const elapsed = performance.now() - started;
+    const path = result.found
+      ? reconstructPath(result.parent)
+      : [];
+
+    for (const id of result.visited) {
+      if (id !== START && id !== GOAL) {
+        cells[id].classList.add("is-visited");
+      }
+      await delay(18);
+    }
+
+    for (const id of path) {
+      if (id !== START && id !== GOAL) {
+        cells[id].classList.remove("is-visited");
+        cells[id].classList.add("is-path");
+      }
+    }
+
+    exploredDisplay.textContent = result.visited.length;
+    lengthDisplay.textContent = result.found
+      ? path.length - 1
+      : "No path";
+
+    timeDisplay.textContent = `${elapsed.toFixed(3)} ms`;
+
+    if (result.found) {
+      status.textContent =
+        `${method.toUpperCase()} found a path to the goal!`;
+
+      log.textContent =
+        `Algorithm: ${method.toUpperCase()}\n` +
+        `Nodes explored: ${result.visited.length}\n` +
+        `Path length: ${path.length - 1} steps\n` +
+        `Execution time: ${elapsed.toFixed(3)} ms`;
+    } else {
+      status.textContent = "No path found. Try removing some obstacles.";
+
+      log.textContent =
+        `Algorithm: ${method.toUpperCase()}\n` +
+        `Nodes explored: ${result.visited.length}\n` +
+        `Result: Goal is unreachable.`;
+    }
+
+    running = false;
+    runButton.disabled = false;
+    randomButton.disabled = false;
+    clearButton.disabled = false;
+  }
+
+  runButton.addEventListener("click", runSearch);
+
+  randomButton.addEventListener("click", () => {
+    if (running) return;
+
+    walls.clear();
+
+    for (let id = 1; id < GOAL; id++) {
+      if (Math.random() < 0.22) walls.add(id);
+    }
+
+    renderBoard();
+    resetMetrics();
+    status.textContent = "Random obstacles generated. Start searching.";
+  });
+
+  clearButton.addEventListener("click", () => {
+    if (running) return;
+
+    walls.clear();
+    renderBoard();
+    resetMetrics();
+    status.textContent = "Grid cleared. Ready for a new search.";
+  });
+
+  algorithm.addEventListener("change", () => {
+    updateExplanation(algorithm.value);
+  });
+
+  updateExplanation(algorithm.value);
+  renderBoard();
+});
+
 </script>
 </body>
 </html>
