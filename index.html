@@ -6263,6 +6263,195 @@ body.light .lab-card .pred-explanation {
 </article>
 <!-- END LAB 15 -->
 
+<!-- LAB 16: KNOWLEDGE REPRESENTATION & REASONING -->
+<article class="lab-card reasoning-lab-card" data-category="ai">
+
+  <div class="lab-card-top">
+    <span class="lab-number">LAB 16</span>
+    <span class="lab-tag">AI Competition Lab</span>
+  </div>
+
+  <div class="lab-icon">🧩</div>
+
+  <h3>Knowledge Representation & Reasoning Engine</h3>
+
+  <p>
+    Build a knowledge base using facts and IF–THEN rules.
+    Observe how an intelligent system derives new conclusions
+    through forward chaining.
+  </p>
+
+  <div class="reasoning-lab" data-reasoning-widget>
+
+    <div class="reasoning-layout">
+
+      <!-- FACT INPUT -->
+      <div class="reasoning-panel">
+
+        <h4>1. Knowledge Base: Initial Facts</h4>
+
+        <p class="reasoning-description">
+          Select the facts currently known to the system.
+        </p>
+
+        <div class="reasoning-facts" data-reasoning-facts>
+
+          <label>
+            <input type="checkbox" value="fever">
+            Has fever
+          </label>
+
+          <label>
+            <input type="checkbox" value="cough">
+            Has cough
+          </label>
+
+          <label>
+            <input type="checkbox" value="sneezing">
+            Has sneezing
+          </label>
+
+          <label>
+            <input type="checkbox" value="fatigue">
+            Has fatigue
+          </label>
+
+          <label>
+            <input type="checkbox" value="headache">
+            Has headache
+          </label>
+
+          <label>
+            <input type="checkbox" value="high_temperature">
+            High temperature
+          </label>
+
+        </div>
+
+        <div class="reasoning-actions">
+
+          <button type="button" data-reasoning-run>
+            Run Reasoning
+          </button>
+
+          <button type="button" data-reasoning-sample>
+            Load Sample
+          </button>
+
+          <button type="button" data-reasoning-reset>
+            Reset
+          </button>
+
+        </div>
+
+        <div class="reasoning-status"
+             data-reasoning-status
+             aria-live="polite">
+          Select some facts and run the reasoning engine.
+        </div>
+
+      </div>
+
+      <!-- RULE BASE -->
+      <div class="reasoning-panel">
+
+        <h4>2. Rule Base: IF–THEN Knowledge</h4>
+
+        <div class="reasoning-rules">
+
+          <div class="reasoning-rule">
+            <strong>Rule 1</strong>
+            <p>IF fever AND cough THEN possible_flu</p>
+          </div>
+
+          <div class="reasoning-rule">
+            <strong>Rule 2</strong>
+            <p>IF sneezing AND cough THEN possible_allergy</p>
+          </div>
+
+          <div class="reasoning-rule">
+            <strong>Rule 3</strong>
+            <p>IF possible_flu AND fatigue THEN needs_rest</p>
+          </div>
+
+          <div class="reasoning-rule">
+            <strong>Rule 4</strong>
+            <p>IF fever AND headache THEN possible_infection</p>
+          </div>
+
+          <div class="reasoning-rule">
+            <strong>Rule 5</strong>
+            <p>IF high_temperature AND fatigue THEN needs_monitoring</p>
+          </div>
+
+          <div class="reasoning-rule">
+            <strong>Rule 6</strong>
+            <p>IF possible_infection AND needs_rest THEN seek_medical_advice</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- REASONING PROCESS -->
+    <div class="reasoning-output">
+
+      <h4>3. Forward Chaining: Inference Process</h4>
+
+      <p class="reasoning-description">
+        Watch how the system applies rules and generates new facts.
+      </p>
+
+      <div class="reasoning-steps"
+           data-reasoning-steps
+           aria-live="polite">
+        <p>No reasoning steps yet. Run the engine to begin.</p>
+      </div>
+
+    </div>
+
+    <!-- FINAL CONCLUSIONS -->
+    <div class="reasoning-conclusions">
+
+      <h4>4. Derived Knowledge & Conclusions</h4>
+
+      <div data-reasoning-conclusions>
+        <p>Conclusions will appear after reasoning.</p>
+      </div>
+
+    </div>
+
+    <div class="reasoning-theory">
+
+      <h4>Understanding Forward Chaining</h4>
+
+      <p>
+        Forward chaining is a data-driven inference technique.
+        It begins with known facts, checks which IF–THEN rules
+        are satisfied, and adds their conclusions to the knowledge base.
+      </p>
+
+      <div class="reasoning-formula">
+        <strong>Reasoning principle</strong>
+        <p>Known Facts + Matching Rules → New Facts</p>
+      </div>
+
+      <p class="reasoning-note">
+        Educational rule-based reasoning demonstration.
+        The example rules are illustrative and are not a medical diagnosis.
+      </p>
+
+    </div>
+
+  </div>
+
+  <span class="lab-tag">AI · Knowledge Representation · Forward Chaining</span>
+
+</article>
+<!-- END LAB 16 -->
+
     </div>
 
     <p class="lab-disclaimer">
