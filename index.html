@@ -4552,6 +4552,81 @@ body.light .lab-card .pred-explanation {
   }
 }
 
+/* LAB 15 - RESPONSIVE LAYOUT FIX */
+
+#digital-lab .search-lab-card {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+#digital-lab .search-lab,
+#digital-lab .search-layout,
+#digital-lab .search-controls,
+#digital-lab .search-board-area {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#digital-lab .search-layout {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 22px;
+}
+
+#digital-lab .search-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  width: 100%;
+}
+
+#digital-lab .search-metrics > div {
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+#digital-lab .search-metrics span {
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+#digital-lab .search-metrics strong {
+  font-size: clamp(13px, 3vw, 18px);
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+#digital-lab .search-actions button {
+  max-width: 100%;
+  white-space: normal;
+}
+
+#digital-lab .search-board {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#digital-lab .search-explanation,
+#digital-lab .search-decision,
+#digital-lab .search-formula {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#digital-lab .search-status,
+#digital-lab .search-explanation p,
+#digital-lab .search-decision p {
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+#digital-lab .search-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
 </style>
 </head>
 
@@ -5947,11 +6022,14 @@ body.light .lab-card .pred-explanation {
           <option value="astar">A* Search</option>
         </select>
 
-        <div class="search-actions">
-          <button type="button" data-search-run>Run Algorithm</button>
-          <button type="button" data-search-random>Random Obstacles</button>
-          <button type="button" data-search-clear>Clear Grid</button>
-        </div>
+        
+<div class="search-actions">
+  <button type="button" data-search-run>Start Search</button>
+  <button type="button" data-search-next disabled>Next Step →</button>
+  <button type="button" data-search-random>Random Obstacles</button>
+  <button type="button" data-search-clear>Clear Grid</button>
+</div>
+
 
         <p class="search-status" data-search-status aria-live="polite">
           Select an algorithm and run your first search.
@@ -8868,7 +8946,7 @@ skillCards.forEach((card) => {
 });
 
 /* ==================================
-   LAB 15 - INTELLIGENT SEARCH STUDIO
+   LAB 15 - STEP-BY-STEP SEARCH STUDIO
 ================================== */
 
 (() => {
@@ -8880,6 +8958,7 @@ skillCards.forEach((card) => {
   const board = widget.querySelector("[data-search-board]");
   const algorithmSelect = widget.querySelector("[data-search-algorithm]");
   const runButton = widget.querySelector("[data-search-run]");
+  const nextButton = widget.querySelector("[data-search-next]");
   const randomButton = widget.querySelector("[data-search-random]");
   const clearButton = widget.querySelector("[data-search-clear]");
 
@@ -8897,6 +8976,8 @@ skillCards.forEach((card) => {
 
   let walls = new Set();
   let lastResult = null;
+  let stepIndex = 0;
+  let searchReady = false;
 
   function neighbors(node) {
     const row = Math.floor(node / COLS);
@@ -8958,7 +9039,9 @@ skillCards.forEach((card) => {
 
         resetResults();
         renderBoard();
-        status.textContent = "Obstacle layout updated. Run the algorithm again.";
+
+        status.textContent =
+          "Obstacle layout updated. Start a new search.";
       });
 
       board.appendChild(cell);
@@ -8967,10 +9050,17 @@ skillCards.forEach((card) => {
 
   function resetResults() {
     lastResult = null;
+    stepIndex = 0;
+    searchReady = false;
+
     exploredOutput.textContent = "0";
     lengthOutput.textContent = "—";
     timeOutput.textContent = "—";
+
     log.textContent = "Waiting for an algorithm to run.";
+
+    nextButton.disabled = true;
+    nextButton.textContent = "Next Step →";
   }
 
   function reconstructPath(parent) {
@@ -8992,6 +9082,7 @@ skillCards.forEach((card) => {
     return path.reverse();
   }
 
+  // BREADTH-FIRST SEARCH
   function bfs() {
     const queue = [START];
     const visited = new Set([START]);
@@ -9019,6 +9110,7 @@ skillCards.forEach((card) => {
     };
   }
 
+  // DEPTH-FIRST SEARCH
   function dfs() {
     const stack = [START];
     const visited = new Set([START]);
@@ -9046,6 +9138,7 @@ skillCards.forEach((card) => {
     };
   }
 
+  // A* SEARCH
   function astar() {
     const total = ROWS * COLS;
     const g = Array(total).fill(Infinity);
@@ -9059,7 +9152,8 @@ skillCards.forEach((card) => {
       const goalRow = Math.floor(GOAL / COLS);
       const goalCol = GOAL % COLS;
 
-      return Math.abs(row - goalRow) + Math.abs(col - goalCol);
+      return Math.abs(row - goalRow) +
+             Math.abs(col - goalCol);
     };
 
     g[START] = 0;
@@ -9069,7 +9163,8 @@ skillCards.forEach((card) => {
 
     while (open.length) {
       open.sort((a, b) =>
-        (g[a] + heuristic(a)) - (g[b] + heuristic(b))
+        (g[a] + heuristic(a)) -
+        (g[b] + heuristic(b))
       );
 
       const current = open.shift();
@@ -9103,6 +9198,7 @@ skillCards.forEach((card) => {
     };
   }
 
+  // START SEARCH: PREPARE THE SEARCH TRACE
   function runSearch() {
     const algorithm = algorithmSelect.value;
 
@@ -9128,33 +9224,93 @@ skillCards.forEach((card) => {
 
     const endTime = performance.now();
 
-    lastResult = result;
+    lastResult = {
+      ...result,
+      duration: endTime - startTime,
+      name: names[algorithm]
+    };
 
-    renderBoard(result.explored, result.path);
+    stepIndex = 0;
+    searchReady = true;
 
-    const found = result.path.length > 0;
+    renderBoard();
 
-    exploredOutput.textContent = result.explored.length;
-    lengthOutput.textContent = found
-      ? result.path.length - 1
-      : "No path";
-
-    timeOutput.textContent =
-      (endTime - startTime).toFixed(3) + " ms";
+    exploredOutput.textContent = "0";
+    lengthOutput.textContent = "—";
+    timeOutput.textContent = "—";
 
     explanation.textContent = descriptions[algorithm];
 
-    log.textContent = found
-      ? `${names[algorithm]} explored ${result.explored.length} nodes and found a path containing ${result.path.length - 1} movements.`
-      : `${names[algorithm]} explored ${result.explored.length} nodes but could not reach the goal. Try removing some obstacles.`;
+    log.textContent =
+      `${names[algorithm]} is ready. The search will now advance one node at a time.`;
 
-    status.textContent = found
-      ? `${names[algorithm]} successfully found a path!`
-      : "No valid path found.";
+    status.textContent =
+      `Search prepared. ${result.explored.length} nodes are in the exploration sequence. Click Next Step to begin.`;
 
+    nextButton.disabled = result.explored.length === 0;
+    nextButton.textContent = "Next Step →";
+  }
+
+  // ADVANCE ONE SEARCH STEP
+  function nextStep() {
+    if (!searchReady || !lastResult) return;
+
+    if (stepIndex >= lastResult.explored.length) return;
+
+    const current = lastResult.explored[stepIndex];
+
+    stepIndex++;
+
+    const row = Math.floor(current / COLS) + 1;
+    const col = (current % COLS) + 1;
+
+    const found = lastResult.path.length > 0;
+    const finished = stepIndex >= lastResult.explored.length;
+
+    const visiblePath =
+      finished && found ? lastResult.path : [];
+
+    renderBoard(
+      lastResult.explored.slice(0, stepIndex),
+      visiblePath
+    );
+
+    exploredOutput.textContent = stepIndex;
+
+    log.textContent =
+      `Step ${stepIndex}: ${lastResult.name} explored row ${row}, column ${col}. ` +
+      (current === GOAL
+        ? "The goal has been reached!"
+        : "Click Next Step to continue the search.");
+
+    if (finished) {
+      searchReady = false;
+      nextButton.disabled = true;
+      nextButton.textContent = "Search Complete";
+
+      lengthOutput.textContent = found
+        ? lastResult.path.length - 1
+        : "No path";
+
+      timeOutput.textContent =
+        lastResult.duration.toFixed(3) + " ms";
+
+      status.textContent = found
+        ? `${lastResult.name} has reached the goal. Search completed in ${stepIndex} steps.`
+        : `${lastResult.name} finished exploring. No path to the goal was found.`;
+
+      log.textContent += found
+        ? ` Final path contains ${lastResult.path.length - 1} movements.`
+        : " Try removing some obstacles.";
+
+    } else {
+      status.textContent =
+        `Exploration step ${stepIndex} of ${lastResult.explored.length}. Click Next Step to continue.`;
+    }
   }
 
   runButton.addEventListener("click", runSearch);
+  nextButton.addEventListener("click", nextStep);
 
   randomButton.addEventListener("click", () => {
     walls.clear();
@@ -9168,22 +9324,23 @@ skillCards.forEach((card) => {
     resetResults();
     renderBoard();
 
-    status.textContent = "Random obstacles generated. Run a search algorithm.";
+    status.textContent =
+      "Random obstacles generated. Start a new search.";
   });
 
   clearButton.addEventListener("click", () => {
     walls.clear();
+
     resetResults();
     renderBoard();
 
-    status.textContent = "Grid cleared. Ready for a new search.";
+    status.textContent =
+      "Grid cleared. Ready for a new search.";
   });
 
   algorithmSelect.addEventListener("change", () => {
-    if (lastResult) {
-      resetResults();
-      renderBoard();
-    }
+    resetResults();
+    renderBoard();
 
     const descriptions = {
       bfs: "BFS explores neighboring nodes level by level using a FIFO queue.",
@@ -9191,16 +9348,17 @@ skillCards.forEach((card) => {
       astar: "A* selects promising nodes using f(n) = g(n) + h(n)."
     };
 
-    explanation.textContent = descriptions[algorithmSelect.value];
-    status.textContent = "Algorithm changed. Run it to explore the grid.";
+    explanation.textContent =
+      descriptions[algorithmSelect.value];
+
+    status.textContent =
+      "Algorithm changed. Start a new search.";
   });
 
   renderBoard();
 
-  explanation.textContent =
-    "BFS explores neighboring nodes level by level using a FIFO queue.";
-
 })();
+
 
 </script>
 </body>
