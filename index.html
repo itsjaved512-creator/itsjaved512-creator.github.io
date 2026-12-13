@@ -5332,6 +5332,32 @@ body.light .lab-card .pred-explanation {
     padding: 12px;
   }
 }
+/* EDUCATIONAL EXPLANATIONS — LABS 15–17 */
+
+#digital-lab .lab-learning {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+#digital-lab .lab-learning h4 {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+#digital-lab .lab-learning p {
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+#digital-lab .lab-learning strong {
+  color: var(--text);
+}
 </style>
 </head>
 
@@ -6813,7 +6839,14 @@ body.light .lab-card .pred-explanation {
   </div>
 
   <span class="lab-tag">AI · Uninformed & Informed Search</span>
-
+  <div class="lab-learning">
+  <h4>Understanding the Algorithms</h4>
+  <p><strong>BFS:</strong> Explores nodes level by level using a queue. It finds the shortest path in an unweighted graph.</p>
+  <p><strong>DFS:</strong> Explores one branch deeply before backtracking using a stack. It does not guarantee the shortest path.</p>
+  <p><strong>A*:</strong> Uses f(n) = g(n) + h(n), combining actual path cost and estimated distance to the goal.</p>
+  <p><strong>Performance:</strong> BFS and DFS have O(V + E) time and O(V) space complexity. A* has exponential worst-case time and space complexity, depending on the heuristic and search space.</p>
+  <p><strong>Real-world use:</strong> GPS navigation, robot pathfinding, game AI and network routing.</p>
+</div>
 </article>
 <!-- END LAB 15 -->
 
@@ -6969,6 +7002,14 @@ body.light .lab-card .pred-explanation {
     </div>
 
   </div>
+  <div class="lab-learning">
+  <h4>Understanding the Reasoning Engine</h4>
+  <p><strong>Knowledge representation:</strong> Facts represent user-provided symptoms, while IF–THEN rules represent expert-defined conditions and guidance.</p>
+  <p><strong>Inference technique:</strong> Forward chaining starts with known facts, checks matching rules and derives new conclusions.</p>
+  <p><strong>Decision process:</strong> Input symptoms → Match rules → Apply priority rules → Generate advisory output.</p>
+  <p><strong>Example:</strong> IF chest pain is present THEN recommend immediate emergency assessment.</p>
+  <p><strong>Limitation:</strong> This is a rule-based educational prototype, not a medical diagnostic system. Its results depend on the rules included in its knowledge base.</p>
+</div>
 </article>
 
 <!-- END LAB 16 -->
@@ -7089,7 +7130,14 @@ body.light .lab-card .pred-explanation {
     Educational demonstrations. The probability calculator uses a
     simplified binary test model and assumes the supplied rates are accurate.
   </p>
-
+  <div class="lab-learning">
+  <h4>Mathematical Foundations of AI</h4>
+  <p><strong>Bayes' theorem:</strong> P(A|B) = [P(B|A) × P(A)] / P(B). It updates the probability of an event when new evidence becomes available.</p>
+  <p><strong>Example:</strong> With a 1% prior probability, 99% sensitivity and 5% false-positive rate, the posterior probability is approximately 16.67%.</p>
+  <p><strong>Boolean logic:</strong> AND requires both conditions to be TRUE; OR requires at least one TRUE; NOT reverses a value; implication is FALSE only when A is TRUE and B is FALSE.</p>
+  <p><strong>AI applications:</strong> Probabilistic reasoning, decision-making under uncertainty, rule evaluation and knowledge-based systems.</p>
+  <p><strong>Limitation:</strong> Bayesian results depend on accurate input probabilities and the assumptions of the model.</p>
+</div>
 </article>
 
 <!-- END LAB 17 -->
