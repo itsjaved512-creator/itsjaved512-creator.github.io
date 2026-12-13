@@ -3241,6 +3241,99 @@ body.light .lab-card .pred-explanation {
   }
 }
 
+/* ABOUT SECTION — INTELLIGENCE PROFILE */
+.about-copy {
+  position: relative;
+  padding: 38px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 100% 0%, #8b5cf614, transparent 45%),
+    var(--surface);
+}
+
+.about-tag {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--cyan);
+  font: 10px monospace;
+  letter-spacing: 1.3px;
+  margin-bottom: 24px;
+}
+
+.about-copy h3 {
+  max-width: 540px;
+  font-size: clamp(25px, 3vw, 36px);
+  line-height: 1.25;
+  margin: 0 0 24px;
+  letter-spacing: -1px;
+}
+
+.about-copy > p {
+  line-height: 1.9;
+  margin-bottom: 17px;
+}
+
+.about-signature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+  color: var(--muted);
+  font: 10px monospace;
+  letter-spacing: 1px;
+}
+
+.signature-line {
+  width: 35px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--purple), var(--cyan));
+}
+
+.values-grid {
+  gap: 13px;
+}
+
+.value {
+  position: relative;
+  overflow: hidden;
+  transition: transform .3s ease, border-color .3s ease,
+              box-shadow .3s ease;
+}
+
+.value:hover {
+  transform: translateY(-5px);
+  border-color: #8b5cf680;
+  box-shadow: 0 12px 30px #8b5cf61c;
+}
+
+.value-number {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  color: var(--muted);
+  opacity: .5;
+  font: 10px monospace;
+}
+
+.value h3 {
+  margin-top: 13px;
+}
+
+.value p {
+  line-height: 1.7;
+}
+
+@media (max-width: 720px) {
+  .about-copy {
+    padding: 25px;
+  }
+
+  .about-copy h3 {
+    font-size: 27px;
+  }
+}
+
 </style>
 </head>
 
@@ -3379,61 +3472,105 @@ body.light .lab-card .pred-explanation {
   </div>
 </section>
 
+
 <!-- ABOUT -->
 <section id="about">
   <div class="container">
+
     <div class="section-heading reveal">
       <div>
-        <div class="kicker">01 / About</div>
-        <h2>Thoughtful by design.<br><span class="gradient">Practical by nature.</span></h2>
-        <p class="section-subtitle">Technology matters most when it solves a problem that matters to someone.</p>
+        <div class="kicker">01 / ABOUT ME</div>
+        <h2>Engineering with purpose.<br>
+          <span class="gradient">Intelligence with impact.</span>
+        </h2>
+        <p class="section-subtitle">
+          I believe great technology starts with understanding the problem,
+          not choosing the technology.
+        </p>
       </div>
     </div>
 
     <div class="about-grid">
+
       <div class="panel about-copy reveal">
+        <div class="about-tag">
+          <span class="status-dot"></span>
+          MY ENGINEERING PHILOSOPHY
+        </div>
+
+        <h3>
+          I don't just explore technology.
+          <span class="gradient">I explore what it can make possible.</span>
+        </h3>
+
         <p>
-          I am passionate about understanding how intelligent systems work
-          and how they can be applied to real-world challenges. My interests
-          span <strong>AI applications, intelligent agents, automation, and software design.</strong>
+          I'm Javed Ahmad, interested in building intelligent systems
+          that connect artificial intelligence, software engineering,
+          and automation to solve meaningful real-world problems.
         </p>
+
         <p>
-          I approach problems by breaking them into smaller parts, understanding
-          the underlying requirements, and looking for solutions that are useful,
-          reliable, and maintainable.
+          My approach begins with understanding requirements,
+          breaking complex challenges into manageable components,
+          and designing solutions that are practical, reliable,
+          and maintainable.
         </p>
+
         <p>
-          My focus is on continuous improvement: learning the fundamentals,
-          experimenting with ideas, building practical projects, and evaluating
-          what genuinely works.
+          From intelligent agents to automation workflows, I enjoy
+          turning concepts into working systems, learning through
+          experimentation, and continuously improving what I build.
         </p>
+
+        <div class="about-signature">
+          <span class="signature-line"></span>
+          <span>THINK CLEARLY. BUILD INTELLIGENTLY.</span>
+        </div>
       </div>
 
       <div class="values-grid reveal">
+
         <article class="value">
-          <div class="value-icon">◎</div>
-          <h3>Problem Solver</h3>
-          <p>Understand the problem first. Build the solution around real needs.</p>
+          <div class="value-icon">⌕</div>
+          <div class="value-number">01</div>
+          <h3>Problem First</h3>
+          <p>
+            Understand real needs before deciding what to build.
+          </p>
         </article>
+
         <article class="value">
           <div class="value-icon">⌘</div>
-          <h3>Systems Thinker</h3>
-          <p>Consider how components, data, and decisions work together.</p>
+          <div class="value-number">02</div>
+          <h3>Systems Thinking</h3>
+          <p>
+            Connect data, logic, components, and decisions.
+          </p>
         </article>
+
         <article class="value">
           <div class="value-icon">↗</div>
-          <h3>Continuous Growth</h3>
-          <p>Learn through experimentation, feedback, and deliberate practice.</p>
+          <div class="value-number">03</div>
+          <h3>Build & Improve</h3>
+          <p>
+            Turn ideas into working projects and refine through testing.
+          </p>
         </article>
+
         <article class="value">
           <div class="value-icon">✳</div>
-          <h3>Purpose Driven</h3>
-          <p>Prioritize useful outcomes over complexity for its own sake.</p>
+          <div class="value-number">04</div>
+          <h3>Meaningful Impact</h3>
+          <p>
+            Focus on useful outcomes rather than unnecessary complexity.
+          </p>
         </article>
+
       </div>
     </div>
   </div>
 </section>
+
 
 <!-- SKILLS -->
 
