@@ -3334,6 +3334,113 @@ body.light .lab-card .pred-explanation {
   }
 }
 
+/* EXPERTISE — CAPABILITY MATRIX */
+.skill-group {
+  position: relative;
+  padding: 27px;
+  min-height: 245px;
+  background:
+    radial-gradient(circle at 100% 0%, #8b5cf610, transparent 48%),
+    var(--surface);
+}
+
+.capability-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.capability-number {
+  color: var(--cyan);
+  font: 11px monospace;
+  letter-spacing: 1.5px;
+}
+
+.capability-symbol {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  color: var(--purple);
+  background: var(--surface2);
+  font-size: 20px;
+  transition: .3s ease;
+}
+
+.skill-group:hover .capability-symbol {
+  color: var(--cyan);
+  border-color: var(--purple);
+  box-shadow: 0 0 18px #8b5cf630;
+  transform: rotate(8deg) scale(1.08);
+}
+
+.skill-group h3 {
+  font-size: 17px;
+  line-height: 1.45;
+  margin-bottom: 9px;
+}
+
+.skill-group > p {
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.skill-group .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-group .tag {
+  transition: color .25s ease, border-color .25s ease,
+              background .25s ease, transform .25s ease;
+}
+
+.skill-group .tag:hover {
+  color: var(--text);
+  border-color: var(--purple);
+  background: var(--surface2);
+  transform: translateY(-2px);
+}
+
+.expertise-footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 27px;
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.expertise-footer-icon {
+  color: var(--cyan);
+  font-size: 22px;
+}
+
+.expertise-footer p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .skill-group {
+    padding: 22px;
+  }
+
+  .expertise-footer {
+    align-items: flex-start;
+    padding: 17px;
+  }
+}
+
 </style>
 </head>
 
@@ -3572,7 +3679,6 @@ body.light .lab-card .pred-explanation {
 </section>
 
 
-<!-- SKILLS -->
 
 <!-- EXPERTISE / SKILLS -->
 <section id="skills">
@@ -3580,13 +3686,13 @@ body.light .lab-card .pred-explanation {
 
     <div class="section-heading reveal">
       <div>
-        <div class="kicker">02 / Technical Expertise</div>
-        <h2>Building intelligence.<br>
-          <span class="gradient">One layer at a time.</span>
+        <div class="kicker">02 / ENGINEERING CAPABILITIES</div>
+        <h2>From foundations<br>
+          <span class="gradient">to intelligent systems.</span>
         </h2>
         <p class="section-subtitle">
-          A combination of programming foundations, AI concepts,
-          intelligent automation, and software development.
+          The technical foundations, analytical thinking, and development
+          tools behind the solutions I build.
         </p>
       </div>
     </div>
@@ -3594,8 +3700,12 @@ body.light .lab-card .pred-explanation {
     <div class="skill-groups">
 
       <article class="skill-group reveal">
-        <h3>01. Programming & Computer Science</h3>
-        <p>Fundamentals for developing efficient and structured solutions.</p>
+        <div class="capability-top">
+          <span class="capability-number">01</span>
+          <span class="capability-symbol">⌘</span>
+        </div>
+        <h3>Programming & Computer Science</h3>
+        <p>The foundations of writing structured, efficient software.</p>
         <div class="tags">
           <span class="tag">Python</span>
           <span class="tag">C++</span>
@@ -3607,8 +3717,12 @@ body.light .lab-card .pred-explanation {
       </article>
 
       <article class="skill-group reveal">
-        <h3>02. Mathematics & Analytical Foundations</h3>
-        <p>The mathematical thinking behind intelligent systems.</p>
+        <div class="capability-top">
+          <span class="capability-number">02</span>
+          <span class="capability-symbol">∑</span>
+        </div>
+        <h3>Mathematics & Analytical Foundations</h3>
+        <p>The mathematical reasoning that supports intelligent computing.</p>
         <div class="tags">
           <span class="tag">Linear Algebra</span>
           <span class="tag">Calculus</span>
@@ -3619,8 +3733,12 @@ body.light .lab-card .pred-explanation {
       </article>
 
       <article class="skill-group reveal">
-        <h3>03. Artificial Intelligence & Machine Learning</h3>
-        <p>Exploring methods that enable systems to learn and make decisions.</p>
+        <div class="capability-top">
+          <span class="capability-number">03</span>
+          <span class="capability-symbol">◈</span>
+        </div>
+        <h3>Artificial Intelligence & Machine Learning</h3>
+        <p>Exploring how intelligent systems learn, reason, and make decisions.</p>
         <div class="tags">
           <span class="tag">AI Fundamentals</span>
           <span class="tag">Machine Learning Concepts</span>
@@ -3631,8 +3749,12 @@ body.light .lab-card .pred-explanation {
       </article>
 
       <article class="skill-group reveal">
-        <h3>04. Generative AI & Intelligent Agents</h3>
-        <p>Designing applications around language models and AI workflows.</p>
+        <div class="capability-top">
+          <span class="capability-number">04</span>
+          <span class="capability-symbol">✳</span>
+        </div>
+        <h3>Generative AI & Intelligent Agents</h3>
+        <p>Building AI-powered applications and connecting language models to workflows.</p>
         <div class="tags">
           <span class="tag">Large Language Models</span>
           <span class="tag">Prompt Engineering</span>
@@ -3643,8 +3765,12 @@ body.light .lab-card .pred-explanation {
       </article>
 
       <article class="skill-group reveal">
-        <h3>05. Data & Database Technologies</h3>
-        <p>Working with structured information and database systems.</p>
+        <div class="capability-top">
+          <span class="capability-number">05</span>
+          <span class="capability-symbol">▤</span>
+        </div>
+        <h3>Data & Database Technologies</h3>
+        <p>Organizing information and designing structured data systems.</p>
         <div class="tags">
           <span class="tag">SQL</span>
           <span class="tag">MySQL</span>
@@ -3654,8 +3780,12 @@ body.light .lab-card .pred-explanation {
       </article>
 
       <article class="skill-group reveal">
-        <h3>06. Software Development & Automation</h3>
-        <p>Connecting technologies to build practical applications.</p>
+        <div class="capability-top">
+          <span class="capability-number">06</span>
+          <span class="capability-symbol">⌘</span>
+        </div>
+        <h3>Software Development & Automation</h3>
+        <p>Turning ideas into applications through development and integration.</p>
         <div class="tags">
           <span class="tag">HTML</span>
           <span class="tag">CSS</span>
@@ -3670,10 +3800,13 @@ body.light .lab-card .pred-explanation {
 
     </div>
 
-    <p class="disclaimer">
-      Technologies and concepts represent a combination of practical
-      experience, foundational knowledge, and ongoing development.
-    </p>
+    <div class="expertise-footer reveal">
+      <span class="expertise-footer-icon">✦</span>
+      <p>
+        My capabilities reflect a combination of practical experience,
+        foundational knowledge, and continuous development.
+      </p>
+    </div>
 
   </div>
 </section>
