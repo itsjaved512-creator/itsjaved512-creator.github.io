@@ -3202,6 +3202,45 @@ body.light .lab-card .pred-explanation {
   translate: var(--photo-x, 0px) var(--photo-y, 0px);
   transition: translate .25s ease-out;
 }
+
+/* HERO CAPABILITY STRIP */
+.hero-capabilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 27px;
+}
+
+.hero-capabilities span {
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: .7px;
+  transition: .3s ease;
+}
+
+.hero-capabilities span:hover {
+  color: var(--text);
+  border-color: var(--purple);
+  background: var(--surface2);
+  transform: translateY(-3px);
+}
+
+@media (max-width: 720px) {
+  .hero-capabilities {
+    gap: 7px;
+    margin-top: 20px;
+  }
+
+  .hero-capabilities span {
+    font-size: 8px;
+  }
+}
+
 </style>
 </head>
 
@@ -3232,82 +3271,112 @@ body.light .lab-card .pred-explanation {
 </header>
 
 <main>
+
 <!-- HERO -->
 <section class="container hero" id="home" style="border-top:0">
   <div class="hero-copy reveal">
-    <div class="availability"><span class="status-dot"></span> Open to meaningful collaborations</div>
-    <div class="eyebrow"><span class="eyebrow-line"></span> INTELLIGENCE · ENGINEERING · IMPACT</div>
 
-    <h1>Ideas are everywhere.<br><span class="gradient">Execution</span><br>sets you apart.</h1>
+    <div class="availability">
+      <span class="status-dot"></span>
+      Open to meaningful collaborations
+    </div>
+
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span>
+      INTELLIGENCE · ENGINEERING · IMPACT
+    </div>
+
+    <h1>
+      Building <span class="gradient">Intelligent</span><br>
+      Systems That<br>
+      Create Real Impact.
+    </h1>
 
     <p class="role">AI &amp; Intelligent Systems</p>
+
     <p class="intro">
-      I'm Javed Ahmad. I explore the intersection of artificial intelligence,
-      software engineering, and automation to turn complex problems into
-      practical, meaningful solutions.
+      I'm Javed Ahmad. I build intelligent solutions at the intersection
+      of artificial intelligence, software engineering, and automation —
+      transforming ideas into practical systems that solve real problems.
     </p>
 
     <div class="hero-actions">
-      <a class="button button-primary" href="#projects">Explore selected work <span>↗</span></a>
-      <a class="button button-quiet" href="#contact">Get in touch <span>↗</span></a>
+      <a class="button button-primary" href="#projects">
+        Explore My Work <span>↗</span>
+      </a>
+      <a class="button button-quiet" href="#contact">
+        Let's Connect <span>↗</span>
+      </a>
     </div>
 
     <div class="socials">
-      <!-- Replace these URLs with your real profile links. -->
       <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       <a href="#contact">Contact ↗</a>
     </div>
 
-    <p class="hero-note">CURIOUS BY NATURE &nbsp;·&nbsp; BUILDER BY CHOICE &nbsp;·&nbsp; ALWAYS LEARNING</p>
-  </div>
-<div class="art reveal">
-  <div class="art-glow"></div>
+    <div class="hero-capabilities">
+      <span>AI DEVELOPMENT</span>
+      <span>INTELLIGENT AUTOMATION</span>
+      <span>SOFTWARE ENGINEERING</span>
+    </div>
 
-<div class="orbit">
-  <div class="orbit-ring"></div>
-  <span class="orbit-node node-one"></span>
-  <span class="orbit-node node-two"></span>
-  <span class="orbit-node node-three"></span>
-</div>
-<!-- FLOATING AI PARTICLES -->
-<div class="art-particles">
-  <span></span>
-  <span></span>
-  <span></span>
-  <span></span>
-  <span></span>
-  <span></span>
-</div>
-  <div class="profile-photo-wrap">
-    <img
-      src="portfolio.png"
-      alt="Portrait of Javed Ahmad"
-      class="profile-photo"
-    >
-  </div>
-  <!-- FLOATING INTELLIGENCE LABELS -->
-  <div class="connection-line"></div>
-<div class="art-label label-top">
-  <div class="label-icon">✦</div>
-  <div>
-    <strong>AI INTELLIGENCE</strong>
-    <span class="system-status">
-  <i></i> SYSTEM ACTIVE
-</span>
-    <small>Reasoning · Learning · Systems</small>
-  </div>
-</div>
+    <p class="hero-note">
+      CURIOUS BY NATURE &nbsp;·&nbsp; BUILDER BY CHOICE
+    </p>
 
-<div class="art-label label-left">
-  <div class="label-icon">⌘</div>
-  <div>
-    <strong>AI AUTOMATION</strong>
-    <small>Agents · Workflows · Solutions</small>
   </div>
-</div>
-</div>
-  
+
+  <div class="art reveal">
+    <div class="art-glow"></div>
+
+    <div class="orbit">
+      <div class="orbit-ring"></div>
+      <span class="orbit-node node-one"></span>
+      <span class="orbit-node node-two"></span>
+      <span class="orbit-node node-three"></span>
+    </div>
+
+    <!-- FLOATING AI PARTICLES -->
+    <div class="art-particles">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="profile-photo-wrap">
+      <img
+        src="portfolio.png"
+        alt="Portrait of Javed Ahmad"
+        class="profile-photo"
+      >
+    </div>
+
+    <div class="connection-line"></div>
+
+    <div class="art-label label-top">
+      <div class="label-icon">✦</div>
+      <div>
+        <strong>AI INTELLIGENCE</strong>
+        <span class="system-status">
+          <i></i> SYSTEM ACTIVE
+        </span>
+        <small>Reasoning · Learning · Systems</small>
+      </div>
+    </div>
+
+    <div class="art-label label-left">
+      <div class="label-icon">⌘</div>
+      <div>
+        <strong>AI AUTOMATION</strong>
+        <small>Agents · Workflows · Solutions</small>
+      </div>
+    </div>
+
+  </div>
 </section>
 
 <!-- ABOUT -->
