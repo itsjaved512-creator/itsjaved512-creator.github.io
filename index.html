@@ -4777,7 +4777,153 @@ body.light .lab-card .pred-explanation {
     max-width: 100%;
   }
 }
+/* LAB 16 — KNOWLEDGE REASONING ENGINE */
+#digital-lab .reasoning-lab-card {
+  grid-column: 1 / -1;
+}
 
+#digital-lab .reasoning-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 18px;
+  margin-top: 18px;
+}
+
+#digital-lab .reasoning-panel {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface2);
+}
+
+#digital-lab .reasoning-panel h4 {
+  margin: 0 0 12px;
+  color: var(--text);
+}
+
+#digital-lab .reasoning-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+#digital-lab .reasoning-facts label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+#digital-lab .reasoning-facts input {
+  accent-color: var(--purple);
+}
+
+#digital-lab .reasoning-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+#digital-lab .reasoning-actions button {
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+#digital-lab .reasoning-actions button:hover {
+  border-color: var(--purple);
+}
+
+#digital-lab .reasoning-status {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#digital-lab .reasoning-rules {
+  display: grid;
+  gap: 8px;
+}
+
+#digital-lab .reasoning-rule {
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+#digital-lab .reasoning-output {
+  margin-top: 16px;
+}
+
+#digital-lab .reasoning-step {
+  margin-top: 9px;
+  padding: 11px;
+  border-left: 3px solid var(--blue);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+#digital-lab .reasoning-conclusions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+#digital-lab .reasoning-conclusion {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--cyan);
+  font-size: 12px;
+}
+
+#digital-lab .reasoning-empty {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#digital-lab .reasoning-explanation {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 800px) {
+  #digital-lab .reasoning-lab {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  #digital-lab .reasoning-facts {
+    grid-template-columns: 1fr;
+  }
+
+  #digital-lab .reasoning-panel {
+    padding: 12px;
+  }
+}
 </style>
 </head>
 
@@ -9697,6 +9843,158 @@ skillCards.forEach((card) => {
 
   renderBoard();
 
+})();
+
+(() => {
+  const widget = document.querySelector("[data-reasoning-widget]");
+  if (!widget || widget.dataset.initialized) return;
+  widget.dataset.initialized = "true";
+
+  const factsBox = widget.querySelector("[data-reasoning-facts]");
+  const runBtn = widget.querySelector("[data-reasoning-run]");
+  const sampleBtn = widget.querySelector("[data-reasoning-sample]");
+  const resetBtn = widget.querySelector("[data-reasoning-reset]");
+  const status = widget.querySelector("[data-reasoning-status]");
+  const stepsBox = widget.querySelector("[data-reasoning-steps]");
+  const conclusionsBox = widget.querySelector("[data-reasoning-conclusions]");
+
+  const rules = [
+    {
+      if: ["fever", "cough"],
+      then: "possible_flu",
+      label: "Fever AND cough → Possible flu"
+    },
+    {
+      if: ["sneezing", "cough"],
+      then: "possible_allergy",
+      label: "Sneezing AND cough → Possible allergy"
+    },
+    {
+      if: ["possible_flu", "fatigue"],
+      then: "needs_rest",
+      label: "Possible flu AND fatigue → Needs rest"
+    },
+    {
+      if: ["fever", "headache"],
+      then: "possible_infection",
+      label: "Fever AND headache → Possible infection"
+    },
+    {
+      if: ["high_temperature", "fatigue"],
+      then: "needs_monitoring",
+      label: "High temperature AND fatigue → Needs monitoring"
+    },
+    {
+      if: ["possible_infection", "needs_rest"],
+      then: "seek_medical_advice",
+      label: "Possible infection AND needs rest → Seek medical advice"
+    }
+  ];
+
+  const pretty = value =>
+    value.replaceAll("_", " ").replace(/\b\w/g, c => c.toUpperCase());
+
+  function showMessage(container, message, className) {
+    const element = document.createElement("p");
+    element.className = className;
+    element.textContent = message;
+    container.appendChild(element);
+  }
+
+  function runReasoning() {
+    const checked = [
+      ...factsBox.querySelectorAll('input[type="checkbox"]:checked')
+    ];
+
+    const knownFacts = new Set(checked.map(input => input.value));
+    const initialFacts = [...knownFacts];
+    const appliedRules = new Set();
+    const inferenceSteps = [];
+
+    let changed = true;
+
+    while (changed) {
+      changed = false;
+
+      rules.forEach((rule, index) => {
+        if (appliedRules.has(index)) return;
+
+        const conditionsMet = rule.if.every(fact =>
+          knownFacts.has(fact)
+        );
+
+        if (conditionsMet && !knownFacts.has(rule.then)) {
+          appliedRules.add(index);
+          knownFacts.add(rule.then);
+          changed = true;
+
+          inferenceSteps.push({
+            label: rule.label,
+            conclusion: rule.then
+          });
+        }
+      });
+    }
+
+    stepsBox.replaceChildren();
+    conclusionsBox.replaceChildren();
+
+    if (inferenceSteps.length === 0) {
+      showMessage(
+        stepsBox,
+        "No rules were triggered. Select more facts to explore the reasoning process.",
+        "reasoning-empty"
+      );
+      status.textContent = `Checked ${initialFacts.length} initial fact(s). No new facts were inferred.`;
+      return;
+    }
+
+    inferenceSteps.forEach((step, index) => {
+      const element = document.createElement("div");
+      element.className = "reasoning-step";
+      element.textContent =
+        `Step ${index + 1}: ${step.label}. New fact: ${pretty(step.conclusion)}.`;
+      stepsBox.appendChild(element);
+    });
+
+    const derivedFacts = [...knownFacts].filter(
+      fact => !initialFacts.includes(fact)
+    );
+
+    derivedFacts.forEach(fact => {
+      const tag = document.createElement("span");
+      tag.className = "reasoning-conclusion";
+      tag.textContent = pretty(fact);
+      conclusionsBox.appendChild(tag);
+    });
+
+    status.textContent =
+      `Reasoning complete: ${initialFacts.length} initial fact(s), ` +
+      `${inferenceSteps.length} rule(s) applied, ` +
+      `${derivedFacts.length} new fact(s) inferred.`;
+  }
+
+  runBtn.addEventListener("click", runReasoning);
+
+  sampleBtn.addEventListener("click", () => {
+    const sampleFacts = ["fever", "cough", "fatigue"];
+
+    factsBox.querySelectorAll('input[type="checkbox"]').forEach(input => {
+      input.checked = sampleFacts.includes(input.value);
+    });
+
+    runReasoning();
+  });
+
+  resetBtn.addEventListener("click", () => {
+    factsBox.querySelectorAll('input[type="checkbox"]').forEach(input => {
+      input.checked = false;
+    });
+
+    stepsBox.replaceChildren();
+    conclusionsBox.replaceChildren();
+    status.textContent = "Select facts and run the reasoning engine.";
+  });
 })();
 
 
