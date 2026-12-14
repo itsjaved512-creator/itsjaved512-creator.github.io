@@ -5496,6 +5496,41 @@ body.light .lab-card .pred-explanation {
 #digital-lab textarea:focus:not(:focus-visible) {
   outline: none;
 }
+
+/* AI LAB — INTERACTIVE CONTROL FEEDBACK */
+
+#digital-lab button {
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    color .2s ease,
+    transform .2s ease,
+    box-shadow .2s ease;
+}
+
+#digital-lab button:not(:disabled):hover {
+  border-color: var(--cyan);
+  box-shadow: 0 0 14px rgba(103, 232, 249, .10);
+}
+
+#digital-lab button:not(:disabled):active {
+  transform: scale(.98);
+}
+
+#digital-lab button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #digital-lab button {
+    transition: none;
+  }
+
+  #digital-lab button:not(:disabled):active {
+    transform: none;
+  }
+}
 </style>
 </head>
 
