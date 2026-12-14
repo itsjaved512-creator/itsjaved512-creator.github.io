@@ -5478,6 +5478,24 @@ body.light .lab-card .pred-explanation {
 #digital-lab .lab-learning strong {
   color: var(--cyan);
 }
+
+/* AI LAB — KEYBOARD ACCESSIBILITY */
+
+#digital-lab button:focus-visible,
+#digital-lab input:focus-visible,
+#digital-lab select:focus-visible,
+#digital-lab textarea:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(103, 232, 249, .12);
+}
+
+#digital-lab button:focus:not(:focus-visible),
+#digital-lab input:focus:not(:focus-visible),
+#digital-lab select:focus:not(:focus-visible),
+#digital-lab textarea:focus:not(:focus-visible) {
+  outline: none;
+}
 </style>
 </head>
 
